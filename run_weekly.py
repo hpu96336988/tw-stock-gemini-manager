@@ -11,7 +11,7 @@ from typing import Any, Dict, List
 from config import AppConfig, load_config
 from run_daily import load_json, save_json_atomic
 from scripts.gemini_cli_runner import run_weekly_research_via_gemini
-from scripts.git_sync import git_commit_and_push, mirror_data_for_github_pages
+from scripts.git_sync import git_commit_and_push, git_pull_rebase, mirror_data_for_github_pages
 from scripts.notify import send_notification
 
 
@@ -115,6 +115,9 @@ def run_weekly_pipeline(
     no_push: bool = False,
 ) -> Dict[str, Any]:
     logger = logging.getLogger("run_weekly")
+    if not dry_run and not no_push and config.auto_git_push:
+        git_pull_rebase(config)
+
     data_dir = config.data_dir
 
     state_path = data_dir / "state.json"

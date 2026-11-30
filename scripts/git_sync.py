@@ -47,6 +47,28 @@ def _run_git(args: List[str], cwd: Path) -> subprocess.CompletedProcess:
     )
 
 
+def git_pull_rebase(config: AppConfig) -> bool:
+    """
+    Pull latest remote changes using --rebase --autostash before running daily/weekly tasks,
+    so edits made from another computer / Antigravity instance sync seamlessly without conflicts.
+    """
+    if not (config.base_dir / ".git").exists():
+        return False
+
+    pull_res = _run_git(
+        ["pull", "--rebase", "--autostash", config.git_remote, config.git_branch],
+        config.base_dir,
+    )
+    if pull_res.returncode != 0:
+        logger.warning("git pull --rebase failed: %s", (pull_res.stderr or pull_res.stdout).strip())
+        # Ensure repository is never left in a mid-rebase state
+        _run_git(["rebase", "--abort"], config.base_dir)
+        return False
+
+    logger.info("Synced latest changes from %s/%s via git pull --rebase.", config.git_remote, config.git_branch)
+    return True
+
+
 def git_commit_and_push(config: AppConfig, commit_message: str, push: bool = True) -> bool:
     """
     Stage updated data/ and docs/data/ files, commit if changes exist, and push to GitHub.
@@ -87,8 +109,12 @@ def git_commit_and_push(config: AppConfig, commit_message: str, push: bool = Tru
 
     push_res = _run_git(["push", config.git_remote, config.git_branch], config.base_dir)
     if push_res.returncode != 0:
-        logger.error("git push failed: %s", push_res.stderr.strip())
-        return False
+        logger.warning("Initial git push failed (%s); attempting pull --rebase and retry...", push_res.stderr.strip())
+        if git_pull_rebase(config):
+            push_res = _run_git(["push", config.git_remote, config.git_branch], config.base_dir)
+        if push_res.returncode != 0:
+            logger.error("git push failed: %s", push_res.stderr.strip())
+            return False
 
     logger.info("Pushed successfully to %s/%s.", config.git_remote, config.git_branch)
     return True

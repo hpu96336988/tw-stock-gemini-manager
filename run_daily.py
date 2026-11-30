@@ -16,7 +16,7 @@ from scripts.gemini_cli_runner import (
     build_mock_daily_decision,
     run_daily_decision_via_gemini,
 )
-from scripts.git_sync import git_commit_and_push, mirror_data_for_github_pages
+from scripts.git_sync import git_commit_and_push, git_pull_rebase, mirror_data_for_github_pages
 from scripts.notify import send_notification
 from scripts.screener import run_screener
 from scripts.update_metrics import update_daily_metrics
@@ -166,6 +166,9 @@ def run_daily_pipeline(
     fetcher: Optional[MarketDataFetcher] = None,
 ) -> Dict[str, Any]:
     logger = logging.getLogger("run_daily")
+    if not dry_run and not no_push and config.auto_git_push:
+        git_pull_rebase(config)
+
     data_dir = config.data_dir
     data_dir.mkdir(parents=True, exist_ok=True)
 
