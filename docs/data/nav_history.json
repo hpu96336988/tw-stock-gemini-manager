@@ -1,3 +1,20 @@
 {
-  "records": []
+  "records": [
+    {
+      "date": "2026-11-27",
+      "equity": 1000000.0,
+      "cash": 1000000.0,
+      "cash_ratio_pct": 100.0,
+      "holdings_count": 0,
+      "nav_return_pct": 0.0,
+      "benchmark_0050_pct": 0.0,
+      "benchmark_0050_dividend_adjusted": false,
+      "benchmark_otc_pct": 0.0,
+      "benchmark_taiex_pct": 0.0,
+      "benchmark_exm_pct": 0.0,
+      "excess_vs_0050_pct": 0.0,
+      "excess_vs_otc_pct": 0.0,
+      "excess_vs_exm_pct": 0.0
+    }
+  ]
 }
