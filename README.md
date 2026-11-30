@@ -1,6 +1,9 @@
 # Gemini 台股模擬經理人 (`tw-stock-gemini-manager`)
 
-採用 **自家電腦本機排程 ＋ Gemini CLI（使用 Google AI Pro 額度，零額外 API 費用）＋ GitHub Pages** 打造的主動型台股短中線波段（5～20 個交易日）模擬基金管理與戰情總覽台。
+採用 **自家電腦本機排程 ＋ Antigravity CLI（`agy`，使用 Google AI Pro 額度，零額外 API 費用）＋ GitHub Pages** 打造的主動型台股短中線波段（5～20 個交易日）模擬基金管理與戰情總覽台。
+
+> **日常保養、常用指令、調參與故障排除請見完整維運手冊：[MAINTENANCE.md](MAINTENANCE.md)**
+> **線上戰情總覽台**：https://hpu96336988.github.io/tw-stock-gemini-manager/
 
 ## 核心特色
 
