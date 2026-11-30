@@ -1,0 +1,21 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Logs & local market cache (large raw daily dumps stay local)
+logs/
+data/market_cache/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

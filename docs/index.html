@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 台股模擬經理人 · 戰情總覽台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: {
+              950: '#090d16',
+              900: '#0f1624',
+              850: '#141d2e',
+              800: '#1b263b',
+            },
+            twup: '#f43f5e',    // 台股慣例：紅漲
+            twdown: '#10b981',  // 台股慣例：綠跌
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.08), transparent 35%),
+                  radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.07), transparent 35%),
+                  #090d16;
+      color: #e2e8f0;
+    }
+    .glass-card {
+      background: rgba(15, 22, 36, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(12px);
+    }
+    .tab-active {
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f1624; }
+    ::-webkit-scrollbar-thumb { background: #26354d; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #384e70; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-surface-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center shadow-lg shadow-sky-500/20 font-bold text-slate-950 text-sm">
+          GM
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
+            Gemini 台股模擬經理人
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30">
+              5~20日主動波段
+            </span>
+          </h1>
+          <p class="text-xs text-slate-400" id="header-subtitle">讀取最新盤後帳本中...</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <span id="data-mode-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          真實模擬帳本
+        </span>
+        <button id="btn-demo-toggle" onclick="toggleDemoMode()"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 bg-surface-850 hover:bg-surface-800 text-slate-200 transition">
+          預覽示範資料
+        </button>
+        <button onclick="loadAllData()" title="重新整理資料"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 bg-surface-850 hover:bg-surface-800 text-slate-200 transition">
+          重整
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Market View Banner -->
+    <section class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-sky-400">
+      <div class="space-y-1">
+        <div class="text-xs font-semibold uppercase tracking-wider text-sky-400 flex items-center gap-2">
+          <span>經理人最新大盤風向</span>
+          <span id="as-of-pill" class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">--</span>
+        </div>
+        <p id="market-view-text" class="text-sm sm:text-base text-slate-100 font-medium leading-relaxed">
+          正在載入資料...
+        </p>
+      </div>
+      <div class="flex items-center gap-4 shrink-0 text-xs">
+        <div class="text-right">
+          <div class="text-slate-400">現金水位</div>
+          <div id="cash-ratio-top" class="font-mono text-base font-bold text-white">100.0%</div>
+        </div>
+        <div class="w-24 h-2.5 rounded-full bg-slate-800 overflow-hidden">
+          <div id="cash-bar-fill" class="h-full bg-gradient-to-r from-sky-400 to-indigo-400 transition-all duration-500" style="width: 100%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-6 gap-3.5" id="kpi-grid">
+      <!-- Total Equity -->
+      <div class="glass-card rounded-2xl p-4 col-span-2 lg:col-span-2">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span>帳戶總資產 (NTD)</span>
+          <span class="font-mono">初始 1,000,000</span>
+        </div>
+        <div id="kpi-equity" class="mt-2 font-mono text-2xl sm:text-3xl font-bold text-white">NT$ 1,000,000</div>
+        <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+          <span>總報酬 <strong id="kpi-return" class="font-mono">+0.00%</strong></span>
+          <span class="text-slate-400">現金 <span id="kpi-cash" class="font-mono text-slate-200">NT$ 1,000,000</span></span>
+        </div>
+      </div>
+
+      <!-- Alpha vs 0050 -->
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-400">vs 0050 (含息)</div>
+        <div id="kpi-alpha-0050" class="mt-2 font-mono text-xl sm:text-2xl font-bold text-slate-200">+0.00%</div>
+        <div id="kpi-bench-0050" class="mt-1.5 text-[11px] font-mono text-slate-400">基準 0.00%</div>
+      </div>
+
+      <!-- Alpha vs OTC -->
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-400">vs 櫃買指數 OTC</div>
+        <div id="kpi-alpha-otc" class="mt-2 font-mono text-xl sm:text-2xl font-bold text-slate-200">+0.00%</div>
+        <div id="kpi-bench-otc" class="mt-1.5 text-[11px] font-mono text-slate-400">基準 0.00%</div>
+      </div>
+
+      <!-- MDD -->
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-400">最大回撤 (MDD)</div>
+        <div id="kpi-mdd" class="mt-2 font-mono text-xl sm:text-2xl font-bold text-slate-200">0.00%</div>
+        <div id="kpi-alpha-exm" class="mt-1.5 text-[11px] font-mono text-slate-400">vs exm +0.00%</div>
+      </div>
+
+      <!-- Win Rate & Payoff -->
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs text-slate-400">勝率 / 平均賺賠比</div>
+        <div class="mt-2 font-mono text-xl sm:text-2xl font-bold text-white">
+          <span id="kpi-winrate">0.0%</span>
+          <span class="text-slate-500 text-base">/</span>
+          <span id="kpi-payoff" class="text-sky-300">0.00</span>
+        </div>
+        <div id="kpi-trades-meta" class="mt-1.5 text-[11px] font-mono text-slate-400">平倉 0 筆 · 成本 $0</div>
+      </div>
+    </section>
+
+    <!-- NAV Comparison Chart -->
+    <section class="glass-card rounded-2xl p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base font-bold text-white">累積報酬走勢對比</h2>
+          <p class="text-xs text-slate-400">並列追蹤 Gemini 帳戶、0050（含息還原）、櫃買指數（OTC）與全市場隨機中位數（exm）</p>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs">
+          <button onclick="setChartRange('20')" data-range="20" class="range-btn px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800">近20日</button>
+          <button onclick="setChartRange('60')" data-range="60" class="range-btn px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800">近60日</button>
+          <button onclick="setChartRange('ALL')" data-range="ALL" class="range-btn tab-active px-2.5 py-1 rounded-lg border border-slate-700">全部</button>
+        </div>
+      </div>
+      <div class="relative h-72 sm:h-80 w-full">
+        <canvas id="navChart"></canvas>
+        <div id="chart-empty-state" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+          <div class="text-slate-300 font-medium mb-1">尚未有交易日淨值紀錄</div>
+          <p class="text-xs text-slate-400 max-w-md">
+            首次執行 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">python run_daily.py</code> 後將自動繪製走勢圖。
+            你也可以點擊右上角「預覽示範資料」先看完整儀表板效果。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs for Holdings / Attribution / Watchlist / Weekly -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3">
+        <button onclick="switchTab('holdings')" id="tab-holdings" class="tab-btn tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-800 transition">
+          目前持倉與條件單 <span id="badge-holdings" class="ml-1 font-mono text-xs opacity-80">(0)</span>
+        </button>
+        <button onclick="switchTab('attribution')" id="tab-attribution" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-800 text-slate-300 hover:bg-surface-850 transition">
+          選股品質拆帳表 (MFE/MAE) <span id="badge-trades" class="ml-1 font-mono text-xs opacity-80">(0)</span>
+        </button>
+        <button onclick="switchTab('watchlist')" id="tab-watchlist" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-800 text-slate-300 hover:bg-surface-850 transition">
+          今日籌碼異動候選 <span id="badge-watchlist" class="ml-1 font-mono text-xs opacity-80">(0)</span>
+        </button>
+        <button onclick="switchTab('weekly')" id="tab-weekly" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-800 text-slate-300 hover:bg-surface-850 transition">
+          每週研究與檢討 <span id="badge-weekly" class="ml-1 font-mono text-xs opacity-80">(0)</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: Holdings & Pending Orders -->
+      <div id="panel-holdings" class="space-y-5">
+        <div>
+          <h3 class="text-sm font-semibold text-slate-300 mb-3 flex items-center justify-between">
+            <span>目前持倉交易卡</span>
+            <span class="text-xs text-slate-400 font-normal">紅漲綠跌（台股慣例）· 損益已預估 0.6% 來回交易成本</span>
+          </h3>
+          <div id="holdings-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-semibold text-slate-300 mb-3">次一交易日有效條件單劇本</h3>
+          <div id="pending-orders-container" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Selection Quality Attribution Table -->
+      <div id="panel-attribution" class="hidden glass-card rounded-2xl overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-white">選股品質拆帳表（5 / 10 / 20 交易日 MFE &amp; MAE）</h3>
+            <p class="text-xs text-slate-400 mt-0.5">
+              即使已平倉仍持續追蹤滿 20 個交易日，用來拆解「選股眼光（MFE）」與「出場紀律（實際報酬）」。
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button onclick="setTradeFilter('ALL')" data-tfilter="ALL" class="tfilter-btn tab-active px-2.5 py-1 rounded-lg border border-slate-700">全部</button>
+            <button onclick="setTradeFilter('OPEN')" data-tfilter="OPEN" class="tfilter-btn px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300">持有中</button>
+            <button onclick="setTradeFilter('CLOSED')" data-tfilter="CLOSED" class="tfilter-btn px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300">已平倉</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-surface-900/90 text-slate-400 text-xs uppercase border-b border-slate-800">
+              <tr>
+                <th class="px-4 py-3">標的 / 進場日</th>
+                <th class="px-3 py-3">狀態</th>
+                <th class="px-3 py-3 text-right">進 / 出價</th>
+                <th class="px-3 py-3 text-right">實際淨報酬</th>
+                <th class="px-3 py-3 text-center">5日 MFE / MAE</th>
+                <th class="px-3 py-3 text-center">10日 MFE / MAE</th>
+                <th class="px-3 py-3 text-center">20日 MFE / MAE</th>
+                <th class="px-4 py-3">催化劑與出場摘要</th>
+              </tr>
+            </thead>
+            <tbody id="attribution-tbody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: Daily Screener Watchlist -->
+      <div id="panel-watchlist" class="hidden space-y-4">
+        <div id="funnel-cards" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-surface-900/90 text-slate-400 text-xs uppercase border-b border-slate-800">
+                <tr>
+                  <th class="px-4 py-3">標的 / 產業</th>
+                  <th class="px-3 py-3 text-right">收盤 / 漲跌</th>
+                  <th class="px-3 py-3 text-right">20MA 乖離</th>
+                  <th class="px-3 py-3 text-right">量比 (20D)</th>
+                  <th class="px-3 py-3 text-right">20日均額</th>
+                  <th class="px-3 py-3">投信訊號</th>
+                  <th class="px-3 py-3 text-right">外資 / 投信(張)</th>
+                </tr>
+              </thead>
+              <tbody id="watchlist-tbody" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Weekly Reports -->
+      <div id="panel-weekly" class="hidden space-y-4">
+        <div id="weekly-reports-container" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-slate-500 border-t border-slate-800/60 mt-8">
+    Gemini 台股模擬經理人 · 模擬盤非投資建議 · 每筆交易計入 0.6% 來回成本 · 資料來源：TWSE / TPEx 官方盤後資料
+  </footer>
+
+  <script>
+    // =========================================================================
+    // State & Configuration
+    // =========================================================================
+    let liveData = { state: null, portfolio: null, trades: null, nav: null, watchlist: null, weekly: null };
+    let demoMode = false;
+    let currentRange = 'ALL';
+    let currentTradeFilter = 'ALL';
+    let navChartInstance = null;
+
+    // Formatting helpers (Taiwan market convention: Red = Gain, Green = Loss)
+    const fmtNTD = (v) => {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return '--';
+      return 'NT$ ' + Math.round(Number(v)).toLocaleString('zh-TW');
+    };
+    const fmtNum = (v, digits = 2) => {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return '--';
+      return Number(v).toLocaleString('zh-TW', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    };
+    const fmtPct = (v, signed = true) => {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return '--';
+      const n = Number(v);
+      const prefix = signed && n > 0 ? '+' : '';
+      return `${prefix}${n.toFixed(2)}%`;
+    };
+    const pctColor = (v) => {
+      if (v === null || v === undefined) return 'text-slate-400';
+      const n = Number(v);
+      if (n > 0) return 'text-twup';
+      if (n < 0) return 'text-twdown';
+      return 'text-slate-300';
+    };
+    const escapeHtml = (str) => String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    // =========================================================================
+    // Smart JSON Fetcher (works on GitHub Pages /docs, local server, or raw fallback)
+    // =========================================================================
+    function getCandidateUrls(filename) {
+      const urls = [`./data/${filename}`, `../data/${filename}`];
+      const host = window.location.hostname || '';
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        const segs = window.location.pathname.split('/').filter(Boolean);
+        const repo = segs[0];
+        if (owner && repo) {
+          urls.push(`https://raw.githubusercontent.com/${owner}/${repo}/main/data/${filename}`);
+        }
+      }
+      return urls;
+    }
+
+    async function fetchJsonSmart(filename, fallback) {
+      const bust = `?t=${Date.now()}`;
+      for (const base of getCandidateUrls(filename)) {
+        try {
+          const res = await fetch(base + bust, { cache: 'no-store' });
+          if (res.ok) return await res.json();
+        } catch (_) {}
+      }
+      return fallback;
+    }
+
+    async function loadAllData() {
+      const [state, portfolio, trades, nav, watchlist, weekly] = await Promise.all([
+        fetchJsonSmart('state.json', {}),
+        fetchJsonSmart('portfolio.json', { initial_capital: 1000000, cash: 1000000, total_equity: 1000000, holdings: [], pending_orders: [], summary: {} }),
+        fetchJsonSmart('trades.json', { trades: [] }),
+        fetchJsonSmart('nav_history.json', { records: [] }),
+        fetchJsonSmart('watchlist.json', { candidates: [], excluded_summary: {} }),
+        fetchJsonSmart('weekly_reports.json', { reports: [] }),
+      ]);
+      liveData = { state, portfolio, trades, nav, watchlist, weekly };
+      renderAll();
+    }
+
+    // =========================================================================
+    // Demo Dataset (for immediate visual preview before Day 1)
+    // =========================================================================
+    function getDemoData() {
+      const dates = ['2026-11-02','2026-11-03','2026-11-04','2026-11-05','2026-11-06','2026-11-09','2026-11-10','2026-11-11','2026-11-12','2026-11-13','2026-11-16','2026-11-17','2026-11-18','2026-11-19','2026-11-20'];
+      const gem = [0, 0.45, 1.32, 0.90, 2.15, 3.60, 3.12, 4.85, 6.10, 5.40, 7.25, 8.10, 7.65, 9.40, 10.85];
+      const b50 = [0, 0.20, 0.55, 0.15, 0.80, 1.25, 1.10, 1.90, 2.35, 1.95, 2.70, 3.10, 2.90, 3.45, 3.80];
+      const otc = [0, 0.35, 0.90, 0.40, 1.20, 1.85, 1.40, 2.60, 3.20, 2.50, 3.55, 4.10, 3.60, 4.50, 5.10];
+      const exm = [0, 0.10, 0.30, -0.10, 0.45, 0.70, 0.55, 1.05, 1.30, 0.95, 1.40, 1.65, 1.35, 1.80, 2.10];
+      const records = dates.map((d, i) => ({
+        date: d,
+        equity: Math.round(1000000 * (1 + gem[i] / 100)),
+        cash: 342500,
+        cash_ratio_pct: 30.9,
+        holdings_count: 4,
+        nav_return_pct: gem[i],
+        benchmark_0050_pct: b50[i],
+        benchmark_otc_pct: otc[i],
+        benchmark_exm_pct: exm[i],
+        excess_vs_0050_pct: +(gem[i] - b50[i]).toFixed(2),
+        excess_vs_otc_pct: +(gem[i] - otc[i]).toFixed(2),
+        excess_vs_exm_pct: +(gem[i] - exm[i]).toFixed(2),
+      }));
+
+      return {
+        state: { last_completed_date: '2026-11-20', trading_days_completed: 15, last_run_at: '2026-11-20T16:34:12' },
+        portfolio: {
+          as_of_date: '2026-11-20',
+          initial_capital: 1000000,
+          cash: 342500,
+          total_equity: 1108500,
+          market_view: '【示範模式】櫃買中小型 AI 光通訊與散熱族群獲投信連買點火，大盤量溫和放大，維持積極波段部位並上移既有獲利單停損。',
+          holdings: [
+            {
+              trade_id: 'T20261109-01', ticker: '3017', name: '奇鋐', market: 'TWSE', industry_name: '電腦及週邊設備業',
+              entry_date: '2026-11-09', shares: 290, avg_cost: 645.0, current_price: 718.0, market_value: 208220,
+              weight_pct: 18.78, unrealized_pnl: 19950, unrealized_return_pct: 10.64, holding_days: 9,
+              stop_loss: 668.0, target_price: 760.0,
+              catalyst_2_4w: '水冷板與快接頭 11 月出貨量月增動能強，投信連 4 日加碼且月初即將公告單月營收。',
+              invalidation_short_term: '收盤跌破上移停損 668 或投信連續 3 日轉賣'
+            },
+            {
+              trade_id: 'T20261112-01', ticker: '3163', name: '波若威', market: 'TPEx', industry_name: '通信網路業',
+              entry_date: '2026-11-12', shares: 1300, avg_cost: 142.0, current_price: 158.5, market_value: 206050,
+              weight_pct: 18.59, unrealized_pnl: 20245, unrealized_return_pct: 10.95, holding_days: 6,
+              stop_loss: 145.0, target_price: 175.0,
+              catalyst_2_4w: '北美 800G 光收發模組拉貨旺季＋法說會前夕投信由賣轉買並帶量站回 20MA。',
+              invalidation_short_term: '跌破 145 元或連續 3 日量縮低於 20 日均量 70%'
+            },
+            {
+              trade_id: 'T20261116-01', ticker: '2383', name: '台光電', market: 'TWSE', industry_name: '電子零組件業',
+              entry_date: '2026-11-16', shares: 350, avg_cost: 510.0, current_price: 532.0, market_value: 186200,
+              weight_pct: 16.80, unrealized_pnl: 6594, unrealized_return_pct: 3.69, holding_days: 4,
+              stop_loss: 482.0, target_price: 585.0,
+              catalyst_2_4w: '新一代 AI 伺服器高階 CCL 認證通過，近 3 日投信外資同步買超突破整理區間。',
+              invalidation_short_term: '跌破 482 關鍵支撐或三大法人連續 2 日同步賣超'
+            },
+            {
+              trade_id: 'T20261118-01', ticker: '6187', name: '萬潤', market: 'TPEx', industry_name: '其他電子業',
+              entry_date: '2026-11-18', shares: 420, avg_cost: 398.0, current_price: 394.0, market_value: 165480,
+              weight_pct: 14.93, unrealized_pnl: -2675, unrealized_return_pct: -1.60, holding_days: 2,
+              stop_loss: 372.0, target_price: 455.0,
+              catalyst_2_4w: 'CoWoS 先進封裝設備交機高峰延續至年底，月營收可望續創高點。',
+              invalidation_short_term: '跌破 372 或投信轉賣超逾 500 張'
+            }
+          ],
+          pending_orders: [
+            {
+              action: 'BUY', ticker: '3324', name: '雙鴻', allocation_pct: 15,
+              trigger_price_max: 685.0, target_price: 780.0, stop_loss: 640.0,
+              catalyst_2_4w: '液冷分歧管訂單出貨放量，投信連 2 日由賣轉買且今日量增 1.9 倍突破 20MA。',
+              invalidation_short_term: '跌破 640 或投信連 3 日賣超'
+            },
+            {
+              action: 'UPDATE_STOP', ticker: '3017', name: '奇鋐', allocation_pct: 0,
+              trigger_price_max: null, target_price: 780.0, stop_loss: 682.0,
+              catalyst_2_4w: '帳面獲利已逾 10%，上移移動停損至 682 鎖住核心利潤。',
+              invalidation_short_term: '跌破 682 或量價背離跌破 5 日線'
+            }
+          ],
+          summary: {
+            total_return_pct: 10.85, benchmark_0050_pct: 3.80, benchmark_otc_pct: 5.10, benchmark_exm_pct: 2.10,
+            excess_vs_0050_pct: 7.05, excess_vs_otc_pct: 5.75, excess_vs_exm_pct: 8.75,
+            mdd_pct: -1.42, win_rate_pct: 66.67, avg_win_loss_ratio: 2.45,
+            cash_ratio_pct: 30.90, realized_pnl: 64386, unrealized_pnl: 44114,
+            closed_trades: 3, open_positions: 4, total_fees_paid: 6820
+          }
+        },
+        trades: {
+          trades: [
+            {
+              trade_id: 'T20261103-01', ticker: '2345', name: '智邦', status: 'CLOSED',
+              entry_date: '2026-11-03', entry_price: 582.0, exit_date: '2026-11-12', exit_price: 658.0,
+              net_return_pct: 12.39, realized_pnl: 24500, exit_reason: '觸及目標價 658 停利出場',
+              catalyst_2_4w: '800G 交換器放量出貨＋10月營收創歷史新高催化。',
+              invalidation_short_term: '跌破 550 或投信連賣 3 日',
+              attribution: { trading_days_tracked: 13, mfe_5d_pct: 8.42, mae_5d_pct: -1.20, mfe_10d_pct: 14.95, mae_10d_pct: -1.20, mfe_20d_pct: 15.80, mae_20d_pct: -1.20 }
+            },
+            {
+              trade_id: 'T20261104-01', ticker: '3661', name: '世芯-KY', status: 'CLOSED',
+              entry_date: '2026-11-04', entry_price: 2380.0, exit_date: '2026-11-09', exit_price: 2260.0,
+              net_return_pct: -5.61, realized_pnl: -11200, exit_reason: '觸及停損線 2260 紀律停損',
+              catalyst_2_4w: '北美大客戶新世代 ASIC 專案法說會釋出指引。',
+              invalidation_short_term: '跌破 2260 支撐',
+              attribution: { trading_days_tracked: 12, mfe_5d_pct: 1.85, mae_5d_pct: -6.10, mfe_10d_pct: 3.10, mae_10d_pct: -7.40, mfe_20d_pct: 4.05, mae_20d_pct: -7.40 }
+            },
+            {
+              trade_id: 'T20261105-01', ticker: '2368', name: '金像電', status: 'CLOSED',
+              entry_date: '2026-11-05', entry_price: 215.0, exit_date: '2026-11-18', exit_price: 248.5,
+              net_return_pct: 14.90, realized_pnl: 29450, exit_reason: '觸及目標價 248.5 停利出場',
+              catalyst_2_4w: 'AI 伺服器 UBB 主板滲透率提升，投信連買 5 日。',
+              invalidation_short_term: '跌破 202 或外資投信同步轉賣',
+              attribution: { trading_days_tracked: 11, mfe_5d_pct: 6.98, mae_5d_pct: -0.93, mfe_10d_pct: 16.28, mae_10d_pct: -0.93, mfe_20d_pct: 17.44, mae_20d_pct: -0.93 }
+            },
+            {
+              trade_id: 'T20261109-01', ticker: '3017', name: '奇鋐', status: 'OPEN',
+              entry_date: '2026-11-09', entry_price: 645.0, exit_date: null, exit_price: null,
+              net_return_pct: 10.64, realized_pnl: null, exit_reason: null,
+              catalyst_2_4w: '水冷板與快接頭 11 月出貨量月增動能強，投信連 4 日加碼。',
+              invalidation_short_term: '收盤跌破 668 或投信連賣 3 日',
+              attribution: { trading_days_tracked: 9, mfe_5d_pct: 7.60, mae_5d_pct: -1.40, mfe_10d_pct: 12.10, mae_10d_pct: -1.40, mfe_20d_pct: null, mae_20d_pct: null }
+            },
+            {
+              trade_id: 'T20261112-01', ticker: '3163', name: '波若威', status: 'OPEN',
+              entry_date: '2026-11-12', entry_price: 142.0, exit_date: null, exit_price: null,
+              net_return_pct: 10.95, realized_pnl: null, exit_reason: null,
+              catalyst_2_4w: '北美 800G 光收發模組拉貨旺季＋投信由賣轉買。',
+              invalidation_short_term: '跌破 145 或量縮低於 20 日均量 70%',
+              attribution: { trading_days_tracked: 6, mfe_5d_pct: 9.86, mae_5d_pct: -0.70, mfe_10d_pct: 12.68, mae_10d_pct: -0.70, mfe_20d_pct: null, mae_20d_pct: null }
+            }
+          ]
+        },
+        nav: { records },
+        watchlist: {
+          as_of_date: '2026-11-20',
+          universe_count: 1842,
+          passed_filter_count: 416,
+          excluded_summary: { low_liquidity: 1245, excluded_industry: 118, overextended_bias: 39, insufficient_history: 24 },
+          candidates: [
+            { ticker: '3324', name: '雙鴻', market: 'TPEx', industry_name: '電子零組件業', cyclical_warning: false, close: 681.0, pct_change: 4.13, bias_20d_pct: 4.82, volume_ratio_20d: 1.94, avg_turnover_20d_m: 1820.5, trust_signal: '投信由賣轉買(連買2日)', foreign_net_shares: 842000, trust_net_shares: 415000 },
+            { ticker: '3363', name: '上詮', market: 'TPEx', industry_name: '通信網路業', cyclical_warning: false, close: 218.5, pct_change: 3.55, bias_20d_pct: 6.15, volume_ratio_20d: 1.72, avg_turnover_20d_m: 940.2, trust_signal: '投信連買3日', foreign_net_shares: 310000, trust_net_shares: 265000 },
+            { ticker: '2327', name: '國巨', market: 'TWSE', industry_name: '電子零組件業', cyclical_warning: true, close: 612.0, pct_change: 2.34, bias_20d_pct: 3.10, volume_ratio_20d: 1.58, avg_turnover_20d_m: 1450.0, trust_signal: '投信由賣轉買(連買2日)', foreign_net_shares: 520000, trust_net_shares: 190000 }
+          ]
+        },
+        weekly: {
+          reports: [
+            {
+              week_ending: '2026-11-20',
+              headline: 'AI 散熱與矽光子主線延續，選股 10 日 MFE 顯著領先大盤；下週嚴控追高乖離。',
+              market_regime: 'BULLISH',
+              performance_review: {
+                selection_quality_diagnosis: '近 5 筆標的 5 日平均 MFE 達 +6.94%、MAE 僅 -2.07%，顯示「投信由賣轉買＋量增站上 20MA」篩選模型具備優良短線勝率。',
+                execution_diagnosis: '智邦與金像電皆紀律吃到雙位數波段，世芯-KY 觸及 -5.6% 停損後 10 日 MAE 續探 -7.4%，證實短期停損保護有效。',
+                key_lessons: [
+                  '對獲利已超過 +8% 的持股及時透過 UPDATE_STOP 上移停損至成本上方，避免回吐。',
+                  '景氣循環電子零件（如被動元件）除非報價明確翻揚，否則不輕易追進。'
+                ]
+              },
+              sector_themes: [
+                { theme: 'AI 水冷散熱與機櫃電源', catalyst_window: '未來 2~3 週 11 月營收公布與北美 CSP 拉貨旺季', key_tickers: ['3017', '3324', '2308'], risk_factors: '若輝達供應鏈傳遞延且投信連續 3 日調節須立即降倉' },
+                { theme: '800G / CPO 矽光子網通', catalyst_window: '年底光通訊展會與法說會密集釋出明年訂單能見度', key_tickers: ['3163', '3363', '2345'], risk_factors: '中小型股波動大，單日爆量長黑吞噬即視為轉弱訊號' }
+              ],
+              next_week_action_plan: '維持 65%~75% 持股水位，保留約 25%~35% 現金因應月初月營收驚喜股；嚴守 20% 單檔上限。'
+            }
+          ]
+        }
+      };
+    }
+
+    function toggleDemoMode() {
+      demoMode = !demoMode;
+      const btn = document.getElementById('btn-demo-toggle');
+      const badge = document.getElementById('data-mode-badge');
+      if (demoMode) {
+        btn.textContent = '返回真實帳本';
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>示範預覽模式';
+      } else {
+        btn.textContent = '預覽示範資料';
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>真實模擬帳本';
+      }
+      renderAll();
+    }
+
+    function getActiveData() {
+      return demoMode ? getDemoData() : liveData;
+    }
+
+    // =========================================================================
+    // Rendering Functions
+    // =========================================================================
+    function renderAll() {
+      const data = getActiveData();
+      renderHeaderAndKPIs(data);
+      renderNavChart(data);
+      renderHoldingsAndOrders(data);
+      renderAttributionTable(data);
+      renderWatchlist(data);
+      renderWeeklyReports(data);
+    }
+
+    function renderHeaderAndKPIs({ state, portfolio, nav, trades, watchlist, weekly }) {
+      const summary = portfolio?.summary || {};
+      const asOf = portfolio?.as_of_date || state?.last_completed_date || '尚未啟動';
+      const days = state?.trading_days_completed ?? (nav?.records?.length || 0);
+
+      document.getElementById('header-subtitle').textContent =
+        `最新資料日：${asOf} ｜ 已追蹤 ${days} 個交易日 ｜ 來回交易成本 0.6%`;
+      document.getElementById('as-of-pill').textContent = asOf;
+      document.getElementById('market-view-text').textContent =
+        portfolio?.market_view || '系統已就緒，等待首個交易日盤後自動執行。';
+
+      const cashRatio = Number(summary.cash_ratio_pct ?? 100);
+      document.getElementById('cash-ratio-top').textContent = `${cashRatio.toFixed(1)}%`;
+      document.getElementById('cash-bar-fill').style.width = `${Math.min(100, Math.max(0, cashRatio))}%`;
+
+      document.getElementById('kpi-equity').textContent = fmtNTD(portfolio?.total_equity ?? 1000000);
+      document.getElementById('kpi-cash').textContent = fmtNTD(portfolio?.cash ?? 1000000);
+
+      const retEl = document.getElementById('kpi-return');
+      retEl.textContent = fmtPct(summary.total_return_pct ?? 0);
+      retEl.className = `font-mono ${pctColor(summary.total_return_pct ?? 0)}`;
+
+      const a50 = summary.excess_vs_0050_pct ?? 0;
+      const elA50 = document.getElementById('kpi-alpha-0050');
+      elA50.textContent = fmtPct(a50);
+      elA50.className = `mt-2 font-mono text-xl sm:text-2xl font-bold ${pctColor(a50)}`;
+      document.getElementById('kpi-bench-0050').textContent = `0050 ${fmtPct(summary.benchmark_0050_pct ?? 0)}`;
+
+      const aOtc = summary.excess_vs_otc_pct ?? 0;
+      const elAOtc = document.getElementById('kpi-alpha-otc');
+      elAOtc.textContent = fmtPct(aOtc);
+      elAOtc.className = `mt-2 font-mono text-xl sm:text-2xl font-bold ${pctColor(aOtc)}`;
+      document.getElementById('kpi-bench-otc').textContent = `OTC ${fmtPct(summary.benchmark_otc_pct ?? 0)}`;
+
+      const mdd = summary.mdd_pct ?? 0;
+      const elMdd = document.getElementById('kpi-mdd');
+      elMdd.textContent = fmtPct(mdd, false);
+      elMdd.className = `mt-2 font-mono text-xl sm:text-2xl font-bold ${mdd < 0 ? 'text-twdown' : 'text-slate-200'}`;
+      document.getElementById('kpi-alpha-exm').textContent = `vs exm ${fmtPct(summary.excess_vs_exm_pct ?? 0)}`;
+
+      document.getElementById('kpi-winrate').textContent = `${Number(summary.win_rate_pct ?? 0).toFixed(1)}%`;
+      document.getElementById('kpi-payoff').textContent = Number(summary.avg_win_loss_ratio ?? 0).toFixed(2);
+      document.getElementById('kpi-trades-meta').textContent =
+        `平倉 ${summary.closed_trades ?? 0} 筆 · 累計成本 $${Math.round(summary.total_fees_paid ?? 0).toLocaleString()}`;
+
+      document.getElementById('badge-holdings').textContent = `(${(portfolio?.holdings || []).length})`;
+      document.getElementById('badge-trades').textContent = `(${(trades?.trades || []).length})`;
+      document.getElementById('badge-watchlist').textContent = `(${(watchlist?.candidates || []).length})`;
+      document.getElementById('badge-weekly').textContent = `(${(weekly?.reports || []).length})`;
+    }
+
+    function setChartRange(range) {
+      currentRange = range;
+      document.querySelectorAll('.range-btn').forEach(btn => {
+        btn.classList.toggle('tab-active', btn.dataset.range === range);
+      });
+      renderNavChart(getActiveData());
+    }
+
+    function renderNavChart({ nav }) {
+      let records = nav?.records || [];
+      const emptyEl = document.getElementById('chart-empty-state');
+      if (!records.length) {
+        emptyEl.classList.remove('hidden');
+        if (navChartInstance) { navChartInstance.destroy(); navChartInstance = null; }
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      if (currentRange === '20') records = records.slice(-20);
+      else if (currentRange === '60') records = records.slice(-60);
+
+      const labels = records.map(r => r.date);
+      const ctx = document.getElementById('navChart').getContext('2d');
+      const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+      gradient.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
+      gradient.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+
+      if (navChartInstance) navChartInstance.destroy();
+      navChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Gemini 模擬帳戶 (%)',
+              data: records.map(r => r.nav_return_pct),
+              borderColor: '#38bdf8',
+              backgroundColor: gradient,
+              borderWidth: 2.5,
+              fill: true,
+              tension: 0.25,
+              pointRadius: records.length > 30 ? 0 : 3,
+              pointHoverRadius: 5,
+            },
+            {
+              label: '0050 含息基準 (%)',
+              data: records.map(r => r.benchmark_0050_pct),
+              borderColor: '#f59e0b',
+              borderWidth: 1.8,
+              borderDash: [5, 4],
+              tension: 0.25,
+              pointRadius: 0,
+            },
+            {
+              label: '櫃買指數 OTC (%)',
+              data: records.map(r => r.benchmark_otc_pct),
+              borderColor: '#a855f7',
+              borderWidth: 1.8,
+              tension: 0.25,
+              pointRadius: 0,
+            },
+            {
+              label: '全市場中位數 exm (%)',
+              data: records.map(r => r.benchmark_exm_pct),
+              borderColor: '#64748b',
+              borderWidth: 1.4,
+              borderDash: [2, 3],
+              tension: 0.25,
+              pointRadius: 0,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'end',
+              labels: { color: '#cbd5e1', usePointStyle: true, boxWidth: 8, font: { size: 12 } }
+            },
+            tooltip: {
+              backgroundColor: 'rgba(15, 22, 36, 0.96)',
+              borderColor: 'rgba(148, 163, 184, 0.25)',
+              borderWidth: 1,
+              titleColor: '#f8fafc',
+              bodyColor: '#e2e8f0',
+              padding: 10,
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}: ${fmtPct(ctx.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(148, 163, 184, 0.08)' },
+              ticks: { color: '#94a3b8', maxTicksLimit: 8, font: { family: 'JetBrains Mono', size: 11 } }
+            },
+            y: {
+              grid: { color: 'rgba(148, 163, 184, 0.08)' },
+              ticks: {
+                color: '#94a3b8',
+                font: { family: 'JetBrains Mono', size: 11 },
+                callback: (v) => `${v > 0 ? '+' : ''}${v}%`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderHoldingsAndOrders({ portfolio }) {
+      const holdings = portfolio?.holdings || [];
+      const grid = document.getElementById('holdings-grid');
+      if (!holdings.length) {
+        grid.innerHTML = `
+          <div class="glass-card rounded-2xl p-8 text-center col-span-full text-slate-400 text-sm">
+            目前空手持有 100% 現金，等待具高勝率 2~4 週催化劑之標的出現。
+          </div>`;
+      } else {
+        grid.innerHTML = holdings.map(h => {
+          const stop = Number(h.stop_loss || 0);
+          const target = Number(h.target_price || 0);
+          const curr = Number(h.current_price || h.avg_cost || 0);
+          const span = target > stop ? (target - stop) : 1;
+          const progress = Math.min(100, Math.max(0, ((curr - stop) / span) * 100));
+          const ret = Number(h.unrealized_return_pct ?? 0);
+          const pnl = Number(h.unrealized_pnl ?? 0);
+
+          return `
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-sky-500/35 transition">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-base font-bold text-white">${escapeHtml(h.ticker)}</span>
+                    <span class="text-base font-bold text-slate-100">${escapeHtml(h.name)}</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">${escapeHtml(h.industry_name || h.market || '')}</span>
+                  </div>
+                  <div class="text-xs text-slate-400 mt-1 font-mono">
+                    進場 ${escapeHtml(h.entry_date)} · 持有 ${h.holding_days || 1} 日 · ${Number(h.shares).toLocaleString()} 股 (${Number(h.weight_pct || 0).toFixed(1)}%)
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="font-mono text-lg font-bold ${pctColor(ret)}">${fmtPct(ret)}</div>
+                  <div class="font-mono text-xs ${pctColor(pnl)}">${pnl >= 0 ? '+' : ''}${Math.round(pnl).toLocaleString()} 元</div>
+                </div>
+              </div>
+
+              <!-- Price metrics -->
+              <div class="grid grid-cols-4 gap-2 text-center bg-surface-900/70 rounded-xl p-2.5 font-mono text-xs">
+                <div><div class="text-slate-500 text-[10px]">成本</div><div class="text-slate-200 font-semibold">${fmtNum(h.avg_cost)}</div></div>
+                <div><div class="text-slate-500 text-[10px]">現價</div><div class="text-white font-bold">${fmtNum(curr)}</div></div>
+                <div><div class="text-twdown text-[10px]">停損線</div><div class="text-twdown font-semibold">${fmtNum(stop)}</div></div>
+                <div><div class="text-twup text-[10px]">目標價</div><div class="text-twup font-semibold">${fmtNum(target)}</div></div>
+              </div>
+
+              <!-- Stop -> Current -> Target bar -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                  <span>停損 ${fmtNum(stop)}</span>
+                  <span>目標進度 ${progress.toFixed(0)}%</span>
+                  <span>目標 ${fmtNum(target)}</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden relative">
+                  <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sky-400 to-rose-500" style="width: ${progress}%"></div>
+                </div>
+              </div>
+
+              <!-- Catalyst & Short-term Invalidation -->
+              <div class="space-y-2 text-xs border-t border-slate-800/80 pt-3">
+                <div>
+                  <span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-medium mr-1.5">2~4週催化</span>
+                  <span class="text-slate-200 leading-relaxed">${escapeHtml(h.catalyst_2_4w)}</span>
+                </div>
+                <div>
+                  <span class="inline-block px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 font-medium mr-1.5">短期看錯</span>
+                  <span class="text-slate-300 leading-relaxed">${escapeHtml(h.invalidation_short_term)}</span>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      const orders = portfolio?.pending_orders || [];
+      const orderContainer = document.getElementById('pending-orders-container');
+      if (!orders.length) {
+        orderContainer.innerHTML = `
+          <div class="glass-card rounded-xl p-5 text-center text-xs text-slate-400">
+            目前無隔日待觸發條件單。
+          </div>`;
+      } else {
+        orderContainer.innerHTML = orders.map(o => {
+          const badgeStyle = o.action === 'BUY'
+            ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+            : o.action === 'SELL'
+              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+              : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+          return `
+            <div class="glass-card rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded border text-xs font-mono font-semibold ${badgeStyle}">${escapeHtml(o.action)}</span>
+                  <span class="font-mono font-bold text-white">${escapeHtml(o.ticker)}</span>
+                  <span class="font-semibold text-slate-100">${escapeHtml(o.name)}</span>
+                  ${o.action === 'BUY' ? `<span class="text-xs font-mono text-sky-300">目標權重 ${o.allocation_pct}%</span>` : ''}
+                </div>
+                <p class="text-xs text-slate-300">${escapeHtml(o.catalyst_2_4w)}</p>
+                <p class="text-[11px] text-slate-400">看錯條件：${escapeHtml(o.invalidation_short_term)}</p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0 font-mono text-xs bg-surface-900/80 rounded-lg px-3 py-2">
+                ${o.trigger_price_max ? `<div><span class="text-slate-500 block text-[10px]">買進上限</span><span class="text-white font-semibold">${fmtNum(o.trigger_price_max)}</span></div>` : ''}
+                ${o.stop_loss ? `<div><span class="text-slate-500 block text-[10px]">停損價</span><span class="text-twdown font-semibold">${fmtNum(o.stop_loss)}</span></div>` : ''}
+                ${o.target_price ? `<div><span class="text-slate-500 block text-[10px]">目標價</span><span class="text-twup font-semibold">${fmtNum(o.target_price)}</span></div>` : ''}
+              </div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    function setTradeFilter(f) {
+      currentTradeFilter = f;
+      document.querySelectorAll('.tfilter-btn').forEach(btn => {
+        btn.classList.toggle('tab-active', btn.dataset.tfilter === f);
+      });
+      renderAttributionTable(getActiveData());
+    }
+
+    function renderMfeMaeCell(mfe, mae) {
+      if (mfe === null || mfe === undefined) {
+        return `<span class="font-mono text-xs text-slate-500">追蹤中</span>`;
+      }
+      return `
+        <div class="font-mono text-xs inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-900">
+          <span class="text-twup font-semibold">${fmtPct(mfe)}</span>
+          <span class="text-slate-600">/</span>
+          <span class="text-twdown">${fmtPct(mae)}</span>
+        </div>`;
+    }
+
+    function renderAttributionTable({ trades, portfolio }) {
+      let list = [...(trades?.trades || [])].reverse();
+      if (currentTradeFilter !== 'ALL') {
+        list = list.filter(t => t.status === currentTradeFilter);
+      }
+      const holdingsById = Object.fromEntries((portfolio?.holdings || []).map(h => [h.trade_id, h]));
+      const tbody = document.getElementById('attribution-tbody');
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400">尚無歷史交易紀錄</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(t => {
+        const attr = t.attribution || {};
+        const openH = holdingsById[t.trade_id];
+        const retVal = t.status === 'CLOSED' ? t.net_return_pct : (openH ? openH.unrealized_return_pct : t.net_return_pct);
+        const statusBadge = t.status === 'OPEN'
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-sky-500/15 text-sky-300 border border-sky-500/30">持有中</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[11px] bg-slate-700/60 text-slate-300">已平倉</span>';
+
+        return `
+          <tr class="hover:bg-surface-850/60 transition">
+            <td class="px-4 py-3 whitespace-nowrap">
+              <div class="font-mono font-bold text-white">${escapeHtml(t.ticker)} <span class="font-sans font-semibold text-slate-200">${escapeHtml(t.name)}</span></div>
+              <div class="font-mono text-[11px] text-slate-400">${escapeHtml(t.entry_date)}${t.exit_date ? ' → ' + escapeHtml(t.exit_date) : ''}</div>
+            </td>
+            <td class="px-3 py-3 whitespace-nowrap">${statusBadge}</td>
+            <td class="px-3 py-3 text-right font-mono text-xs whitespace-nowrap">
+              <div class="text-slate-200">${fmtNum(t.entry_price)}</div>
+              <div class="text-slate-400">${t.exit_price ? fmtNum(t.exit_price) : (openH ? fmtNum(openH.current_price) : '--')}</div>
+            </td>
+            <td class="px-3 py-3 text-right font-mono font-bold whitespace-nowrap ${pctColor(retVal)}">${fmtPct(retVal)}</td>
+            <td class="px-3 py-3 text-center whitespace-nowrap">${renderMfeMaeCell(attr.mfe_5d_pct, attr.mae_5d_pct)}</td>
+            <td class="px-3 py-3 text-center whitespace-nowrap">${renderMfeMaeCell(attr.mfe_10d_pct, attr.mae_10d_pct)}</td>
+            <td class="px-3 py-3 text-center whitespace-nowrap">${renderMfeMaeCell(attr.mfe_20d_pct, attr.mae_20d_pct)}</td>
+            <td class="px-4 py-3 text-xs text-slate-300 max-w-xs">
+              <div class="line-clamp-2">${escapeHtml(t.catalyst_2_4w)}</div>
+              ${t.exit_reason ? `<div class="text-[11px] text-amber-300/90 mt-0.5">出場：${escapeHtml(t.exit_reason)}</div>` : ''}
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderWatchlist({ watchlist }) {
+      const ex = watchlist?.excluded_summary || {};
+      const cands = watchlist?.candidates || [];
+      document.getElementById('funnel-cards').innerHTML = [
+        { label: '全市場掃描', val: watchlist?.universe_count || 0, color: 'text-white' },
+        { label: '低流動性剔除', val: ex.low_liquidity || 0, color: 'text-slate-400' },
+        { label: '營建/生技剔除', val: ex.excluded_industry || 0, color: 'text-slate-400' },
+        { label: '20MA正乖離過大', val: ex.overextended_bias || 0, color: 'text-amber-300' },
+        { label: '籌碼異動候選', val: cands.length, color: 'text-sky-400' },
+      ].map(item => `
+        <div class="glass-card rounded-xl p-3.5 text-center">
+          <div class="text-[11px] text-slate-400">${item.label}</div>
+          <div class="mt-1 font-mono text-xl font-bold ${item.color}">${Number(item.val).toLocaleString()}</div>
+        </div>`).join('');
+
+      const tbody = document.getElementById('watchlist-tbody');
+      if (!cands.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400">今日尚無觸發籌碼異動條件之候選股</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = cands.map(c => `
+        <tr class="hover:bg-surface-850/60">
+          <td class="px-4 py-3">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono font-bold text-white">${escapeHtml(c.ticker)}</span>
+              <span class="font-semibold text-slate-200">${escapeHtml(c.name)}</span>
+              ${c.cyclical_warning ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/15 text-amber-300 border border-amber-500/30">景氣循環警示</span>' : ''}
+            </div>
+            <div class="text-[11px] text-slate-400">${escapeHtml(c.market)} · ${escapeHtml(c.industry_name)}</div>
+          </td>
+          <td class="px-3 py-3 text-right font-mono">
+            <div class="text-white font-semibold">${fmtNum(c.close)}</div>
+            <div class="text-xs ${pctColor(c.pct_change)}">${fmtPct(c.pct_change)}</div>
+          </td>
+          <td class="px-3 py-3 text-right font-mono text-xs text-slate-200">${fmtPct(c.bias_20d_pct)}</td>
+          <td class="px-3 py-3 text-right font-mono text-xs text-sky-300 font-semibold">${fmtNum(c.volume_ratio_20d, 2)}x</td>
+          <td class="px-3 py-3 text-right font-mono text-xs text-slate-300">${fmtNum(c.avg_turnover_20d_m, 1)}M</td>
+          <td class="px-3 py-3 text-xs"><span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">${escapeHtml(c.trust_signal)}</span></td>
+          <td class="px-3 py-3 text-right font-mono text-xs">
+            <span class="${pctColor(c.foreign_net_shares)}">${Math.round((c.foreign_net_shares || 0) / 1000).toLocaleString()}</span> /
+            <span class="${pctColor(c.trust_net_shares)}">${Math.round((c.trust_net_shares || 0) / 1000).toLocaleString()}</span>
+          </td>
+        </tr>`).join('');
+    }
+
+    function renderWeeklyReports({ weekly }) {
+      const reports = [...(weekly?.reports || [])].reverse();
+      const container = document.getElementById('weekly-reports-container');
+      if (!reports.length) {
+        container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-sm text-slate-400">尚未產生每週六研究報告（執行 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">python run_weekly.py</code> 後顯示）。</div>`;
+        return;
+      }
+      container.innerHTML = reports.map(r => {
+        const pr = r.performance_review || {};
+        const regimeColor = r.market_regime === 'BULLISH'
+          ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+          : r.market_regime === 'DEFENSIVE'
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+            : 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+        return `
+          <article class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <div class="font-mono text-xs text-slate-400">週報截止日：${escapeHtml(r.week_ending)}</div>
+                <h3 class="text-base font-bold text-white mt-0.5">${escapeHtml(r.headline)}</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full border text-xs font-mono font-semibold ${regimeColor}">${escapeHtml(r.market_regime)}</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="bg-surface-900/70 rounded-xl p-4 space-y-1.5">
+                <div class="text-sky-400 font-semibold text-xs">選股品質診斷（MFE / MAE）</div>
+                <p class="text-slate-200 leading-relaxed">${escapeHtml(pr.selection_quality_diagnosis)}</p>
+              </div>
+              <div class="bg-surface-900/70 rounded-xl p-4 space-y-1.5">
+                <div class="text-indigo-400 font-semibold text-xs">交易執行與紀律診斷</div>
+                <p class="text-slate-200 leading-relaxed">${escapeHtml(pr.execution_diagnosis)}</p>
+              </div>
+            </div>
+
+            ${(pr.key_lessons || []).length ? `
+              <div class="text-xs sm:text-sm">
+                <div class="text-slate-400 font-semibold mb-1.5">下週修正紀律：</div>
+                <ul class="list-disc list-inside space-y-1 text-slate-200">
+                  ${pr.key_lessons.map(l => `<li>${escapeHtml(l)}</li>`).join('')}
+                </ul>
+              </div>` : ''}
+
+            ${(r.sector_themes || []).length ? `
+              <div class="space-y-2">
+                <div class="text-xs text-slate-400 font-semibold">未來 2~4 週重點追蹤主線：</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  ${r.sector_themes.map(st => `
+                    <div class="rounded-xl border border-slate-800 bg-surface-900/50 p-3.5 text-xs space-y-1">
+                      <div class="font-bold text-white flex items-center justify-between gap-2">
+                        <span>${escapeHtml(st.theme)}</span>
+                        <span class="font-mono text-sky-300">${(st.key_tickers || []).map(escapeHtml).join(', ')}</span>
+                      </div>
+                      <div class="text-slate-300">催化窗口：${escapeHtml(st.catalyst_window)}</div>
+                      <div class="text-slate-400">失效風險：${escapeHtml(st.risk_factors)}</div>
+                    </div>`).join('')}
+                </div>
+              </div>` : ''}
+
+            <div class="rounded-xl bg-sky-500/10 border border-sky-500/20 p-3.5 text-xs sm:text-sm text-sky-100">
+              <strong class="text-sky-300">下週操作計畫：</strong>${escapeHtml(r.next_week_action_plan)}
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function switchTab(name) {
+      ['holdings', 'attribution', 'watchlist', 'weekly'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== name);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.toggle('tab-active', t === name);
+        btn.classList.toggle('text-slate-300', t !== name);
+      });
+    }
+
+    // Boot
+    loadAllData();
+  </script>
+</body>
+</html>

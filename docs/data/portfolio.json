@@ -1,0 +1,24 @@
+{
+  "as_of_date": null,
+  "initial_capital": 1000000.0,
+  "cash": 1000000.0,
+  "total_equity": 1000000.0,
+  "market_view": "系統已初始化，等待首個交易日盤後啟動決策。",
+  "holdings": [],
+  "pending_orders": [],
+  "summary": {
+    "total_return_pct": 0.0,
+    "excess_vs_0050_pct": 0.0,
+    "excess_vs_otc_pct": 0.0,
+    "excess_vs_exm_pct": 0.0,
+    "mdd_pct": 0.0,
+    "win_rate_pct": 0.0,
+    "avg_win_loss_ratio": 0.0,
+    "cash_ratio_pct": 100.0,
+    "realized_pnl": 0.0,
+    "unrealized_pnl": 0.0,
+    "closed_trades": 0,
+    "open_positions": 0,
+    "total_fees_paid": 0.0
+  }
+}

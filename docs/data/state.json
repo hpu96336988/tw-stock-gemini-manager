@@ -1,0 +1,15 @@
+{
+  "last_completed_date": null,
+  "last_weekly_report_date": null,
+  "inception_date": null,
+  "last_run_at": null,
+  "last_status": "INITIALIZED",
+  "benchmark_baselines": {
+    "0050_base_price": null,
+    "0050_dividend_adjusted": false,
+    "otc_base_index": null,
+    "taiex_base_index": null,
+    "exm_cumulative_factor": 1.0
+  },
+  "trading_days_completed": 0
+}

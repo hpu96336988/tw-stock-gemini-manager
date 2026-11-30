@@ -1,0 +1,12 @@
+{
+  "as_of_date": null,
+  "universe_count": 0,
+  "passed_filter_count": 0,
+  "excluded_summary": {
+    "low_liquidity": 0,
+    "excluded_industry": 0,
+    "overextended_bias": 0,
+    "insufficient_history": 0
+  },
+  "candidates": []
+}
