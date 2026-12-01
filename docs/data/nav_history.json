@@ -15,6 +15,38 @@
       "excess_vs_0050_pct": 0.0,
       "excess_vs_otc_pct": 0.0,
       "excess_vs_exm_pct": 0.0
+    },
+    {
+      "date": "2026-11-30",
+      "equity": 1009388.01,
+      "cash": 819740.01,
+      "cash_ratio_pct": 81.21,
+      "holdings_count": 1,
+      "nav_return_pct": 0.94,
+      "benchmark_0050_pct": 4.87,
+      "benchmark_0050_dividend_adjusted": false,
+      "benchmark_otc_pct": 0.0,
+      "benchmark_taiex_pct": 4.61,
+      "benchmark_exm_pct": 3.53,
+      "excess_vs_0050_pct": -3.93,
+      "excess_vs_otc_pct": 0.94,
+      "excess_vs_exm_pct": -2.59
+    },
+    {
+      "date": "2026-12-01",
+      "equity": 1007193.01,
+      "cash": 819740.01,
+      "cash_ratio_pct": 81.39,
+      "holdings_count": 1,
+      "nav_return_pct": 0.72,
+      "benchmark_0050_pct": 5.95,
+      "benchmark_0050_dividend_adjusted": false,
+      "benchmark_otc_pct": 0.0,
+      "benchmark_taiex_pct": 5.68,
+      "benchmark_exm_pct": 6.59,
+      "excess_vs_0050_pct": -5.23,
+      "excess_vs_otc_pct": 0.72,
+      "excess_vs_exm_pct": -5.87
     }
   ]
 }

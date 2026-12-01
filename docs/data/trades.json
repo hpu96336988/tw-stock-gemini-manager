@@ -1,3 +1,46 @@
 {
-  "trades": []
+  "trades": [
+    {
+      "trade_id": "T20261130-01",
+      "ticker": "6285",
+      "name": "啟碁",
+      "market": "TWSE",
+      "industry_name": "通信網路業",
+      "is_0050": false,
+      "status": "OPEN",
+      "entry_date": "2026-11-30",
+      "entry_price": 205.0,
+      "shares": 878,
+      "buy_fee": 269.99,
+      "sell_fee": 0.0,
+      "total_cost": 269.99,
+      "target_price": 242.0,
+      "stop_loss": 187.0,
+      "catalyst_2_4w": "美國FCC核准SpaceX部署衛星題材點火低軌衛星終端拉貨，疊加800G企業級交換器Q4放量與越南廠產能開出，市場聚焦12月初將公布之11月營收延續高檔動能（Q4挑戰500億元）及投信連買3日帶量2.64倍突破200元關卡之年底作帳起點。",
+      "invalidation_short_term": "收盤跌破187元（跌破20日均線）、爆量長黑跌破193元或投信連續2日轉賣，或11月單月營收較前月大幅衰退",
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "realized_pnl": null,
+      "net_return_pct": null,
+      "attribution": {
+        "trading_days_tracked": 1,
+        "mfe_5d_pct": 12.68,
+        "mae_5d_pct": 3.66,
+        "mfe_10d_pct": null,
+        "mae_10d_pct": null,
+        "mfe_20d_pct": null,
+        "mae_20d_pct": null,
+        "daily_highs": [
+          231.0
+        ],
+        "daily_lows": [
+          212.5
+        ],
+        "tracked_dates": [
+          "2026-12-01"
+        ]
+      }
+    }
+  ]
 }
