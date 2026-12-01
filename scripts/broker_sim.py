@@ -97,13 +97,18 @@ def simulate_trading_day(
     trades_doc: Dict[str, Any],
     snapshot: Dict[str, Any],
     config: AppConfig,
+    intraday: bool = False,
 ) -> List[Dict[str, Any]]:
     """
-    Simulate execution on today's official OHLC data for:
+    Simulate execution on today's OHLC (post-market) or live intraday quotes for:
     1) Pending UPDATE_STOP orders
     2) Existing holdings: explicit SELL, automatic stop-loss, and automatic take-profit
     3) Pending conditional BUY orders (enforcing 0.6% round-trip cost split & risk limits)
-    Returns a list of execution events for logging & webhook notification.
+
+    When intraday=True:
+    - Executed orders are removed from pending_orders immediately (no duplicate fills at 12:50 / 16:30).
+    - Unfilled BUY orders remain in pending_orders for later sessions today.
+    - Existing holdings' holding_days are not incremented until post-market settlement.
     """
     iso_date = snapshot["date"]
     stocks = snapshot.get("stocks", {})
@@ -112,6 +117,7 @@ def simulate_trading_day(
     pending_orders: List[Dict[str, Any]] = portfolio.get("pending_orders", [])
     cash = float(portfolio.get("cash", config.initial_capital))
     events: List[Dict[str, Any]] = []
+    remaining_pending_orders: List[Dict[str, Any]] = []
 
     sell_orders_by_ticker: Dict[str, Dict[str, Any]] = {}
     buy_orders: List[Dict[str, Any]] = []
@@ -154,6 +160,8 @@ def simulate_trading_day(
         quote = stocks.get(ticker)
         if not quote:
             surviving_holdings.append(h)
+            if intraday and ticker in sell_orders_by_ticker:
+                remaining_pending_orders.append(sell_orders_by_ticker[ticker])
             continue
 
         open_p = float(quote["open"])
@@ -161,13 +169,14 @@ def simulate_trading_day(
         low_p = float(quote["low"])
         close_p = float(quote["close"])
 
-        # Explicit manager SELL executes at today's open
+        # Explicit manager SELL: executes at live price (intraday) or open (post-market)
         if ticker in sell_orders_by_ticker:
             sell_order = sell_orders_by_ticker[ticker]
+            exec_price = close_p if intraday else open_p
             reason = f"經理人主動賣出：{sell_order.get('catalyst_2_4w', '條件出場')}"
             proceeds, ev = _close_holding(
                 holding=h,
-                exit_price=open_p,
+                exit_price=exec_price,
                 exit_date=iso_date,
                 exit_reason=reason,
                 trades=trades,
@@ -180,8 +189,8 @@ def simulate_trading_day(
         stop_loss = h.get("stop_loss")
         target_price = h.get("target_price")
 
-        stop_hit = stop_loss is not None and low_p <= float(stop_loss)
-        target_hit = target_price is not None and high_p >= float(target_price)
+        stop_hit = stop_loss is not None and (low_p <= float(stop_loss) or close_p <= float(stop_loss))
+        target_hit = target_price is not None and (high_p >= float(target_price) or close_p >= float(target_price))
 
         # Conservative intrabar rule: if open already gaps above target, take-profit wins;
         # otherwise if both stop and target hit same bar, assume stop-loss triggered first.
@@ -200,8 +209,9 @@ def simulate_trading_day(
             continue
 
         if stop_hit:
-            # If market gaps down below stop_loss, fill honestly at open_p
-            fill_price = min(open_p, float(stop_loss))
+            # If market gaps down below stop_loss, fill honestly at open_p (or live price if lower)
+            ref_p = min(open_p, close_p) if intraday else open_p
+            fill_price = min(ref_p, float(stop_loss))
             proceeds, ev = _close_holding(
                 holding=h,
                 exit_price=fill_price,
@@ -214,8 +224,9 @@ def simulate_trading_day(
             events.append(ev)
             continue
 
-        # Still holding: increment holding days & mark to market
-        h["holding_days"] = int(h.get("holding_days", 0)) + 1
+        # Still holding: increment holding days only once at post-market for positions held before today
+        if not intraday and h.get("entry_date") != iso_date:
+            h["holding_days"] = int(h.get("holding_days", 0)) + 1
         h["current_price"] = round(close_p, 2)
         surviving_holdings.append(h)
 
@@ -227,6 +238,8 @@ def simulate_trading_day(
         ticker = order["ticker"]
         quote = stocks.get(ticker)
         if not quote:
+            if intraday:
+                remaining_pending_orders.append(order)
             events.append(
                 {
                     "type": "BUY_SKIPPED",
@@ -267,20 +280,23 @@ def simulate_trading_day(
         low_p = float(quote["low"])
         close_p = float(quote["close"])
 
-        # Conditional buy triggers if open or intraday low reaches <= trigger_price_max
-        if low_p > trigger_max and open_p > trigger_max:
+        # Conditional buy triggers if open, intraday low, or live price reaches <= trigger_price_max
+        if low_p > trigger_max and open_p > trigger_max and close_p > trigger_max:
+            if intraday:
+                # Keep unfilled conditional buy order alive for 12:50 / 16:30 checks
+                remaining_pending_orders.append(order)
             events.append(
                 {
                     "type": "BUY_MISSED",
                     "date": iso_date,
                     "ticker": ticker,
                     "name": quote["name"],
-                    "reason": f"未觸價（當日最低 {low_p} > 買進上限 {trigger_max}）",
+                    "reason": f"未觸價（最低 {low_p} > 買進上限 {trigger_max}）",
                 }
             )
             continue
 
-        fill_price = min(open_p, trigger_max)
+        fill_price = min(close_p if intraday else open_p, trigger_max)
 
         total_equity = _calc_equity(cash, holdings, stocks)
         alloc_pct = min(float(order.get("allocation_pct", 10.0)), config.max_position_pct)
@@ -403,7 +419,7 @@ def simulate_trading_day(
             }
         )
 
-    # Step 4: Mark-to-market all holdings with today's close and compute unrealized PnL
+    # Step 4: Mark-to-market all holdings with current price and compute unrealized PnL
     total_market_value = 0.0
     total_unrealized_pnl = 0.0
     for h in holdings:
@@ -427,7 +443,7 @@ def simulate_trading_day(
     portfolio["cash"] = round(cash, 2)
     portfolio["total_equity"] = round(cash + total_market_value, 2)
     portfolio["as_of_date"] = iso_date
-    portfolio["pending_orders"] = []  # Cleared after execution; replaced by tonight's Gemini script
+    portfolio["pending_orders"] = remaining_pending_orders if intraday else []
 
     # Attach holding weights
     eq = portfolio["total_equity"]
@@ -435,11 +451,13 @@ def simulate_trading_day(
         h["weight_pct"] = round((h["market_value"] / eq) * 100.0, 2) if eq > 0 else 0.0
 
     logger.info(
-        "Broker sim (%s): cash=%.0f, equity=%.0f, holdings=%d, events=%d",
+        "Broker sim (%s, intraday=%s): cash=%.0f, equity=%.0f, holdings=%d, events=%d, pending_left=%d",
         iso_date,
+        intraday,
         portfolio["cash"],
         portfolio["total_equity"],
         len(holdings),
         len(events),
+        len(portfolio["pending_orders"]),
     )
     return events

@@ -25,10 +25,11 @@ run_daily.py ──▶ 檢查 data/state.json（已跑過則自動跳過；若�
         └─ 8. notify.py           （選填）發送 Discord / Telegram 日報或異常警報
 ```
 
-### 兩個排程任務（Windows 工作排程器）
+### 三組排程任務（Windows 工作排程器，平日一天 3 次 ＋ 週六週報）
 | 排程名稱 | 觸發時機 | 執行腳本 | 任務內容 |
 | :--- | :--- | :--- | :--- |
-| `TwStockGeminiManager-Daily` | 週一～五 **16:30** ＋ **開機登入後 2 分鐘** | `scheduler/run_daily.bat` → `run_daily.py` | 每日盤後撮合、績效更新、AI 決策、推上 GitHub Pages（含開機補跑與防重複執行） |
+| `TwStockGeminiManager-Intraday` | 週一～五 **09:35** 與 **12:50** | `scheduler/run_intraday.bat` → `run_intraday.py` | 抓證交所 MIS 盤中即時報價，立刻撮合觸價買單／停損／停利／上移停損並更新 GitHub Pages（**零 AI 額度消耗**，未觸價買單自動保留至下一時段） |
+| `TwStockGeminiManager-Daily` | 週一～五 **16:30** ＋ **開機登入後 2 分鐘** | `scheduler/run_daily.bat` → `run_daily.py` | 盤後官方資料結算、更新淨值與 MFE/MAE、呼叫 `agy` 產出隔日新劇本、推上 GitHub Pages（含開機補跑與防重複執行） |
 | `TwStockGeminiManager-Weekly` | 每週六 **10:00** | `scheduler/run_weekly.bat` → `run_weekly.py` | 檢討本週 5/10/20 日 MFE/MAE 拆帳、研究下週產業主線並更新週報 |
 
 ---
