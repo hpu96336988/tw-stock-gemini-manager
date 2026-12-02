@@ -41,6 +41,76 @@
           "2026-12-01"
         ]
       }
+    },
+    {
+      "trade_id": "T20261202-01",
+      "ticker": "6805",
+      "name": "富世達",
+      "market": "TWSE",
+      "industry_name": "",
+      "is_0050": false,
+      "status": "OPEN",
+      "entry_date": "2026-12-02",
+      "entry_price": 1910.0,
+      "shares": 84,
+      "buy_fee": 240.66,
+      "sell_fee": 0.0,
+      "total_cost": 240.66,
+      "target_price": 2300.0,
+      "stop_loss": 1755.0,
+      "catalyst_2_4w": "Q4水冷快接頭（QD/UQD）月產能由300萬套擴增至450萬套且伺服器滑軌同步放量，受惠NVIDIA新平台與ASIC專案拉貨（伺服器占比逾65%），12月初公布之11月營收具續拚新高催化，搭配投信連買5日（今日加速買超525張）之籌碼推升動能。",
+      "invalidation_short_term": "收盤跌破 1755 元（失守 20 日均線與今日低點）、爆量長黑轉弱，或投信連續 2 日轉賣",
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "realized_pnl": null,
+      "net_return_pct": null,
+      "attribution": {
+        "trading_days_tracked": 0,
+        "mfe_5d_pct": null,
+        "mae_5d_pct": null,
+        "mfe_10d_pct": null,
+        "mae_10d_pct": null,
+        "mfe_20d_pct": null,
+        "mae_20d_pct": null,
+        "daily_highs": [],
+        "daily_lows": []
+      }
+    },
+    {
+      "trade_id": "T20261202-02",
+      "ticker": "6670",
+      "name": "復盛應用",
+      "market": "TWSE",
+      "industry_name": "",
+      "is_0050": false,
+      "status": "OPEN",
+      "entry_date": "2026-12-02",
+      "entry_price": 273.5,
+      "shares": 517,
+      "buy_fee": 212.1,
+      "sell_fee": 0.0,
+      "total_cost": 212.1,
+      "target_price": 318.0,
+      "stop_loss": 260.0,
+      "catalyst_2_4w": "第4季正值高爾夫球具傳統出貨旺季且訂單能見度明確，12月初將公布之11月營收可望延續旺季高成長並挑戰單季新高，輔以跨足AI水冷散熱零組件與機器人新應用題材，投信甫連買2日且量增2.1倍低乖離（4.9%）轉強，兼具非電子族群分散風險效益。",
+      "invalidation_short_term": "收盤跌破 260 元（失守 20 日均線）、連續 3 日量縮無法站穩 270 元，或投信轉為連續 2 日賣超",
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "realized_pnl": null,
+      "net_return_pct": null,
+      "attribution": {
+        "trading_days_tracked": 0,
+        "mfe_5d_pct": null,
+        "mae_5d_pct": null,
+        "mfe_10d_pct": null,
+        "mae_10d_pct": null,
+        "mfe_20d_pct": null,
+        "mae_20d_pct": null,
+        "daily_highs": [],
+        "daily_lows": []
+      }
     }
   ]
 }

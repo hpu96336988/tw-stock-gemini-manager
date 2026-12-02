@@ -1,8 +1,8 @@
 {
-  "as_of_date": "2026-12-01",
+  "as_of_date": "2026-12-02",
   "initial_capital": 1000000.0,
-  "cash": 819740.01,
-  "total_equity": 1007193.01,
+  "cash": 517447.75,
+  "total_equity": 1010691.25,
   "market_view": "加權指數連兩日大漲站上41540點且全市場中位數勁揚2.96%，盤面呈強勢風險偏好格局，操作採積極偏多配置，聚焦投信年底作帳、12月初11月營收具創高預期且乖離尚可控之AI基礎建設、光通訊與旺季成長主線，同時保留近兩成現金因應高檔震盪。",
   "holdings": [
     {
@@ -16,31 +16,63 @@
       "shares": 878,
       "avg_cost": 205.0,
       "buy_fee": 269.99,
-      "current_price": 213.5,
+      "current_price": 218.0,
       "target_price": 242.0,
-      "stop_loss": 187.0,
+      "stop_loss": 192.0,
       "catalyst_2_4w": "美國FCC核准SpaceX部署衛星題材點火低軌衛星終端拉貨，疊加800G企業級交換器Q4放量與越南廠產能開出，市場聚焦12月初將公布之11月營收延續高檔動能（Q4挑戰500億元）及投信連買3日帶量2.64倍突破200元關卡之年底作帳起點。",
-      "invalidation_short_term": "收盤跌破187元（跌破20日均線）、爆量長黑跌破193元或投信連續2日轉賣，或11月單月營收較前月大幅衰退",
+      "invalidation_short_term": "收盤跌破 192 元（失守 20 日均線上方支撐）、投信連續 2 日轉賣，或 12 月初公布之 11 月單月營收較前月顯著衰退",
       "holding_days": 2,
-      "market_value": 187453.0,
-      "unrealized_pnl": 6349.47,
-      "unrealized_return_pct": 3.52,
-      "weight_pct": 18.61
+      "market_value": 191404.0,
+      "unrealized_pnl": 10282.69,
+      "unrealized_return_pct": 5.7,
+      "weight_pct": 18.94
+    },
+    {
+      "trade_id": "T20261202-01",
+      "ticker": "6805",
+      "name": "富世達",
+      "market": "TWSE",
+      "industry_name": "",
+      "is_0050": false,
+      "entry_date": "2026-12-02",
+      "shares": 84,
+      "avg_cost": 1910.0,
+      "buy_fee": 240.66,
+      "current_price": 1910.0,
+      "target_price": 2300.0,
+      "stop_loss": 1755.0,
+      "catalyst_2_4w": "Q4水冷快接頭（QD/UQD）月產能由300萬套擴增至450萬套且伺服器滑軌同步放量，受惠NVIDIA新平台與ASIC專案拉貨（伺服器占比逾65%），12月初公布之11月營收具續拚新高催化，搭配投信連買5日（今日加速買超525張）之籌碼推升動能。",
+      "invalidation_short_term": "收盤跌破 1755 元（失守 20 日均線與今日低點）、爆量長黑轉弱，或投信連續 2 日轉賣",
+      "holding_days": 1,
+      "market_value": 160440.0,
+      "unrealized_pnl": -962.64,
+      "unrealized_return_pct": -0.6,
+      "weight_pct": 15.87
+    },
+    {
+      "trade_id": "T20261202-02",
+      "ticker": "6670",
+      "name": "復盛應用",
+      "market": "TWSE",
+      "industry_name": "",
+      "is_0050": false,
+      "entry_date": "2026-12-02",
+      "shares": 517,
+      "avg_cost": 273.5,
+      "buy_fee": 212.1,
+      "current_price": 273.5,
+      "target_price": 318.0,
+      "stop_loss": 260.0,
+      "catalyst_2_4w": "第4季正值高爾夫球具傳統出貨旺季且訂單能見度明確，12月初將公布之11月營收可望延續旺季高成長並挑戰單季新高，輔以跨足AI水冷散熱零組件與機器人新應用題材，投信甫連買2日且量增2.1倍低乖離（4.9%）轉強，兼具非電子族群分散風險效益。",
+      "invalidation_short_term": "收盤跌破 260 元（失守 20 日均線）、連續 3 日量縮無法站穩 270 元，或投信轉為連續 2 日賣超",
+      "holding_days": 1,
+      "market_value": 141399.5,
+      "unrealized_pnl": -848.4,
+      "unrealized_return_pct": -0.6,
+      "weight_pct": 13.99
     }
   ],
   "pending_orders": [
-    {
-      "action": "UPDATE_STOP",
-      "ticker": "6285",
-      "name": "啟碁",
-      "allocation_pct": 0.0,
-      "trigger_price_max": null,
-      "target_price": 242.0,
-      "stop_loss": 192.0,
-      "catalyst_2_4w": "低軌衛星終端與800G交換器Q4拉貨持續，今日震盪壓回但投信仍逆勢加碼908張達成連5買（近3日大買5903張），續抱靜待12月初11月營收公告，將保護性停損由187元上移至192元（守住20日線189.7元上方）。",
-      "invalidation_short_term": "收盤跌破 192 元（失守 20 日均線上方支撐）、投信連續 2 日轉賣，或 12 月初公布之 11 月單月營收較前月顯著衰退",
-      "created_date": "2026-12-01"
-    },
     {
       "action": "BUY",
       "ticker": "2383",
@@ -55,18 +87,6 @@
     },
     {
       "action": "BUY",
-      "ticker": "6805",
-      "name": "富世達",
-      "allocation_pct": 16.0,
-      "trigger_price_max": 1940.0,
-      "target_price": 2300.0,
-      "stop_loss": 1755.0,
-      "catalyst_2_4w": "Q4水冷快接頭（QD/UQD）月產能由300萬套擴增至450萬套且伺服器滑軌同步放量，受惠NVIDIA新平台與ASIC專案拉貨（伺服器占比逾65%），12月初公布之11月營收具續拚新高催化，搭配投信連買5日（今日加速買超525張）之籌碼推升動能。",
-      "invalidation_short_term": "收盤跌破 1755 元（失守 20 日均線與今日低點）、爆量長黑轉弱，或投信連續 2 日轉賣",
-      "created_date": "2026-12-01"
-    },
-    {
-      "action": "BUY",
       "ticker": "2455",
       "name": "全新",
       "allocation_pct": 15.0,
@@ -76,22 +96,10 @@
       "catalyst_2_4w": "AI資料中心800G/1.6T光收發模組升級推升磷化銦（InP）光電磊晶需求與產品組合優化，市場聚焦12月初公布之11月營收延續歷史高檔成長氣勢，配合投信連買4日（今日大買1567張、法人合計買超）帶量1.94倍剛脫離月線（乖離僅5.59%）。",
       "invalidation_short_term": "收盤跌破 320 元（回補跳空缺口低點並失守月線）、投信連續 2 日轉賣，或 12 月初公布之 11 月營收較前月顯著轉弱",
       "created_date": "2026-12-01"
-    },
-    {
-      "action": "BUY",
-      "ticker": "6670",
-      "name": "復盛應用",
-      "allocation_pct": 14.0,
-      "trigger_price_max": 278.5,
-      "target_price": 318.0,
-      "stop_loss": 260.0,
-      "catalyst_2_4w": "第4季正值高爾夫球具傳統出貨旺季且訂單能見度明確，12月初將公布之11月營收可望延續旺季高成長並挑戰單季新高，輔以跨足AI水冷散熱零組件與機器人新應用題材，投信甫連買2日且量增2.1倍低乖離（4.9%）轉強，兼具非電子族群分散風險效益。",
-      "invalidation_short_term": "收盤跌破 260 元（失守 20 日均線）、連續 3 日量縮無法站穩 270 元，或投信轉為連續 2 日賣超",
-      "created_date": "2026-12-01"
     }
   ],
   "summary": {
-    "total_return_pct": 0.72,
+    "total_return_pct": 1.07,
     "benchmark_0050_pct": 5.95,
     "benchmark_otc_pct": 0.0,
     "benchmark_exm_pct": 6.59,
@@ -101,11 +109,12 @@
     "mdd_pct": -0.22,
     "win_rate_pct": 0.0,
     "avg_win_loss_ratio": 0.0,
-    "cash_ratio_pct": 81.39,
+    "cash_ratio_pct": 51.2,
     "realized_pnl": 0,
-    "unrealized_pnl": 6349.47,
+    "unrealized_pnl": 8471.65,
     "closed_trades": 0,
-    "open_positions": 1,
-    "total_fees_paid": 269.99
-  }
+    "open_positions": 3,
+    "total_fees_paid": 722.75
+  },
+  "last_intraday_sync": "2026-12-02 09:35:01"
 }
