@@ -24,21 +24,24 @@
       "realized_pnl": null,
       "net_return_pct": null,
       "attribution": {
-        "trading_days_tracked": 1,
+        "trading_days_tracked": 2,
         "mfe_5d_pct": 12.68,
-        "mae_5d_pct": 3.66,
+        "mae_5d_pct": 0.24,
         "mfe_10d_pct": null,
         "mae_10d_pct": null,
         "mfe_20d_pct": null,
         "mae_20d_pct": null,
         "daily_highs": [
-          231.0
+          231.0,
+          229.5
         ],
         "daily_lows": [
-          212.5
+          212.5,
+          205.5
         ],
         "tracked_dates": [
-          "2026-12-01"
+          "2026-12-01",
+          "2026-12-02"
         ]
       }
     },
