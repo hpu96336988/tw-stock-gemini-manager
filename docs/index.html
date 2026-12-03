@@ -197,7 +197,7 @@
           選股品質拆帳表 (MFE/MAE) <span id="badge-trades" class="ml-1 font-mono text-xs opacity-80">(0)</span>
         </button>
         <button onclick="switchTab('watchlist')" id="tab-watchlist" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-800 text-slate-300 hover:bg-surface-850 transition">
-          今日籌碼異動候選 <span id="badge-watchlist" class="ml-1 font-mono text-xs opacity-80">(0)</span>
+          今日客觀掃描候選 <span id="badge-watchlist" class="ml-1 font-mono text-xs opacity-80">(0)</span>
         </button>
         <button onclick="switchTab('weekly')" id="tab-weekly" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-800 text-slate-300 hover:bg-surface-850 transition">
           每週研究與檢討 <span id="badge-weekly" class="ml-1 font-mono text-xs opacity-80">(0)</span>
@@ -267,7 +267,7 @@
                   <th class="px-3 py-3 text-right">20MA 乖離</th>
                   <th class="px-3 py-3 text-right">量比 (20D)</th>
                   <th class="px-3 py-3 text-right">20日均額</th>
-                  <th class="px-3 py-3">投信訊號</th>
+                  <th class="px-3 py-3">客觀量價訊號</th>
                   <th class="px-3 py-3 text-right">外資 / 投信(張)</th>
                 </tr>
               </thead>
@@ -912,7 +912,7 @@
         { label: '低流動性剔除', val: ex.low_liquidity || 0, color: 'text-slate-400' },
         { label: '營建/生技剔除', val: ex.excluded_industry || 0, color: 'text-slate-400' },
         { label: '20MA正乖離過大', val: ex.overextended_bias || 0, color: 'text-amber-300' },
-        { label: '籌碼異動候選', val: cands.length, color: 'text-sky-400' },
+        { label: '客觀掃描候選', val: cands.length, color: 'text-sky-400' },
       ].map(item => `
         <div class="glass-card rounded-xl p-3.5 text-center">
           <div class="text-[11px] text-slate-400">${item.label}</div>
@@ -941,7 +941,7 @@
           <td class="px-3 py-3 text-right font-mono text-xs text-slate-200">${fmtPct(c.bias_20d_pct)}</td>
           <td class="px-3 py-3 text-right font-mono text-xs text-sky-300 font-semibold">${fmtNum(c.volume_ratio_20d, 2)}x</td>
           <td class="px-3 py-3 text-right font-mono text-xs text-slate-300">${fmtNum(c.avg_turnover_20d_m, 1)}M</td>
-          <td class="px-3 py-3 text-xs"><span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">${escapeHtml(c.trust_signal)}</span></td>
+          <td class="px-3 py-3 text-xs"><span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">${escapeHtml(c.signal_summary || c.trust_signal)}</span></td>
           <td class="px-3 py-3 text-right font-mono text-xs">
             <span class="${pctColor(c.foreign_net_shares)}">${Math.round((c.foreign_net_shares || 0) / 1000).toLocaleString()}</span> /
             <span class="${pctColor(c.trust_net_shares)}">${Math.round((c.trust_net_shares || 0) / 1000).toLocaleString()}</span>

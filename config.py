@@ -98,7 +98,7 @@ class AppConfig:
     lot_size: int = _get_int("LOT_SIZE", 1)
 
     # Screener parameters
-    min_avg_turnover_20d: float = _get_float("MIN_AVG_TURNOVER_20D", 50_000_000.0)
+    min_avg_turnover_20d: float = _get_float("MIN_AVG_TURNOVER_20D", 20_000_000.0)
     max_bias_20d_pct: float = _get_float("MAX_BIAS_20D_PCT", 20.0)
     min_volume_ratio: float = _get_float("MIN_VOLUME_RATIO", 1.5)
 

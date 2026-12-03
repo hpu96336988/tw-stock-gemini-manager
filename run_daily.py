@@ -122,7 +122,8 @@ def build_daily_context_packet(
             "passed_filter_count": watchlist.get("passed_filter_count", 0),
             "excluded_summary": watchlist.get("excluded_summary", {}),
         },
-        "candidates": watchlist.get("candidates", [])[:20],
+        "sector_breadth": watchlist.get("sector_breadth", []),
+        "candidates": watchlist.get("candidates", [])[:35],
         "latest_weekly_research": latest_weekly,
     }
 

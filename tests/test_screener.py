@@ -87,21 +87,29 @@ class TestScreener(unittest.TestCase):
                     "close": 104.0, "pct_change": 3.5, "volume": 2_000_000, "turnover": 208_000_000.0,
                     "trust_net": 120_000, "foreign_net": 100_000, "inst_total_net": 220_000,
                 },
+                # 7) Independent pure price-volume breakout with ZERO investment trust & foreign buying
+                "5555": {
+                    "ticker": "5555", "name": "獨立起漲股", "market": "TPEx",
+                    "industry_code": "27", "industry_name": "通信網路業", "is_0050": False,
+                    "close": 35.0, "pct_change": 4.2, "volume": 1_200_000, "turnover": 42_000_000.0,
+                    "trust_net": 0, "foreign_net": 0, "inst_total_net": 0,
+                },
             },
         }
 
         history = {
             "3017": _make_history(base_closes, base_vols, base_turnovers, trust_flip),
-            "9991": _make_history(base_closes, [100_000] * 19 + [200_000], [15_000_000.0] * 20, trust_flip),
+            "9991": _make_history(base_closes, [100_000] * 19 + [200_000], [10_000_000.0] * 20, trust_flip),
             "2542": _make_history(base_closes, base_vols, base_turnovers, trust_flip),
             "4743": _make_history(base_closes, base_vols, base_turnovers, trust_flip),
             "8888": _make_history([100.0] * 19 + [130.0], base_vols, base_turnovers, trust_flip),
             "2603": _make_history(base_closes, base_vols, base_turnovers, trust_flip),
+            "5555": _make_history([33.5] * 19 + [35.0], [500_000] * 19 + [1_200_000], [22_000_000.0] * 19 + [42_000_000.0], [0] * 20),
         }
 
         result = run_screener(snapshot, history, self.config)
         tickers = [c["ticker"] for c in result["candidates"]]
-        self.assertEqual(set(tickers), {"3017", "2603"})
+        self.assertEqual(set(tickers), {"3017", "2603", "5555"})
         self.assertEqual(result["excluded_summary"]["low_liquidity"], 1)
         self.assertEqual(result["excluded_summary"]["excluded_industry"], 2)
         self.assertEqual(result["excluded_summary"]["overextended_bias"], 1)
@@ -109,7 +117,8 @@ class TestScreener(unittest.TestCase):
         by_ticker = {c["ticker"]: c for c in result["candidates"]}
         self.assertFalse(by_ticker["3017"]["cyclical_warning"])
         self.assertTrue(by_ticker["2603"]["cyclical_warning"])
-        self.assertIn("由賣轉買", by_ticker["3017"]["trust_signal"])
+        self.assertIn("量價突破20日高", by_ticker["5555"]["signals"])
+        self.assertEqual(by_ticker["5555"]["trust_net_shares"], 0)
 
 
 if __name__ == "__main__":
