@@ -2,8 +2,8 @@
   "as_of_date": "2026-12-03",
   "initial_capital": 1000000.0,
   "cash": 188332.32,
-  "total_equity": 1047349.82,
-  "market_view": "加權指數收41,252點(-0.69%)、0050小跌0.61%，全市場中位數報酬-1.82%且下跌家數遠多於上漲，屬大漲後高檔獲利了結震盪；惟投信仍逆勢買超約49.5億元維繫年底作帳主軸，現有五檔持股均未觸發看錯條件續抱觀察，操作基調轉為中性偏多、不追高，僅對投信外資雙買之AI光通訊封測標的掛回測低接條件單並保留現金緩衝。",
+  "total_equity": 1048979.82,
+  "market_view": "加權指數大漲1.92%重返42,043點、0050漲1.95%，全市場中位數報酬+2.89%呈現普漲格局；資金自金融與電信防禦股明顯輪動至AI電源散熱、CCL/載板、光通訊、半導體測試與資服軟體（今日盤後法人籌碼尚未完全揭露，以客觀量價與產業催化為主導）。現有五檔持股全數收紅且台光電鎖漲停，操作基調轉為積極偏多、不追漲停，上移台光電、啟碁、全新三檔保護性停損，並鎖定受惠Credo財報展望與11月營收百億驗證之AI高速互連標的貿聯-KY掛回測低接條件單。",
   "holdings": [
     {
       "trade_id": "T20261130-01",
@@ -21,11 +21,11 @@
       "stop_loss": 192.0,
       "catalyst_2_4w": "美國FCC核准SpaceX部署衛星題材點火低軌衛星終端拉貨，疊加800G企業級交換器Q4放量與越南廠產能開出，市場聚焦12月初將公布之11月營收延續高檔動能（Q4挑戰500億元）及投信連買3日帶量2.64倍突破200元關卡之年底作帳起點。",
       "invalidation_short_term": "收盤跌破 192 元（失守 20 日均線上方支撐）、投信連續 2 日轉賣，或 12 月初公布之 11 月單月營收較前月顯著衰退",
-      "holding_days": 3,
+      "holding_days": 4,
       "market_value": 193599.0,
       "unrealized_pnl": 12467.81,
       "unrealized_return_pct": 6.92,
-      "weight_pct": 18.48
+      "weight_pct": 18.46
     },
     {
       "trade_id": "T20261202-01",
@@ -38,16 +38,16 @@
       "shares": 84,
       "avg_cost": 1910.0,
       "buy_fee": 240.66,
-      "current_price": 1920.0,
+      "current_price": 1950.0,
       "target_price": 2300.0,
       "stop_loss": 1755.0,
       "catalyst_2_4w": "Q4水冷快接頭（QD/UQD）月產能由300萬套擴增至450萬套且伺服器滑軌同步放量，受惠NVIDIA新平台與ASIC專案拉貨（伺服器占比逾65%），12月初公布之11月營收具續拚新高催化，搭配投信連買5日（今日加速買超525張）之籌碼推升動能。",
       "invalidation_short_term": "收盤跌破 1755 元（失守 20 日均線與今日低點）、爆量長黑轉弱，或投信連續 2 日轉賣",
-      "holding_days": 1,
-      "market_value": 161280.0,
-      "unrealized_pnl": -126.42,
-      "unrealized_return_pct": -0.08,
-      "weight_pct": 15.4
+      "holding_days": 2,
+      "market_value": 163800.0,
+      "unrealized_pnl": 2382.24,
+      "unrealized_return_pct": 1.48,
+      "weight_pct": 15.62
     },
     {
       "trade_id": "T20261202-02",
@@ -65,11 +65,11 @@
       "stop_loss": 260.0,
       "catalyst_2_4w": "第4季正值高爾夫球具傳統出貨旺季且訂單能見度明確，12月初將公布之11月營收可望延續旺季高成長並挑戰單季新高，輔以跨足AI水冷散熱零組件與機器人新應用題材，投信甫連買2日且量增2.1倍低乖離（4.9%）轉強，兼具非電子族群分散風險效益。",
       "invalidation_short_term": "收盤跌破 260 元（失守 20 日均線）、連續 3 日量縮無法站穩 270 元，或投信轉為連續 2 日賣超",
-      "holding_days": 1,
+      "holding_days": 2,
       "market_value": 145018.5,
       "unrealized_pnl": 2754.32,
       "unrealized_return_pct": 1.94,
-      "weight_pct": 13.85
+      "weight_pct": 13.82
     },
     {
       "trade_id": "T20261202-03",
@@ -87,11 +87,11 @@
       "stop_loss": 3780.0,
       "catalyst_2_4w": "北美CSP年底加速建置AI伺服器並導入高階M8/M9等級CCL與800G交換器，市場預期12月初將公布之11月營收可望維持歷史高檔強勁動能，搭配投信連買5日（今日單日大買1041張、三大法人合計買超）之年底作帳主線，盤中洗盤換手後乖離僅9.67%具波段續航空間。",
       "invalidation_short_term": "收盤跌破 3780 元（失守 20 日均線與前日低點）、投信連續 2 日轉賣，或 12 月初公布之 11 月單月營收明顯低於高檔預期",
-      "holding_days": 1,
+      "holding_days": 2,
       "market_value": 197585.0,
       "unrealized_pnl": 17547.55,
       "unrealized_return_pct": 9.79,
-      "weight_pct": 18.87
+      "weight_pct": 18.84
     },
     {
       "trade_id": "T20261202-04",
@@ -104,46 +104,82 @@
       "shares": 445,
       "avg_cost": 336.5,
       "buy_fee": 224.61,
-      "current_price": 363.0,
+      "current_price": 361.0,
       "target_price": 415.0,
       "stop_loss": 320.0,
       "catalyst_2_4w": "AI資料中心800G/1.6T光收發模組升級推升磷化銦（InP）光電磊晶需求與產品組合優化，市場聚焦12月初公布之11月營收延續歷史高檔成長氣勢，配合投信連買4日（今日大買1567張、法人合計買超）帶量1.94倍剛脫離月線（乖離僅5.59%）。",
       "invalidation_short_term": "收盤跌破 320 元（回補跳空缺口低點並失守月線）、投信連續 2 日轉賣，或 12 月初公布之 11 月營收較前月顯著轉弱",
-      "holding_days": 1,
-      "market_value": 161535.0,
-      "unrealized_pnl": 10840.98,
-      "unrealized_return_pct": 7.23,
-      "weight_pct": 15.42
+      "holding_days": 2,
+      "market_value": 160645.0,
+      "unrealized_pnl": 9954.99,
+      "unrealized_return_pct": 6.64,
+      "weight_pct": 15.31
     }
   ],
   "pending_orders": [
     {
+      "action": "UPDATE_STOP",
+      "ticker": "2383",
+      "name": "台光電",
+      "allocation_pct": 0.0,
+      "trigger_price_max": null,
+      "target_price": 5150.0,
+      "stop_loss": 4180.0,
+      "catalyst_2_4w": "今日帶量245億元強鎖漲停4595元、浮盈逾10%，受惠北美CSP AI伺服器與800G交換器高階M8/M9 CCL拉貨，12月上旬11月營收可望續拚高檔，上移停損至成本上方4180元保護獲利並調升目標價至5150元。",
+      "invalidation_short_term": "收盤跌破 4180 元（回吐今日漲停長紅起漲點）、連續爆量長黑，或 12 月上旬公告之 11 月單月營收低於高檔預期",
+      "created_date": "2026-12-03"
+    },
+    {
+      "action": "UPDATE_STOP",
+      "ticker": "6285",
+      "name": "啟碁",
+      "allocation_pct": 0.0,
+      "trigger_price_max": null,
+      "target_price": null,
+      "stop_loss": 204.0,
+      "catalyst_2_4w": "今日帶量收紅至220.5元（+5.76%）、浮盈逾7%，低軌衛星終端與800G交換器Q4放量並待12月上旬11月營收驗證，將保護性停損由192元上移至成本區204元守住本金並續看242元。",
+      "invalidation_short_term": "收盤跌破 204 元（失守今日低點與成本支撐）、爆量長黑吞噬，或 12 月上旬公布之 11 月單月營收顯著月減",
+      "created_date": "2026-12-03"
+    },
+    {
+      "action": "UPDATE_STOP",
+      "ticker": "2455",
+      "name": "全新",
+      "allocation_pct": 0.0,
+      "trigger_price_max": null,
+      "target_price": null,
+      "stop_loss": 334.0,
+      "catalyst_2_4w": "今日大漲7.12%收361元、浮盈逾7%，800G/1.6T光收發模組InP磊晶需求續強且聚焦12月上旬11月營收，將保護性停損由320元上移至今日低點下方334元鎖控風險。",
+      "invalidation_short_term": "收盤跌破 334 元（失守今日低點與成本區）、爆量長黑轉弱，或 12 月上旬公布之 11 月單月營收較前月顯著轉弱",
+      "created_date": "2026-12-03"
+    },
+    {
       "action": "BUY",
-      "ticker": "6271",
-      "name": "同欣電",
-      "allocation_pct": 12.0,
-      "trigger_price_max": 214.0,
-      "target_price": 248.0,
-      "stop_loss": 197.0,
-      "catalyst_2_4w": "12月上旬將公布11月營收，管理層已上修Q4展望為淡季不淡且10月營收創49個月新高（年增25.1%），市場聚焦11月營收延續高檔驗證Q4季增動能；疊加AI 800G光模組與FAU自動對位設備獲關鍵客戶認可並啟動提前備產、低軌衛星高頻RF模組需求續強及車用厚銅AMB陶瓷基板Q4小量出貨，配合投信由賣轉買連買3日（累計1,860張）且外資今日逆勢同步買超（三大法人合計+870張），具年底作帳回測切入空間。",
-      "invalidation_short_term": "收盤跌破 197 元（失守 20 日均線上方關鍵支撐）、投信連續 2 日轉賣，或 12 月上旬公布之 11 月單月營收較前月顯著衰退",
-      "created_date": "2026-12-02"
+      "ticker": "3665",
+      "name": "貿聯-KY",
+      "allocation_pct": 13.0,
+      "trigger_price_max": 1775.0,
+      "target_price": 2020.0,
+      "stop_loss": 1665.0,
+      "catalyst_2_4w": "美商Credo 12月初最新財報年增逾倍且預告下季續季增兩成、1.6T AEC與新型ALC光互連加速推進，直接點火主力合作廠貿聯-KY評價重估；疊加12月10日前將公布11月合併營收，市場聚焦併購Interplex Datacom完整併表與北美CSP AI機櫃高功率電源線束及Busbar年底拉貨，驗證百億單月營收新常態之2~4週波段催化。",
+      "invalidation_short_term": "收盤跌破 1665 元（失守今日起漲點1710元與月線支撐）、連續 3 日量縮無法站回 1775 元，或 12 月上旬公布之 11 月合併營收明顯跌破百億大關且大幅月減",
+      "created_date": "2026-12-03"
     }
   ],
   "summary": {
-    "total_return_pct": 4.73,
-    "benchmark_0050_pct": 5.3,
+    "total_return_pct": 4.9,
+    "benchmark_0050_pct": 7.36,
     "benchmark_otc_pct": 0.0,
-    "benchmark_exm_pct": 4.65,
-    "excess_vs_0050_pct": -5.45,
-    "excess_vs_otc_pct": -0.15,
-    "excess_vs_exm_pct": -4.8,
+    "benchmark_exm_pct": 7.67,
+    "excess_vs_0050_pct": -2.46,
+    "excess_vs_otc_pct": 4.9,
+    "excess_vs_exm_pct": -2.77,
     "mdd_pct": -1.07,
     "win_rate_pct": 0.0,
     "avg_win_loss_ratio": 0.0,
-    "cash_ratio_pct": 17.98,
+    "cash_ratio_pct": 17.95,
     "realized_pnl": 0,
-    "unrealized_pnl": 43484.24,
+    "unrealized_pnl": 45106.91,
     "closed_trades": 0,
     "open_positions": 5,
     "total_fees_paid": 1215.68
