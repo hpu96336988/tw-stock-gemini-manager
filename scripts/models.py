@@ -104,6 +104,57 @@ try:
         def to_dict(self) -> Dict[str, Any]:
             return self.model_dump()
 
+    class HoldingCheck(BaseModel):
+        ticker: str = Field(..., min_length=4, max_length=8)
+        name: str = Field(..., min_length=1, max_length=40)
+        role: Literal["HOLDING", "PENDING_BUY"] = "HOLDING"
+        status: Literal["OK", "WATCH", "ALERT"] = "OK"
+        note: str = Field(..., min_length=4)
+        action_recommendation: Literal["NONE", "TIGHTEN_STOP", "CANCEL_BUY", "SELL"] = "NONE"
+
+        @field_validator("ticker")
+        @classmethod
+        def normalize_ticker(cls, v: str) -> str:
+            t = v.strip().upper().replace(".TW", "").replace(".TWO", "")
+            if not re.match(r"^[0-9A-Z]{4,6}$", t):
+                raise ValueError(f"無效的台股代碼格式: {v}")
+            return t
+
+    class SessionOrderAdjustment(BaseModel):
+        action: Literal["CANCEL_BUY", "UPDATE_STOP", "SELL"]
+        ticker: str = Field(..., min_length=4, max_length=8)
+        name: str = Field(..., min_length=1, max_length=40)
+        stop_loss: Optional[float] = Field(default=None, gt=0)
+        target_price: Optional[float] = Field(default=None, gt=0)
+        reason: str = Field(..., min_length=4)
+
+        @field_validator("ticker")
+        @classmethod
+        def normalize_ticker(cls, v: str) -> str:
+            t = v.strip().upper().replace(".TW", "").replace(".TWO", "")
+            if not re.match(r"^[0-9A-Z]{4,6}$", t):
+                raise ValueError(f"無效的台股代碼格式: {v}")
+            return t
+
+        @model_validator(mode="after")
+        def validate_adjustment(self) -> "SessionOrderAdjustment":
+            if self.action == "UPDATE_STOP" and self.stop_loss is None:
+                raise ValueError("UPDATE_STOP 調整必須提供新的 stop_loss。")
+            return self
+
+    class SessionResearchReport(BaseModel):
+        date: str = Field(..., min_length=8)
+        session: Literal["PREMARKET", "MIDDAY"]
+        headline: str = Field(..., min_length=5)
+        summary: str = Field(..., min_length=5)
+        risk_alert_level: Literal["LOW", "MEDIUM", "HIGH"] = "LOW"
+        holding_checks: List[HoldingCheck] = Field(default_factory=list)
+        order_adjustments: List[SessionOrderAdjustment] = Field(default_factory=list)
+        handoff_to_postmarket: str = Field(..., min_length=4)
+
+        def to_dict(self) -> Dict[str, Any]:
+            return self.model_dump()
+
 except ImportError:
     # Lightweight strict fallback when pydantic is not yet installed in the environment.
     # Installing requirements.txt enables full Pydantic v2 validation automatically.
@@ -243,6 +294,33 @@ except ImportError:
         def to_dict(self) -> Dict[str, Any]:
             return self._data
 
+    class SessionResearchReport:  # type: ignore[no-redef]
+        def __init__(self, data: Dict[str, Any]) -> None:
+            if not isinstance(data, dict):
+                raise ValidationError("盤前/午盤研究根節點必須為 JSON Object")
+            session = data.get("session")
+            if session not in ("PREMARKET", "MIDDAY"):
+                raise ValidationError(f"無效的 session: {session}")
+            if data.get("risk_alert_level", "LOW") not in ("LOW", "MEDIUM", "HIGH"):
+                raise ValidationError(f"無效的 risk_alert_level: {data.get('risk_alert_level')}")
+            for field in ("date", "headline", "summary", "handoff_to_postmarket"):
+                if len(str(data.get(field, "")).strip()) < 4:
+                    raise ValidationError(f"缺少或過短欄位: {field}")
+            for adj in data.get("order_adjustments") or []:
+                act = adj.get("action")
+                if act not in ("CANCEL_BUY", "UPDATE_STOP", "SELL"):
+                    raise ValidationError(f"盤前/午盤僅允許防禦性調整，不支援 action: {act}")
+                if act == "UPDATE_STOP" and not adj.get("stop_loss"):
+                    raise ValidationError("UPDATE_STOP 調整必須提供新的 stop_loss。")
+            self._data = data
+
+        @classmethod
+        def model_validate(cls, data: Dict[str, Any]) -> "SessionResearchReport":
+            return cls(data)
+
+        def to_dict(self) -> Dict[str, Any]:
+            return self._data
+
 
 def validate_daily_decision(payload: Dict[str, Any], max_position_pct: float = 20.0) -> DailyDecision:
     """Validate Gemini daily JSON output against schema and portfolio risk bounds."""
@@ -258,3 +336,13 @@ def validate_daily_decision(payload: Dict[str, Any], max_position_pct: float = 2
 
 def validate_weekly_report(payload: Dict[str, Any]) -> WeeklyReport:
     return WeeklyReport.model_validate(payload)
+
+
+def validate_session_research(
+    payload: Dict[str, Any],
+    expected_session: Optional[str] = None,
+) -> SessionResearchReport:
+    report = SessionResearchReport.model_validate(payload)
+    if expected_session and report.to_dict().get("session") != expected_session:
+        raise ValueError(f"預期 session={expected_session}，實際回傳 {report.to_dict().get('session')}")
+    return report

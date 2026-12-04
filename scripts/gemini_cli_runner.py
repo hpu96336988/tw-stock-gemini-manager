@@ -9,7 +9,11 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
 from config import AppConfig
-from scripts.models import validate_daily_decision, validate_weekly_report
+from scripts.models import (
+    validate_daily_decision,
+    validate_session_research,
+    validate_weekly_report,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +32,12 @@ def extract_json_object(raw_text: str) -> Dict[str, Any]:
         parsed = json.loads(text)
         if isinstance(parsed, dict):
             # Unwrap if Gemini CLI returned {"response": "..."} wrapper
-            if "response" in parsed and "market_view" not in parsed and "week_ending" not in parsed:
+            if (
+                "response" in parsed
+                and "market_view" not in parsed
+                and "week_ending" not in parsed
+                and "session" not in parsed
+            ):
                 inner = parsed["response"]
                 if isinstance(inner, str):
                     return extract_json_object(inner)
@@ -256,6 +265,83 @@ def run_weekly_research_via_gemini(
             )
 
     raise RuntimeError(f"Gemini 每週研究重試 {config.gemini_max_retries} 次後仍失敗：{last_error}")
+
+
+def run_session_research_via_gemini(
+    *,
+    session: str,
+    context_packet: Dict[str, Any],
+    config: AppConfig,
+    cli_invoker: Optional[Callable[[str, str], str]] = None,
+) -> Dict[str, Any]:
+    """
+    Invoke Gemini CLI headless mode for PREMARKET (08:30) or MIDDAY (12:30) research & risk checks.
+    Defensive-only: validates schema and blocks any new BUY orders outside 16:30 post-market pass.
+    """
+    session_upper = session.strip().upper()
+    if session_upper == "PREMARKET":
+        prompt_file = config.prompts_dir / "research_premarket.md"
+        header = "以下為今日盤前帳戶持股、待掛條件單與前日市場摘要（JSON）："
+        short_directive = (
+            "請上網查證昨晚美股收盤（那指/費半/NVDA/TSM ADR）與今早台股持股及待掛單相關最新新聞/月營收，"
+            "產出盤前早報與防禦性風險把關，只輸出嚴格符合 Schema 的單一 JSON 物件。"
+        )
+    elif session_upper == "MIDDAY":
+        prompt_file = config.prompts_dir / "research_midday.md"
+        header = "以下為今日午盤即時報價、帳戶持股現況、待掛條件單與盤前摘要（JSON）："
+        short_directive = (
+            "請檢視今日午盤各檔持股與待掛單的即時價量異動，對顯著波動個股上網查證盤中新聞與族群動向，"
+            "判斷屬於洗盤或利空並產出午盤巡檢報告，只輸出嚴格符合 Schema 的單一 JSON 物件。"
+        )
+    else:
+        raise ValueError(f"不支援的研究時段: {session}")
+
+    system_prompt = prompt_file.read_text(encoding="utf-8")
+    base_input = (
+        f"{system_prompt}\n\n"
+        "============================================================\n"
+        f"{header}\n"
+        "============================================================\n"
+        f"{json.dumps(context_packet, ensure_ascii=False, indent=2)}\n"
+    )
+
+    last_error: Optional[Exception] = None
+    feedback_section = ""
+
+    for attempt in range(1, max(1, config.gemini_max_retries) + 1):
+        full_prompt = base_input + feedback_section
+        try:
+            if cli_invoker is not None:
+                raw_output = cli_invoker(full_prompt, short_directive)
+            else:
+                raw_output = _invoke_gemini_cli_raw(
+                    prompt_body=full_prompt,
+                    short_directive=short_directive,
+                    config=config,
+                )
+            parsed_json = extract_json_object(raw_output)
+            validated = validate_session_research(parsed_json, expected_session=session_upper)
+            logger.info("Gemini %s research validated on attempt %d.", session_upper, attempt)
+            return validated.to_dict()
+        except Exception as exc:
+            last_error = exc
+            logger.warning(
+                "Gemini %s research attempt %d/%d failed: %s",
+                session_upper,
+                attempt,
+                config.gemini_max_retries,
+                exc,
+            )
+            feedback_section = (
+                "\n============================================================\n"
+                f"【上一次 {session_upper} 輸出驗證失敗（第 {attempt} 次），請修正後重新輸出合法 JSON】\n"
+                f"錯誤原因：{exc}\n"
+                "請確認：1) 只輸出純 JSON；2) session 必須為 "
+                f"\"{session_upper}\"；3) order_adjustments 僅允許 CANCEL_BUY / UPDATE_STOP / SELL。\n"
+                "============================================================\n"
+            )
+
+    raise RuntimeError(f"Gemini {session_upper} 研究重試 {config.gemini_max_retries} 次後仍失敗：{last_error}")
 
 
 def build_mock_daily_decision(

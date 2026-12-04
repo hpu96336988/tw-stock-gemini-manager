@@ -114,6 +114,18 @@
       </div>
     </section>
 
+    <!-- Premarket / Midday Research Briefs -->
+    <section id="session-research-section" class="hidden glass-card rounded-2xl p-4 sm:p-5 space-y-3 border-l-4 border-l-amber-400">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs font-semibold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+          <span>盤前 / 午盤 AI 情報與風控快訊</span>
+          <span id="research-notes-meta" class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">--</span>
+        </div>
+        <span class="text-[11px] text-slate-400">08:30 盤前美股早報 · 12:30 午盤異動巡檢 · 自動串接 16:30 盤後決策</span>
+      </div>
+      <div id="session-research-list" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+    </section>
+
     <!-- Core KPI Cards -->
     <section class="grid grid-cols-2 lg:grid-cols-6 gap-3.5" id="kpi-grid">
       <!-- Total Equity -->
@@ -355,15 +367,16 @@
     }
 
     async function loadAllData() {
-      const [state, portfolio, trades, nav, watchlist, weekly] = await Promise.all([
+      const [state, portfolio, trades, nav, watchlist, weekly, researchNotes] = await Promise.all([
         fetchJsonSmart('state.json', {}),
         fetchJsonSmart('portfolio.json', { initial_capital: 1000000, cash: 1000000, total_equity: 1000000, holdings: [], pending_orders: [], summary: {} }),
         fetchJsonSmart('trades.json', { trades: [] }),
         fetchJsonSmart('nav_history.json', { records: [] }),
         fetchJsonSmart('watchlist.json', { candidates: [], excluded_summary: {} }),
         fetchJsonSmart('weekly_reports.json', { reports: [] }),
+        fetchJsonSmart('research_notes.json', { notes: [] }),
       ]);
-      liveData = { state, portfolio, trades, nav, watchlist, weekly };
+      liveData = { state, portfolio, trades, nav, watchlist, weekly, researchNotes };
       renderAll();
     }
 
@@ -562,11 +575,65 @@
     function renderAll() {
       const data = getActiveData();
       renderHeaderAndKPIs(data);
+      renderSessionResearch(data);
       renderNavChart(data);
       renderHoldingsAndOrders(data);
       renderAttributionTable(data);
       renderWatchlist(data);
       renderWeeklyReports(data);
+    }
+
+    function renderSessionResearch({ researchNotes }) {
+      const section = document.getElementById('session-research-section');
+      const listEl = document.getElementById('session-research-list');
+      const metaEl = document.getElementById('research-notes-meta');
+      const notes = (researchNotes?.notes || []).slice(0, 2);
+      if (!notes.length) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+      metaEl.textContent = `最新 ${notes[0].timestamp || notes[0].date}`;
+      listEl.innerHTML = notes.map(n => {
+        const isPre = n.session === 'PREMARKET';
+        const sessionLabel = isPre ? '☀️ 08:30 盤前早報' : '🕛 12:30 午盤巡檢';
+        const risk = n.risk_alert_level || 'LOW';
+        const riskCls = risk === 'HIGH'
+          ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+          : risk === 'MEDIUM'
+            ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+            : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        const checks = (n.holding_checks || []).map(c => {
+          const stCls = c.status === 'ALERT'
+            ? 'border-rose-500/40 bg-rose-500/10 text-rose-200'
+            : c.status === 'WATCH'
+              ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
+              : 'border-slate-700 bg-slate-800/70 text-slate-200';
+          return `<div class="rounded-lg border px-2.5 py-1.5 text-[11px] ${stCls}">
+            <span class="font-mono font-bold">${escapeHtml(c.ticker)}</span>
+            <span class="font-semibold">${escapeHtml(c.name)}</span>
+            <span class="opacity-75">· ${escapeHtml(c.note)}</span>
+          </div>`;
+        }).join('');
+        const adjs = (n.adjustments_applied || []).map(a =>
+          `<div class="text-[11px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1">⚡ ${escapeHtml(a.detail)}</div>`
+        ).join('');
+        return `
+          <div class="rounded-xl bg-surface-900/75 border border-slate-800 p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-semibold text-white">${sessionLabel}</span>
+                <span class="font-mono text-[11px] text-slate-400">${escapeHtml(n.timestamp || n.date)}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-semibold ${riskCls}">RISK: ${escapeHtml(risk)}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-100">${escapeHtml(n.headline)}</div>
+            <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(n.summary)}</p>
+            ${adjs ? `<div class="space-y-1">${adjs}</div>` : ''}
+            ${checks ? `<div class="space-y-1.5">${checks}</div>` : ''}
+            ${n.handoff_to_postmarket ? `<div class="text-[11px] text-sky-300/90 border-t border-slate-800 pt-2">📌 交接盤後：${escapeHtml(n.handoff_to_postmarket)}</div>` : ''}
+          </div>`;
+      }).join('');
     }
 
     function renderHeaderAndKPIs({ state, portfolio, nav, trades, watchlist, weekly }) {

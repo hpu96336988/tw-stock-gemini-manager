@@ -17,6 +17,7 @@ PUBLISHED_JSON_FILES = [
     "nav_history.json",
     "watchlist.json",
     "weekly_reports.json",
+    "research_notes.json",
 ]
 
 

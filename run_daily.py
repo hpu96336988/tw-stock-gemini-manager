@@ -19,6 +19,7 @@ from scripts.gemini_cli_runner import (
 from scripts.git_sync import git_commit_and_push, git_pull_rebase, mirror_data_for_github_pages
 from scripts.notify import send_notification
 from scripts.screener import run_screener
+from scripts.session_research import get_notes_for_date
 from scripts.update_metrics import update_daily_metrics
 
 
@@ -56,6 +57,7 @@ def build_daily_context_packet(
     rolling_history: Dict[str, List[Dict[str, Any]]],
     weekly_reports_doc: Dict[str, Any],
     config: AppConfig,
+    today_research_notes: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """Assemble compact, high-signal post-market briefing JSON for Gemini CLI."""
     stocks = snapshot.get("stocks", {})
@@ -124,6 +126,7 @@ def build_daily_context_packet(
         },
         "sector_breadth": watchlist.get("sector_breadth", []),
         "candidates": watchlist.get("candidates", [])[:35],
+        "today_intraday_research": today_research_notes or [],
         "latest_weekly_research": latest_weekly,
     }
 
@@ -179,6 +182,7 @@ def run_daily_pipeline(
     nav_path = data_dir / "nav_history.json"
     watchlist_path = data_dir / "watchlist.json"
     weekly_path = data_dir / "weekly_reports.json"
+    research_notes_path = data_dir / "research_notes.json"
 
     state = load_json(state_path, {"last_completed_date": None, "trading_days_completed": 0})
     portfolio = load_json(
@@ -197,6 +201,7 @@ def run_daily_pipeline(
     trades_doc = load_json(trades_path, {"trades": []})
     nav_doc = load_json(nav_path, {"records": []})
     weekly_reports_doc = load_json(weekly_path, {"reports": []})
+    research_notes_doc = load_json(research_notes_path, {"notes": []})
 
     market_fetcher = fetcher or MarketDataFetcher(config)
 
@@ -288,6 +293,7 @@ def run_daily_pipeline(
                 rolling_history=rolling_history,
                 weekly_reports_doc=weekly_reports_doc,
                 config=config,
+                today_research_notes=get_notes_for_date(research_notes_doc, iso_date),
             )
             if mock_gemini:
                 decision = build_mock_daily_decision(
