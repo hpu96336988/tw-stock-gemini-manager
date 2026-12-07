@@ -2,7 +2,7 @@
   "as_of_date": "2026-12-07",
   "initial_capital": 1000000.0,
   "cash": 818571.92,
-  "total_equity": 961522.42,
+  "total_equity": 958937.42,
   "market_view": "台股受OpenAI營收雜音與外資大舉轉賣412.18億元衝擊，開高爆量8,507億元重挫1,079.63點（-2.57%）收40,963.46點失守5日線，0050跌2.82%、櫃買跌2.16%、全市場中位數exm跌2.02%，高檔AI硬體股全面遭遇獲利調節（已撤單之貿聯-KY重挫6.98%且投信大賣826張），資金短線避險湧入受後量子密碼（PQC）聲明催化之資安股與金融電信股；惟盤後檢視投信仍逆勢買超49.93億元，且本組合五檔持股中台光電（投信+305張）、富世達（收長下影線、投信+299張）、全新（11月營收年增64%且投信+346張）及非電防禦股復盛應用（僅跌0.36%、投信+143張）均獲投信逢低承接，僅啟碁收207元且投信首日小賣70張但距今日已上移之204元保護停損僅3元、下檔風險已嚴格鎖死。操作基調轉為中性偏防守，不追價單日急鎖漲停之資安題材股亦不急於抄底，保留約18.4%現金水位靜待爆量長黑後量縮止穩與12月上旬11月營收驗證，今日維持既有五檔持股與停損紀律、不新增委託單。",
   "holdings": [
     {
@@ -16,21 +16,21 @@
       "shares": 517,
       "avg_cost": 273.5,
       "buy_fee": 212.1,
-      "current_price": 276.5,
+      "current_price": 271.5,
       "target_price": 318.0,
       "stop_loss": 260.0,
       "catalyst_2_4w": "第4季正值高爾夫球具傳統出貨旺季且訂單能見度明確，12月初將公布之11月營收可望延續旺季高成長並挑戰單季新高，輔以跨足AI水冷散熱零組件與機器人新應用題材，投信甫連買2日且量增2.1倍低乖離（4.9%）轉強，兼具非電子族群分散風險效益。",
       "invalidation_short_term": "收盤跌破 260 元（失守 20 日均線）、連續 3 日量縮無法站穩 270 元，或投信轉為連續 2 日賣超",
       "holding_days": 3,
-      "market_value": 142950.5,
-      "unrealized_pnl": 695.62,
-      "unrealized_return_pct": 0.49,
-      "weight_pct": 14.87
+      "market_value": 140365.5,
+      "unrealized_pnl": -1877.74,
+      "unrealized_return_pct": -1.33,
+      "weight_pct": 14.64
     }
   ],
   "pending_orders": [],
   "summary": {
-    "total_return_pct": -3.85,
+    "total_return_pct": -4.11,
     "benchmark_0050_pct": 4.33,
     "benchmark_otc_pct": 0.0,
     "benchmark_exm_pct": 5.5,
@@ -40,12 +40,12 @@
     "mdd_pct": -2.64,
     "win_rate_pct": 0.0,
     "avg_win_loss_ratio": 0.0,
-    "cash_ratio_pct": 85.13,
+    "cash_ratio_pct": 85.36,
     "realized_pnl": -39816.48,
-    "unrealized_pnl": 695.62,
+    "unrealized_pnl": -1877.74,
     "closed_trades": 4,
     "open_positions": 1,
     "total_fees_paid": 4064.58
   },
-  "last_intraday_sync": "2026-12-07 09:39:01"
+  "last_intraday_sync": "2026-12-07 12:51:00"
 }
