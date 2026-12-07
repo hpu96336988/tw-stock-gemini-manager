@@ -125,12 +125,14 @@ def run_intraday_pipeline(
         logger.warning("盤中即時報價為空（可能為國定假日休市或網路異常），跳過本次撮合。")
         return {"status": "NO_LIVE_QUOTES", "events": []}
 
+    intraday_phase = "MORNING" if dt.hour < 12 else "NOON"
     events = simulate_trading_day(
         portfolio=portfolio,
         trades_doc=trades_doc,
         snapshot=snapshot,
         config=config,
         intraday=True,
+        intraday_phase=intraday_phase,
     )
     _refresh_intraday_summary(portfolio, trades_doc, config)
     portfolio["last_intraday_sync"] = snapshot["timestamp"]

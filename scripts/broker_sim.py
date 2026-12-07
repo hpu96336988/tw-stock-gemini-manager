@@ -2,11 +2,47 @@ from __future__ import annotations
 
 import logging
 import math
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from config import AppConfig
 
 logger = logging.getLogger(__name__)
+
+
+def _is_limit_down_locked(quote: Dict[str, Any]) -> bool:
+    """
+    Detect Taiwan stock limit-down lock (跌停鎖死、無買盤承接 -> 真實市場賣不掉).
+    - Intraday MIS provides explicit `is_limit_down_locked` based on bid book == empty at limit-down price.
+    - Post-market OHLC fallback: flat single-price bar (O==H==L==C) with pct_change <= -9.5%.
+    """
+    if quote.get("is_limit_down_locked"):
+        return True
+    open_p = float(quote.get("open") or 0.0)
+    high_p = float(quote.get("high") or 0.0)
+    low_p = float(quote.get("low") or 0.0)
+    close_p = float(quote.get("close") or 0.0)
+    pct = quote.get("pct_change")
+    if pct is not None and open_p > 0 and open_p == high_p == low_p == close_p and float(pct) <= -9.5:
+        return True
+    return False
+
+
+def _is_limit_up_locked(quote: Dict[str, Any]) -> bool:
+    """
+    Detect Taiwan stock limit-up lock (漲停鎖死、無賣盤 -> 真實市場買不到).
+    - Intraday MIS provides explicit `is_limit_up_locked` based on ask book == empty at limit-up price.
+    - Post-market OHLC fallback: flat single-price bar (O==H==L==C) with pct_change >= 9.5%.
+    """
+    if quote.get("is_limit_up_locked"):
+        return True
+    open_p = float(quote.get("open") or 0.0)
+    high_p = float(quote.get("high") or 0.0)
+    low_p = float(quote.get("low") or 0.0)
+    close_p = float(quote.get("close") or 0.0)
+    pct = quote.get("pct_change")
+    if pct is not None and open_p > 0 and open_p == high_p == low_p == close_p and float(pct) >= 9.5:
+        return True
+    return False
 
 
 def _next_trade_id(trades: List[Dict[str, Any]], iso_date: str) -> str:
@@ -98,17 +134,18 @@ def simulate_trading_day(
     snapshot: Dict[str, Any],
     config: AppConfig,
     intraday: bool = False,
+    intraday_phase: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
     """
     Simulate execution on today's OHLC (post-market) or live intraday quotes for:
     1) Pending UPDATE_STOP orders
-    2) Existing holdings: explicit SELL, automatic stop-loss, and automatic take-profit
-    3) Pending conditional BUY orders (enforcing 0.6% round-trip cost split & risk limits)
+    2) Existing holdings: explicit SELL, automatic stop-loss (Option B: deferred during 09:35 morning panic,
+       confirmed at 12:50 pre-close or 16:30 close), and automatic take-profit
+    3) Pending conditional BUY orders (enforcing 0.6% round-trip cost split, risk limits, and limit-up lock)
 
-    When intraday=True:
-    - Executed orders are removed from pending_orders immediately (no duplicate fills at 12:50 / 16:30).
-    - Unfilled BUY orders remain in pending_orders for later sessions today.
-    - Existing holdings' holding_days are not incremented until post-market settlement.
+    Realism guards:
+    - Limit-down locked (跌停鎖死無買盤): SELL / stop-loss cannot fill; holding stays open.
+    - Limit-up locked (漲停鎖死無賣盤): BUY cannot fill; kept in pending_orders intraday.
     """
     iso_date = snapshot["date"]
     stocks = snapshot.get("stocks", {})
@@ -172,6 +209,22 @@ def simulate_trading_day(
         # Explicit manager SELL: executes at live price (intraday) or open (post-market)
         if ticker in sell_orders_by_ticker:
             sell_order = sell_orders_by_ticker[ticker]
+            if _is_limit_down_locked(quote):
+                events.append(
+                    {
+                        "type": "SELL_BLOCKED_LIMIT_DOWN",
+                        "date": iso_date,
+                        "ticker": ticker,
+                        "name": h["name"],
+                        "price": round(close_p, 2),
+                        "reason": "跌停鎖死無買盤承接，主動賣出無法成交（留倉待打開）",
+                    }
+                )
+                if intraday:
+                    remaining_pending_orders.append(sell_order)
+                h["current_price"] = round(close_p, 2)
+                surviving_holdings.append(h)
+                continue
             exec_price = close_p if intraday else open_p
             reason = f"經理人主動賣出：{sell_order.get('catalyst_2_4w', '條件出場')}"
             proceeds, ev = _close_holding(
@@ -189,12 +242,17 @@ def simulate_trading_day(
         stop_loss = h.get("stop_loss")
         target_price = h.get("target_price")
 
-        stop_hit = stop_loss is not None and (low_p <= float(stop_loss) or close_p <= float(stop_loss))
+        # Option B closing/pre-close confirmation rule:
+        # - 09:35 MORNING: defer automatic stop-loss to avoid morning panic shakeouts
+        # - 12:50 NOON / 16:30 POSTMARKET: confirm via current/closing price <= stop_loss
+        phase = (intraday_phase or ("NOON" if intraday else "POSTMARKET")).upper()
+        stop_breached_now = stop_loss is not None and close_p <= float(stop_loss)
+        stop_touched_intraday = stop_loss is not None and (low_p <= float(stop_loss) or close_p <= float(stop_loss))
         target_hit = target_price is not None and (high_p >= float(target_price) or close_p >= float(target_price))
 
         # Conservative intrabar rule: if open already gaps above target, take-profit wins;
-        # otherwise if both stop and target hit same bar, assume stop-loss triggered first.
-        if target_hit and (not stop_hit or open_p >= float(target_price)):
+        # otherwise if both stop and target hit same bar (when stop is active), stop-loss wins.
+        if target_hit and (not stop_breached_now or open_p >= float(target_price)):
             fill_price = max(open_p, float(target_price)) if open_p >= float(target_price) else float(target_price)
             proceeds, ev = _close_holding(
                 holding=h,
@@ -208,21 +266,47 @@ def simulate_trading_day(
             events.append(ev)
             continue
 
-        if stop_hit:
-            # If market gaps down below stop_loss, fill honestly at open_p (or live price if lower)
-            ref_p = min(open_p, close_p) if intraday else open_p
-            fill_price = min(ref_p, float(stop_loss))
-            proceeds, ev = _close_holding(
-                holding=h,
-                exit_price=fill_price,
-                exit_date=iso_date,
-                exit_reason=f"觸及停損線 {stop_loss} 紀律停損",
-                trades=trades,
-                config=config,
-            )
-            cash = round(cash + proceeds, 2)
-            events.append(ev)
-            continue
+        if intraday and phase == "MORNING":
+            if stop_touched_intraday:
+                events.append(
+                    {
+                        "type": "STOP_DEFERRED",
+                        "date": iso_date,
+                        "ticker": ticker,
+                        "name": h["name"],
+                        "price": round(close_p, 2),
+                        "stop_loss": float(stop_loss),
+                        "reason": f"早盤觸及/跌破停損 {stop_loss}（現價 {close_p}），避開早盤恐慌洗盤，延至 12:50 尾盤確認",
+                    }
+                )
+        elif stop_breached_now:
+            if _is_limit_down_locked(quote):
+                events.append(
+                    {
+                        "type": "SELL_BLOCKED_LIMIT_DOWN",
+                        "date": iso_date,
+                        "ticker": ticker,
+                        "name": h["name"],
+                        "price": round(close_p, 2),
+                        "reason": f"觸及停損 {stop_loss} 但跌停鎖死無買盤承接，無法賣出（留倉待打開）",
+                    }
+                )
+            else:
+                if intraday:
+                    fill_price = close_p
+                else:
+                    fill_price = min(open_p, float(stop_loss)) if open_p <= float(stop_loss) else close_p
+                proceeds, ev = _close_holding(
+                    holding=h,
+                    exit_price=fill_price,
+                    exit_date=iso_date,
+                    exit_reason=f"尾盤/收盤確認跌破停損線 {stop_loss} 紀律停損",
+                    trades=trades,
+                    config=config,
+                )
+                cash = round(cash + proceeds, 2)
+                events.append(ev)
+                continue
 
         # Still holding: increment holding days only once at post-market for positions held before today
         if not intraday and h.get("entry_date") != iso_date:
@@ -279,6 +363,20 @@ def simulate_trading_day(
         open_p = float(quote["open"])
         low_p = float(quote["low"])
         close_p = float(quote["close"])
+
+        if _is_limit_up_locked(quote):
+            if intraday:
+                remaining_pending_orders.append(order)
+            events.append(
+                {
+                    "type": "BUY_SKIPPED",
+                    "date": iso_date,
+                    "ticker": ticker,
+                    "name": quote["name"],
+                    "reason": "漲停鎖死無賣盤，無法買進",
+                }
+            )
+            continue
 
         # Conditional buy triggers if open, intraday low, or live price reaches <= trigger_price_max
         if low_p > trigger_max and open_p > trigger_max and close_p > trigger_max:

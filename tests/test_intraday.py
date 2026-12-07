@@ -168,6 +168,144 @@ class TestIntradayExecution(unittest.TestCase):
             self.assertEqual(days_map["6670"], 1)  # entered today intraday -> stays 1
             self.assertEqual(len(trades_doc["trades"]), 2)  # exact 2 new trades, zero duplicates
 
+    def test_option_b_defers_morning_stop_and_blocks_limit_locked_trades(self) -> None:
+        cfg = AppConfig(auto_git_push=False)
+        portfolio = {
+            "cash": 400_000.0,
+            "total_equity": 1_000_000.0,
+            "holdings": [
+                {
+                    "trade_id": "T1",
+                    "ticker": "2383",
+                    "name": "台光電",
+                    "shares": 100,
+                    "avg_cost": 4160.0,
+                    "buy_fee": 624.0,
+                    "current_price": 4470.0,
+                    "stop_loss": 4180.0,
+                    "target_price": 5150.0,
+                    "holding_days": 2,
+                },
+                {
+                    "trade_id": "T2",
+                    "ticker": "6805",
+                    "name": "富世達",
+                    "shares": 100,
+                    "avg_cost": 1910.0,
+                    "buy_fee": 286.5,
+                    "current_price": 1900.0,
+                    "stop_loss": 1755.0,
+                    "target_price": 2300.0,
+                    "holding_days": 2,
+                },
+            ],
+            "pending_orders": [
+                {
+                    "action": "BUY",
+                    "ticker": "3665",
+                    "name": "貿聯-KY",
+                    "allocation_pct": 12.0,
+                    "trigger_price_max": 1800.0,
+                    "target_price": 2020.0,
+                    "stop_loss": 1665.0,
+                    "catalyst_2_4w": "1.6T AEC 與百億營收催化",
+                    "invalidation_short_term": "跌破 1665",
+                }
+            ],
+        }
+        trades_doc = {
+            "trades": [
+                {"trade_id": "T1", "ticker": "2383", "status": "OPEN", "shares": 100, "entry_price": 4160.0},
+                {"trade_id": "T2", "ticker": "6805", "status": "OPEN", "shares": 100, "entry_price": 1910.0},
+            ]
+        }
+
+        # 09:35 MORNING: both dip below stop-loss -> DEFERRED (no panic stop-out); 3665 limit-up locked -> BUY skipped
+        snap_morning = {
+            "date": "2026-12-07",
+            "stocks": {
+                "2383": {"ticker": "2383", "name": "台光電", "open": 4095.0, "high": 4150.0, "low": 4025.0, "close": 4095.0},
+                "6805": {"ticker": "6805", "name": "富世達", "open": 1710.0, "high": 1750.0, "low": 1710.0, "close": 1710.0},
+                "3665": {
+                    "ticker": "3665",
+                    "name": "貿聯-KY",
+                    "open": 1790.0,
+                    "high": 1790.0,
+                    "low": 1790.0,
+                    "close": 1790.0,
+                    "is_limit_up_locked": True,
+                },
+            },
+        }
+        ev_am = simulate_trading_day(
+            portfolio=portfolio,
+            trades_doc=trades_doc,
+            snapshot=snap_morning,
+            config=cfg,
+            intraday=True,
+            intraday_phase="MORNING",
+        )
+        self.assertEqual(len(portfolio["holdings"]), 2)  # Both survived morning panic
+        self.assertEqual(sum(1 for e in ev_am if e["type"] == "STOP_DEFERRED"), 2)
+        self.assertEqual(len(portfolio["pending_orders"]), 1)  # 3665 limit-up locked kept pending
+
+        # 12:50 NOON: 2383 recovered above 4180 (stays open!), 6805 is limit-down locked (cannot sell!)
+        snap_noon = {
+            "date": "2026-12-07",
+            "stocks": {
+                "2383": {"ticker": "2383", "name": "台光電", "open": 4095.0, "high": 4250.0, "low": 4025.0, "close": 4210.0},
+                "6805": {
+                    "ticker": "6805",
+                    "name": "富世達",
+                    "open": 1710.0,
+                    "high": 1750.0,
+                    "low": 1710.0,
+                    "close": 1710.0,
+                    "is_limit_down_locked": True,
+                },
+                "3665": {"ticker": "3665", "name": "貿聯-KY", "open": 1790.0, "high": 1820.0, "low": 1790.0, "close": 1810.0},
+            },
+        }
+        ev_noon = simulate_trading_day(
+            portfolio=portfolio,
+            trades_doc=trades_doc,
+            snapshot=snap_noon,
+            config=cfg,
+            intraday=True,
+            intraday_phase="NOON",
+        )
+        self.assertEqual({h["ticker"] for h in portfolio["holdings"]}, {"2383", "6805", "3665"})
+        self.assertTrue(any(e["type"] == "SELL_BLOCKED_LIMIT_DOWN" and e["ticker"] == "6805" for e in ev_noon))
+
+        # Now if 6805 unlocks from limit-down while still below stop_loss (1755) at 12:50 -> fills stop-loss at 1720
+        snap_noon_unlocked = {
+            "date": "2026-12-07",
+            "stocks": {
+                "2383": {"ticker": "2383", "name": "台光電", "open": 4095.0, "high": 4250.0, "low": 4025.0, "close": 4210.0},
+                "6805": {
+                    "ticker": "6805",
+                    "name": "富世達",
+                    "open": 1710.0,
+                    "high": 1750.0,
+                    "low": 1710.0,
+                    "close": 1720.0,
+                    "is_limit_down_locked": False,
+                },
+                "3665": {"ticker": "3665", "name": "貿聯-KY", "open": 1790.0, "high": 1820.0, "low": 1790.0, "close": 1810.0},
+            },
+        }
+        ev_noon2 = simulate_trading_day(
+            portfolio=portfolio,
+            trades_doc=trades_doc,
+            snapshot=snap_noon_unlocked,
+            config=cfg,
+            intraday=True,
+            intraday_phase="NOON",
+        )
+        self.assertEqual({h["ticker"] for h in portfolio["holdings"]}, {"2383", "3665"})
+        sell_6805 = next(e for e in ev_noon2 if e["type"] == "SELL" and e["ticker"] == "6805")
+        self.assertEqual(sell_6805["price"], 1720.0)
+
 
 if __name__ == "__main__":
     unittest.main()
