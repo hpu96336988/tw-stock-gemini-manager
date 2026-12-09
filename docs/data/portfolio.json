@@ -2,7 +2,7 @@
   "as_of_date": "2026-12-09",
   "initial_capital": 1000000.0,
   "cash": 530130.9,
-  "total_equity": 962811.9,
+  "total_equity": 958010.9,
   "market_view": "台股今日早盤重挫逾640點後在國安基金喊話穩盤下演繹逾千點深V翻紅收漲90.53點（38,976.81點）、成交量縮至6,077億元，OTC漲1.42%且全市場中位數反彈1.88%，工業電腦族群因11月營收爆發成為盤面最強主線；惟外資連3賣249億元、投信調節51億元且12/09盤後博通財報與12/10凌晨FOMC決議尚未落地，整體維持「中性偏防守、不追高Beta權值」基調，續抱11月營收年月雙增逾20%之復盛應用（6670），並嚴守限價低接策略分批配置低乖離績優與邊緣AI標的，保留逾55%現金應對事件波動。",
   "holdings": [
     {
@@ -16,16 +16,16 @@
       "shares": 517,
       "avg_cost": 273.5,
       "buy_fee": 212.1,
-      "current_price": 276.0,
+      "current_price": 272.0,
       "target_price": 318.0,
       "stop_loss": 260.0,
       "catalyst_2_4w": "第4季正值高爾夫球具傳統出貨旺季且訂單能見度明確，12月初將公布之11月營收可望延續旺季高成長並挑戰單季新高，輔以跨足AI水冷散熱零組件與機器人新應用題材，投信甫連買2日且量增2.1倍低乖離（4.9%）轉強，兼具非電子族群分散風險效益。",
       "invalidation_short_term": "收盤跌破 260 元（失守 20 日均線）、連續 3 日量縮無法站穩 270 元，或投信轉為連續 2 日賣超",
       "holding_days": 5,
-      "market_value": 142692.0,
-      "unrealized_pnl": 438.29,
-      "unrealized_return_pct": 0.31,
-      "weight_pct": 14.82
+      "market_value": 140624.0,
+      "unrealized_pnl": -1620.41,
+      "unrealized_return_pct": -1.14,
+      "weight_pct": 14.68
     },
     {
       "trade_id": "T20261209-01",
@@ -38,16 +38,16 @@
       "shares": 516,
       "avg_cost": 279.0,
       "buy_fee": 215.95,
-      "current_price": 279.0,
+      "current_price": 278.5,
       "target_price": 322.0,
       "stop_loss": 268.0,
       "catalyst_2_4w": "甫公布11月營收34.52億元（年增35.34%）連8個月改寫歷史新高並提前超越去年全年，加上12/07苗栗45億元銅科廠動土承接國際半導體設備長單及子公司睿信電子獲准上櫃題材；未來2～4週聚焦近3日投信大買1,185張之年底作帳動能與2027年1月初CES人形機器人、低軌衛星線束預熱，目前量縮回測月線且乖離僅4.44%，具低Beta抗震與補漲優勢。",
       "invalidation_short_term": "收盤跌破 268 元（失守 20 日均線支撐）、爆量長黑跌破近期起漲平台，或投信連續 3 日轉為賣超",
       "holding_days": 1,
-      "market_value": 143964.0,
-      "unrealized_pnl": -863.79,
-      "unrealized_return_pct": -0.6,
-      "weight_pct": 14.95
+      "market_value": 143706.0,
+      "unrealized_pnl": -1120.63,
+      "unrealized_return_pct": -0.78,
+      "weight_pct": 15.0
     },
     {
       "trade_id": "T20261209-02",
@@ -60,21 +60,21 @@
       "shares": 990,
       "avg_cost": 145.5,
       "buy_fee": 216.07,
-      "current_price": 147.5,
+      "current_price": 145.0,
       "target_price": 168.0,
       "stop_loss": 134.5,
       "catalyst_2_4w": "電腦及週邊設備族群今日均漲3.69%領軍反彈，龍頭研華11月營收年增近倍點燃工業電腦比價行情；研揚甫公布11月營收10.34億元（年增49.64%）創歷史次高且前11月突破百億，未來2～4週受惠IPC族群資金外溢與2027年1月初CES邊緣AI及實體AI機器人運算平台新品預熱，且投信尚未進場籌碼乾淨、外資連買3日並以2.23倍量能低乖離（7.99%）突破20日高點。",
       "invalidation_short_term": "收盤跌破 134.5 元（失守 20 日均線）、連續 3 日量縮無法站穩 141 元之上，或外資轉為連續 3 日賣超",
       "holding_days": 1,
-      "market_value": 146025.0,
-      "unrealized_pnl": 1106.82,
-      "unrealized_return_pct": 0.77,
-      "weight_pct": 15.17
+      "market_value": 143550.0,
+      "unrealized_pnl": -1357.04,
+      "unrealized_return_pct": -0.94,
+      "weight_pct": 14.98
     }
   ],
   "pending_orders": [],
   "summary": {
-    "total_return_pct": -3.72,
+    "total_return_pct": -4.2,
     "benchmark_0050_pct": -1.19,
     "benchmark_otc_pct": 0.0,
     "benchmark_exm_pct": 1.92,
@@ -84,12 +84,12 @@
     "mdd_pct": -8.66,
     "win_rate_pct": 0.0,
     "avg_win_loss_ratio": 0.0,
-    "cash_ratio_pct": 55.06,
+    "cash_ratio_pct": 55.34,
     "realized_pnl": -39816.48,
-    "unrealized_pnl": 681.32,
+    "unrealized_pnl": -4098.08,
     "closed_trades": 4,
     "open_positions": 3,
     "total_fees_paid": 4496.6
   },
-  "last_intraday_sync": "2026-12-09 09:35:29"
+  "last_intraday_sync": "2026-12-09 12:50:58"
 }
