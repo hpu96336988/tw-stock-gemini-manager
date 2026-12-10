@@ -72,7 +72,20 @@
       "weight_pct": 14.88
     }
   ],
-  "pending_orders": [],
+  "pending_orders": [
+    {
+      "action": "UPDATE_STOP",
+      "ticker": "3023",
+      "name": "信邦",
+      "allocation_pct": 0.0,
+      "trigger_price_max": null,
+      "target_price": null,
+      "stop_loss": 281.0,
+      "catalyst_2_4w": "[MIDDAY風控調整] 昨日法說會釋出半導體設備雙倍拉貨與訂單能見度看至2030年利多，今日獲美歐系外資調高目標價至365元，激勵盤中放量突破300元關卡（最高303～304元、浮盈逾8%）；依紀律將保護性停損由268.0元上移至281.0元，優先鎖定進場成本279.0元與0.6%來回交易成本，同時保留逾6%正常震盪空間續看322.0元目標價。",
+      "invalidation_short_term": "收盤跌破 281.0（由 MIDDAY 巡檢調整）",
+      "created_date": "2026-12-10"
+    }
+  ],
   "summary": {
     "total_return_pct": -3.22,
     "benchmark_0050_pct": -2.11,
