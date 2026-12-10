@@ -2,7 +2,7 @@
   "as_of_date": "2026-12-10",
   "initial_capital": 1000000.0,
   "cash": 530130.9,
-  "total_equity": 967796.4,
+  "total_equity": 973197.4,
   "market_view": "台股今日在博通（AVGO）財報與明晨FOMC利率決議前夕量縮震盪，加權指數收跌343.52點（-0.88%）報38,633.29點、0050跌0.93%報90.45元、全市場中位數跌1.03%；盤面資金聚焦11月營收爆發股與防禦族群，資訊服務業（87.5%站上月線）與通信網路業（73.9%站上月線）結構最強，投信大買點火11月營收翻倍漲停的智邦（2345）與健鼎（3044），以及連買研華（2395）與洋基工程（6691）。既有三檔持股今日均展現抗震且獲外資逆勢買超、未觸及停損或看錯條件——復盛應用（6670）極度量縮收272.5元穩守270元支撐（外資+32張）、信邦（3023）今日法說重申2027半導體設備組裝與機器人正向展望且量縮0.42倍回測月線收279.0元（外資+39張）、研揚（6579）逆勢收平盤146.0元（外資連4買+59張）。鑑於今晚博通財報與明晨FOMC點陣圖屬雙重高波動二元事件且強勢股多已大漲乖離擴大，今日維持「中性防守、寧缺勿濫」基調不新增委託，續抱現有3檔並保留55.25%現金（逾53萬元），待明日事件與11月營收全面落地止穩後再行布局。",
   "holdings": [
     {
@@ -16,16 +16,16 @@
       "shares": 517,
       "avg_cost": 273.5,
       "buy_fee": 212.1,
-      "current_price": 274.5,
+      "current_price": 278.5,
       "target_price": 318.0,
       "stop_loss": 260.0,
       "catalyst_2_4w": "第4季正值高爾夫球具傳統出貨旺季且訂單能見度明確，12月初將公布之11月營收可望延續旺季高成長並挑戰單季新高，輔以跨足AI水冷散熱零組件與機器人新應用題材，投信甫連買2日且量增2.1倍低乖離（4.9%）轉強，兼具非電子族群分散風險效益。",
       "invalidation_short_term": "收盤跌破 260 元（失守 20 日均線）、連續 3 日量縮無法站穩 270 元，或投信轉為連續 2 日賣超",
       "holding_days": 6,
-      "market_value": 141916.5,
-      "unrealized_pnl": -333.72,
-      "unrealized_return_pct": -0.24,
-      "weight_pct": 14.66
+      "market_value": 143984.5,
+      "unrealized_pnl": 1724.97,
+      "unrealized_return_pct": 1.22,
+      "weight_pct": 14.79
     },
     {
       "trade_id": "T20261209-01",
@@ -38,16 +38,16 @@
       "shares": 516,
       "avg_cost": 279.0,
       "buy_fee": 215.95,
-      "current_price": 294.0,
+      "current_price": 299.5,
       "target_price": 322.0,
-      "stop_loss": 268.0,
+      "stop_loss": 281.0,
       "catalyst_2_4w": "甫公布11月營收34.52億元（年增35.34%）連8個月改寫歷史新高並提前超越去年全年，加上12/07苗栗45億元銅科廠動土承接國際半導體設備長單及子公司睿信電子獲准上櫃題材；未來2～4週聚焦近3日投信大買1,185張之年底作帳動能與2027年1月初CES人形機器人、低軌衛星線束預熱，目前量縮回測月線且乖離僅4.44%，具低Beta抗震與補漲優勢。",
-      "invalidation_short_term": "收盤跌破 268 元（失守 20 日均線支撐）、爆量長黑跌破近期起漲平台，或投信連續 3 日轉為賣超",
+      "invalidation_short_term": "收盤跌破 281.0（由 MIDDAY 巡檢調整）",
       "holding_days": 1,
-      "market_value": 151704.0,
-      "unrealized_pnl": 6841.38,
-      "unrealized_return_pct": 4.75,
-      "weight_pct": 15.68
+      "market_value": 154542.0,
+      "unrealized_pnl": 9666.61,
+      "unrealized_return_pct": 6.7,
+      "weight_pct": 15.88
     },
     {
       "trade_id": "T20261209-02",
@@ -60,34 +60,21 @@
       "shares": 990,
       "avg_cost": 145.5,
       "buy_fee": 216.07,
-      "current_price": 145.5,
+      "current_price": 146.0,
       "target_price": 168.0,
       "stop_loss": 134.5,
       "catalyst_2_4w": "電腦及週邊設備族群今日均漲3.69%領軍反彈，龍頭研華11月營收年增近倍點燃工業電腦比價行情；研揚甫公布11月營收10.34億元（年增49.64%）創歷史次高且前11月突破百億，未來2～4週受惠IPC族群資金外溢與2027年1月初CES邊緣AI及實體AI機器人運算平台新品預熱，且投信尚未進場籌碼乾淨、外資連買3日並以2.23倍量能低乖離（7.99%）突破20日高點。",
       "invalidation_short_term": "收盤跌破 134.5 元（失守 20 日均線）、連續 3 日量縮無法站穩 141 元之上，或外資轉為連續 3 日賣超",
       "holding_days": 1,
-      "market_value": 144045.0,
-      "unrealized_pnl": -864.27,
-      "unrealized_return_pct": -0.6,
-      "weight_pct": 14.88
+      "market_value": 144540.0,
+      "unrealized_pnl": -371.5,
+      "unrealized_return_pct": -0.26,
+      "weight_pct": 14.85
     }
   ],
-  "pending_orders": [
-    {
-      "action": "UPDATE_STOP",
-      "ticker": "3023",
-      "name": "信邦",
-      "allocation_pct": 0.0,
-      "trigger_price_max": null,
-      "target_price": null,
-      "stop_loss": 281.0,
-      "catalyst_2_4w": "[MIDDAY風控調整] 昨日法說會釋出半導體設備雙倍拉貨與訂單能見度看至2030年利多，今日獲美歐系外資調高目標價至365元，激勵盤中放量突破300元關卡（最高303～304元、浮盈逾8%）；依紀律將保護性停損由268.0元上移至281.0元，優先鎖定進場成本279.0元與0.6%來回交易成本，同時保留逾6%正常震盪空間續看322.0元目標價。",
-      "invalidation_short_term": "收盤跌破 281.0（由 MIDDAY 巡檢調整）",
-      "created_date": "2026-12-10"
-    }
-  ],
+  "pending_orders": [],
   "summary": {
-    "total_return_pct": -3.22,
+    "total_return_pct": -2.68,
     "benchmark_0050_pct": -2.11,
     "benchmark_otc_pct": 0.0,
     "benchmark_exm_pct": 0.87,
@@ -97,12 +84,12 @@
     "mdd_pct": -8.66,
     "win_rate_pct": 0.0,
     "avg_win_loss_ratio": 0.0,
-    "cash_ratio_pct": 54.78,
+    "cash_ratio_pct": 54.47,
     "realized_pnl": -39816.48,
-    "unrealized_pnl": 5643.39,
+    "unrealized_pnl": 11020.08,
     "closed_trades": 4,
     "open_positions": 3,
     "total_fees_paid": 4496.6
   },
-  "last_intraday_sync": "2026-12-10 09:35:29"
+  "last_intraday_sync": "2026-12-10 12:51:00"
 }
