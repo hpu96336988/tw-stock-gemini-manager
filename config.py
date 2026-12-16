@@ -111,10 +111,11 @@ class AppConfig:
         "Chrome/128.0.0.0 Safari/537.36"
     )
 
-    # Git sync
+    # Git sync & Antigravity conversation cleanup
     auto_git_push: bool = _get_bool("AUTO_GIT_PUSH", True)
     git_remote: str = os.getenv("GIT_REMOTE", "origin").strip() or "origin"
     git_branch: str = os.getenv("GIT_BRANCH", "main").strip() or "main"
+    auto_cleanup_conversation: bool = _get_bool("AUTO_CLEANUP_CONVERSATION", True)
 
     @property
     def round_trip_cost_rate(self) -> float:

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import List
 
 from config import AppConfig
+from scripts.conversation_cleanup import cleanup_scheduled_conversation_after_push
 
 logger = logging.getLogger(__name__)
 
@@ -96,6 +97,8 @@ def git_commit_and_push(config: AppConfig, commit_message: str, push: bool = Tru
     diff_res = _run_git(["diff", "--cached", "--quiet"], config.base_dir)
     if diff_res.returncode == 0:
         logger.info("No data changes to commit.")
+        if push and config.auto_git_push:
+            cleanup_scheduled_conversation_after_push(config)
         return True
 
     commit_res = _run_git(["commit", "-m", commit_message], config.base_dir)
@@ -118,4 +121,5 @@ def git_commit_and_push(config: AppConfig, commit_message: str, push: bool = Tru
             return False
 
     logger.info("Pushed successfully to %s/%s.", config.git_remote, config.git_branch)
+    cleanup_scheduled_conversation_after_push(config)
     return True
