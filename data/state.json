@@ -1,15 +1,15 @@
 {
-  "last_completed_date": "2026-12-16",
+  "last_completed_date": "2026-12-17",
   "last_weekly_report_date": "2026-12-11",
   "inception_date": "2026-11-27",
-  "last_run_at": "2026-12-16T16:34:58",
+  "last_run_at": "2026-12-17T16:33:10",
   "last_status": "OK",
   "benchmark_baselines": {
     "0050_base_price": 92.4,
     "0050_dividend_adjusted": false,
     "otc_base_index": null,
     "taiex_base_index": 39308.08,
-    "exm_cumulative_factor": 0.966084
+    "exm_cumulative_factor": 1.00521
   },
-  "trading_days_completed": 14
+  "trading_days_completed": 15
 }

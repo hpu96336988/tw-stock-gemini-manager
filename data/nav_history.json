@@ -223,6 +223,22 @@
       "excess_vs_0050_pct": 3.3,
       "excess_vs_otc_pct": -3.09,
       "excess_vs_exm_pct": 0.3
+    },
+    {
+      "date": "2026-12-17",
+      "equity": 994895.3,
+      "cash": 307863.2,
+      "cash_ratio_pct": 30.94,
+      "holdings_count": 5,
+      "nav_return_pct": -0.51,
+      "benchmark_0050_pct": -2.65,
+      "benchmark_0050_dividend_adjusted": false,
+      "benchmark_otc_pct": 0.0,
+      "benchmark_taiex_pct": -2.65,
+      "benchmark_exm_pct": 0.52,
+      "excess_vs_0050_pct": 2.14,
+      "excess_vs_otc_pct": -0.51,
+      "excess_vs_exm_pct": -1.03
     }
   ]
 }
