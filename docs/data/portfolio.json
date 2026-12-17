@@ -116,7 +116,20 @@
       "weight_pct": 10.0
     }
   ],
-  "pending_orders": [],
+  "pending_orders": [
+    {
+      "action": "UPDATE_STOP",
+      "ticker": "3044",
+      "name": "健鼎",
+      "allocation_pct": 0.0,
+      "trigger_price_max": null,
+      "target_price": null,
+      "stop_loss": 490.0,
+      "catalyst_2_4w": "[MIDDAY風控調整] 健鼎午盤隨美光與PCB族群飆漲7.88%至534.0元（高537.0元創波段高），距成本478.5元價差已達+11.60%且距目標價550.0元僅剩+3.00%。因應今晚美股盤後美光（MU）FY27 Q1財報與明日日本央行升息決議之雙重二元事件風險，將保護性停損由459.0元上移至490.0元（守住成本478.5元與20日線485.4元之上，並位於昨收495.0元與今日跳空低點512.0元之下，保留約8.24%回檔緩衝），先鎖定獲利並保留尾盤續攻空間。",
+      "invalidation_short_term": "收盤跌破 490.0（由 MIDDAY 巡檢調整）",
+      "created_date": "2026-12-17"
+    }
+  ],
   "summary": {
     "total_return_pct": -1.88,
     "benchmark_0050_pct": -6.39,
