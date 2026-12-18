@@ -1,8 +1,8 @@
 {
-  "as_of_date": "2026-12-17",
+  "as_of_date": "2026-12-18",
   "initial_capital": 1000000.0,
   "cash": 307863.2,
-  "total_equity": 994895.3,
+  "total_equity": 1005486.2,
   "market_view": "台股今（12/17）受費半狂飆帶動大漲1,400.71點（+3.80%）收38,267.23點重返三萬八，0050漲3.99%至89.95元、全市場中位數exm漲4.05%（OTC官方收盤缺值）；惟外資現貨逆勢賣超96.22億元且台指期淨空單攀升至101,935口，主要靠投信大買168.78億元與自營商買超56.94億元撐盤。盤面半導體（站上月線40.0%、量比0.88x）與電子零組件（42.4%、量比0.86x）仍屬量縮修復未過半，資金結構較集中於數位雲端、電機機械、網通與電腦週邊。考量盤後台灣央行宣布升息半碼（重貼現率至2.125%、結束連10凍），且緊接今晚美光財報與明日日本央行升息決議，操作定調中性偏防守、嚴禁追高並保留30.9%現金緩衝，僅對已獲利之健鼎與復盛應用上移保護性停損鎖利，待三大事件落地後再評估加碼。",
   "holdings": [
     {
@@ -16,16 +16,16 @@
       "shares": 517,
       "avg_cost": 273.5,
       "buy_fee": 212.1,
-      "current_price": 288.0,
+      "current_price": 290.0,
       "target_price": 318.0,
-      "stop_loss": 268.0,
+      "stop_loss": 275.5,
       "catalyst_2_4w": "第4季正值高爾夫球具傳統出貨旺季且訂單能見度明確，12月初將公布之11月營收可望延續旺季高成長並挑戰單季新高，輔以跨足AI水冷散熱零組件與機器人新應用題材，投信甫連買2日且量增2.1倍低乖離（4.9%）轉強，兼具非電子族群分散風險效益。",
-      "invalidation_short_term": "收盤跌破 268 元（失守 20 日均線支撐）、投信連續 2 日賣超，或外資轉為連續 3 日賣超",
+      "invalidation_short_term": "收盤跌破 275.5 元（回吐今日突破低點 279 元並失守成本與 20 日均線 272.4 元保護區）、投信轉為連續 2 日賣超，或外資反手連續 3 日賣超",
       "holding_days": 12,
-      "market_value": 148896.0,
-      "unrealized_pnl": 6614.37,
-      "unrealized_return_pct": 4.67,
-      "weight_pct": 14.97
+      "market_value": 149930.0,
+      "unrealized_pnl": 7643.72,
+      "unrealized_return_pct": 5.4,
+      "weight_pct": 14.91
     },
     {
       "trade_id": "T20261209-02",
@@ -38,16 +38,16 @@
       "shares": 990,
       "avg_cost": 145.5,
       "buy_fee": 216.07,
-      "current_price": 153.0,
+      "current_price": 161.0,
       "target_price": 168.0,
       "stop_loss": 137.5,
       "catalyst_2_4w": "電腦及週邊設備族群今日均漲3.69%領軍反彈，龍頭研華11月營收年增近倍點燃工業電腦比價行情；研揚甫公布11月營收10.34億元（年增49.64%）創歷史次高且前11月突破百億，未來2～4週受惠IPC族群資金外溢與2027年1月初CES邊緣AI及實體AI機器人運算平台新品預熱，且投信尚未進場籌碼乾淨、外資連買3日並以2.23倍量能低乖離（7.99%）突破20日高點。",
       "invalidation_short_term": "收盤跌破 137.5 元（失守 20 日均線與今日破底翻低點 138 元）、連續 3 日量縮跌回 141 元之下，或外資轉為連續 3 日賣超",
       "holding_days": 7,
-      "market_value": 151470.0,
-      "unrealized_pnl": 6527.32,
-      "unrealized_return_pct": 4.52,
-      "weight_pct": 15.22
+      "market_value": 159390.0,
+      "unrealized_pnl": 14411.68,
+      "unrealized_return_pct": 9.99,
+      "weight_pct": 15.85
     },
     {
       "trade_id": "T20261215-01",
@@ -60,16 +60,16 @@
       "shares": 280,
       "avg_cost": 478.5,
       "buy_fee": 200.97,
-      "current_price": 534.0,
+      "current_price": 529.0,
       "target_price": 550.0,
-      "stop_loss": 490.0,
+      "stop_loss": 505.0,
       "catalyst_2_4w": "11月營收139.04億元（年增117.91%、月增30.71%）創歷史新高且前11月突破千億達1,010.57億元，受惠通用型與高階伺服器外溢轉單、DDR5記憶體模組板需求強勁及越南一廠Q4小量出貨放量；未來2～4週具備本週12/17盤後美光（Micron）財報直接驗證AI伺服器記憶體模組板拉貨動能、2027年1月初公布之12月營收可望推升Q4營收優於市場原估，以及投信於股災後逆勢連2日買超之年底作帳承接動能；技術面連兩日回測474元雙腳守穩、量縮至0.73倍貼近20日均線（485.4元、乖離僅0.02%），風報比約2.14倍具低接優勢。",
-      "invalidation_short_term": "收盤跌破 490.0（由 MIDDAY 巡檢調整）",
+      "invalidation_short_term": "收盤跌破 505.0 元（失守今日跳空低點 512 元下方保護區與 500 元整數關卡）、爆量長黑吞噬今日紅K，或外資與投信同步轉為連續 2 日賣超",
       "holding_days": 3,
-      "market_value": 149520.0,
-      "unrealized_pnl": 14666.19,
-      "unrealized_return_pct": 10.93,
-      "weight_pct": 15.03
+      "market_value": 148120.0,
+      "unrealized_pnl": 13272.49,
+      "unrealized_return_pct": 9.89,
+      "weight_pct": 14.73
     },
     {
       "trade_id": "T20261216-01",
@@ -82,16 +82,16 @@
       "shares": 1887,
       "avg_cost": 70.2,
       "buy_fee": 198.7,
-      "current_price": 72.3,
+      "current_price": 73.0,
       "target_price": 79.0,
       "stop_loss": 66.8,
       "catalyst_2_4w": "北美冬季碰撞維修進入AM傳統出貨最高峰，剛公布11月營收22.02億元創今年新高、單月自結稅前淨利月增25.9%驗證旺季發酵，未來2～4週迎來2027年1月上旬公布之12月營收續強預期與年底內資避險作帳；今日大盤重挫926點且投信狂砍214億之際，投信逆勢大買306張（連買4日）且外資同步轉買，量增1.56倍低乖離（3.74%）收長紅，與AI硬體雜音低相關且風報比達2.05倍。",
       "invalidation_short_term": "收盤跌破 66.8 元（失守今日下影線低點與 20 日均線支撐）、投信轉為連續 2 日賣超，或 1 月初公布之 12 月營收不如預期",
       "holding_days": 2,
-      "market_value": 136430.1,
-      "unrealized_pnl": 3150.06,
-      "unrealized_return_pct": 2.37,
-      "weight_pct": 13.71
+      "market_value": 137751.0,
+      "unrealized_pnl": 4465.02,
+      "unrealized_return_pct": 3.37,
+      "weight_pct": 13.7
     },
     {
       "trade_id": "T20261217-01",
@@ -104,46 +104,21 @@
       "shares": 1320,
       "avg_cost": 74.3,
       "buy_fee": 147.11,
-      "current_price": 76.3,
+      "current_price": 77.6,
       "target_price": 86.0,
       "stop_loss": 69.0,
       "catalyst_2_4w": "11月營收75.29億元（年增55.0%）創近4個月新高且前11月年增55.2%超越去年全年，受惠北美電信10G/50G PON與DOCSIS 4.0升級及企業級Wi-Fi 7出貨占比拉升至7成、卡位NSA CNSA 2.0後量子密碼（PQC）網通換機潮；未來2～4週迎2027年1月初公布12月營收驗證Q4高檔與1/5～1/9 CES 2027 Wi-Fi 7／5G FWA題材發酵，且通信網路族群站上月線比重達45.5%、本檔無ETF換股與投信擁擠干擾，外資近9日累計大買逾3,700張（今日買超1,679張）並於前兩次股災堅守68.7元支撐，今日以2.17倍量能低乖離（6.52%）突破20日高點，風報比達2.09倍。",
       "invalidation_short_term": "收盤跌破 69.0 元（失守 20 日均線 69.56 元與 12/11 股災低點支撐）、連續 3 日量縮跌回 71 元之下，或外資反手連續 3 日大賣超",
       "holding_days": 1,
-      "market_value": 100716.0,
-      "unrealized_pnl": 2039.67,
-      "unrealized_return_pct": 2.08,
-      "weight_pct": 10.12
+      "market_value": 102432.0,
+      "unrealized_pnl": 3747.95,
+      "unrealized_return_pct": 3.82,
+      "weight_pct": 10.19
     }
   ],
-  "pending_orders": [
-    {
-      "action": "UPDATE_STOP",
-      "ticker": "3044",
-      "name": "健鼎",
-      "allocation_pct": 0.0,
-      "trigger_price_max": null,
-      "target_price": null,
-      "stop_loss": 505.0,
-      "catalyst_2_4w": "健鼎今日隨美光奪蘋果大單強漲7.88%收534.0元（高探539.0元、低守512.0元跳空缺口），帳面未實現淨報酬已達+10.93%且距目標價550.0元僅3.0%，盤後投信（+326張）與外資（+581張）同步翻多、三大法人合計買超941張。惟考量台灣央行甫升息半碼、外資期貨淨空單破10萬口，且今晚美股盤後美光（MU）FY27 Q1財報與明日日本央行升息決議具高度二元波動風險，將保護性停損由490.0元上移至505.0元（高於昨收495.0元與成本478.5元、位於今日低點512.0元下方，仍保留5.43%回檔緩衝），鎖定約+4.9%淨獲利並保留上攻550.0元空間。",
-      "invalidation_short_term": "收盤跌破 505.0 元（失守今日跳空低點 512 元下方保護區與 500 元整數關卡）、爆量長黑吞噬今日紅K，或外資與投信同步轉為連續 2 日賣超",
-      "created_date": "2026-12-17"
-    },
-    {
-      "action": "UPDATE_STOP",
-      "ticker": "6670",
-      "name": "復盛應用",
-      "allocation_pct": 0.0,
-      "trigger_price_max": null,
-      "target_price": null,
-      "stop_loss": 275.5,
-      "catalyst_2_4w": "復盛應用持倉已滿12個交易日，今日在高爾夫同業表現平淡下逆勢以2.12倍量能上漲3.04%、收在全日最高288.0元（突破20日高點，未實現淨報酬+4.67%），盤後投信連2買（+123張）且外資同步加碼（+238張）、三大法人合計買超393張，年底作帳與Q4高球旺季動能明確。因應央行升息半碼與明日日銀決議之短線震盪，將保護性停損由268.0元上移至275.5元（守住成本273.5元含0.6%來回交易成本與20日均線272.4元之上，並位於今日低點279.0元與5日線280.7元下方，保留4.34%緩衝），建立保本防線並續抱追蹤318.0元目標價。",
-      "invalidation_short_term": "收盤跌破 275.5 元（回吐今日突破低點 279 元並失守成本與 20 日均線 272.4 元保護區）、投信轉為連續 2 日賣超，或外資反手連續 3 日賣超",
-      "created_date": "2026-12-17"
-    }
-  ],
+  "pending_orders": [],
   "summary": {
-    "total_return_pct": -0.51,
+    "total_return_pct": 0.55,
     "benchmark_0050_pct": -2.65,
     "benchmark_otc_pct": 0.0,
     "benchmark_exm_pct": 0.52,
@@ -153,12 +128,12 @@
     "mdd_pct": -8.82,
     "win_rate_pct": 0.0,
     "avg_win_loss_ratio": 0.0,
-    "cash_ratio_pct": 30.94,
+    "cash_ratio_pct": 30.62,
     "realized_pnl": -41193.95,
-    "unrealized_pnl": 32997.61,
+    "unrealized_pnl": 43540.86,
     "closed_trades": 5,
     "open_positions": 5,
     "total_fees_paid": 5688.9
   },
-  "last_intraday_sync": "2026-12-17 12:51:00"
+  "last_intraday_sync": "2026-12-18 09:35:31"
 }
