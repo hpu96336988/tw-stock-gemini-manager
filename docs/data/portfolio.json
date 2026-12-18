@@ -116,7 +116,20 @@
       "weight_pct": 10.19
     }
   ],
-  "pending_orders": [],
+  "pending_orders": [
+    {
+      "action": "UPDATE_STOP",
+      "ticker": "6579",
+      "name": "研揚",
+      "allocation_pct": 0.0,
+      "trigger_price_max": null,
+      "target_price": null,
+      "stop_loss": 148.0,
+      "catalyst_2_4w": "[MIDDAY風控調整] 研揚午盤隨IPC族群漲停潮（研華、凌華、樺漢齊鎖漲停）放量（2.47倍昨量）大漲5.23%至161.0元（盤中高164.0元），帳面價差達+10.65%（淨浮盈+9.99%）且距目標價168.0元僅剩+4.35%，原停損137.5元距現價回檔空間已達-14.60%過於寬鬆。考量今日大盤劇烈開高走低、日銀升息至1.5%、富時指數調整及今晚美股四巫日波動，將停損由137.5元上移至148.0元（高於成本145.5元鎖定約+1.11%淨獲利，低於昨低150.0元與今日低點153.5元，保留-8.07%回檔緩衝），兼顧鎖利與尾盤續攻空間。",
+      "invalidation_short_term": "收盤跌破 148.0（由 MIDDAY 巡檢調整）",
+      "created_date": "2026-12-18"
+    }
+  ],
   "summary": {
     "total_return_pct": 0.55,
     "benchmark_0050_pct": -2.65,
