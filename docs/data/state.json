@@ -1,8 +1,8 @@
 {
   "last_completed_date": "2026-12-18",
-  "last_weekly_report_date": "2026-12-11",
+  "last_weekly_report_date": "2026-12-18",
   "inception_date": "2026-11-27",
-  "last_run_at": "2026-12-18T16:33:20",
+  "last_run_at": "2026-12-19T10:03:11",
   "last_status": "OK",
   "benchmark_baselines": {
     "0050_base_price": 92.4,
