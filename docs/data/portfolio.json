@@ -116,7 +116,20 @@
       "weight_pct": 10.97
     }
   ],
-  "pending_orders": [],
+  "pending_orders": [
+    {
+      "action": "UPDATE_STOP",
+      "ticker": "5388",
+      "name": "中磊",
+      "allocation_pct": 0.0,
+      "trigger_price_max": null,
+      "target_price": null,
+      "stop_loss": 78.5,
+      "catalyst_2_4w": "[MIDDAY風控調整] 中磊受12/18法說會釋出北美急單、Cable／5G FWA年增逾100%及後量子密碼（PQC）網通升級利多激勵，今午盤跳空開82.30元隨即亮燈漲停84.80元（+9.99%，逾1.2萬張委買鎖死），帳面淨浮盈已達+13.45%且距86.0元目標價僅剩+1.42%，原71.5元停損距現價緩衝高達-15.68%過於寬鬆。將保護停損上移至78.5元（高於成本74.3元鎖定約+5.0%淨獲利並守住上週五收盤77.1元突破基期，低於今日跳空低點82.30元保留-7.43%正常震盪空間），兼顧鎖利與後續波段延伸空間。",
+      "invalidation_short_term": "收盤跌破 78.5（由 MIDDAY 巡檢調整）",
+      "created_date": "2026-12-21"
+    }
+  ],
   "summary": {
     "total_return_pct": 2.08,
     "benchmark_0050_pct": -2.6,
