@@ -1,8 +1,8 @@
 {
   "as_of_date": "2026-12-21",
   "initial_capital": 1000000.0,
-  "cash": 307863.2,
-  "total_equity": 1020758.8,
+  "cash": 473434.76,
+  "total_equity": 1024513.96,
   "market_view": "台股受隔夜費半飆漲8.65%激勵開高逾千點，惟遭美光財報利多出盡、日銀升息至1.5%與富時季度調整干擾，終場開高走低收38,437.38點（+170.15點、成交爆量1.02兆元），0050僅微漲0.06%、櫃買指數逆勢跌1.14%收300.16點；三大法人合計買超205.01億元（外資+207.71億、投信-20.51億、自營商+17.81億），惟富時與0056／00919換股嚴重扭曲籌碼且今晚適逢美股四巫日，資金聚焦電機機械、運動休閒與工業電腦，操作基調維持中性偏防守、保留約30.7%現金緩衝，不追高新倉並上移東陽與中磊保護停損。",
   "holdings": [
     {
@@ -16,38 +16,16 @@
       "shares": 517,
       "avg_cost": 273.5,
       "buy_fee": 212.1,
-      "current_price": 291.5,
+      "current_price": 289.0,
       "target_price": 318.0,
       "stop_loss": 275.5,
       "catalyst_2_4w": "第4季正值高爾夫球具傳統出貨旺季且訂單能見度明確，12月初將公布之11月營收可望延續旺季高成長並挑戰單季新高，輔以跨足AI水冷散熱零組件與機器人新應用題材，投信甫連買2日且量增2.1倍低乖離（4.9%）轉強，兼具非電子族群分散風險效益。",
       "invalidation_short_term": "收盤跌破 275.5 元（回吐今日突破低點 279 元並失守成本與 20 日均線 272.4 元保護區）、投信轉為連續 2 日賣超，或外資反手連續 3 日賣超",
       "holding_days": 13,
-      "market_value": 150705.5,
-      "unrealized_pnl": 8415.73,
-      "unrealized_return_pct": 5.94,
-      "weight_pct": 14.76
-    },
-    {
-      "trade_id": "T20261209-02",
-      "ticker": "6579",
-      "name": "研揚",
-      "market": "TWSE",
-      "industry_name": "",
-      "is_0050": false,
-      "entry_date": "2026-12-09",
-      "shares": 990,
-      "avg_cost": 145.5,
-      "buy_fee": 216.07,
-      "current_price": 163.0,
-      "target_price": 168.0,
-      "stop_loss": 148.0,
-      "catalyst_2_4w": "電腦及週邊設備族群今日均漲3.69%領軍反彈，龍頭研華11月營收年增近倍點燃工業電腦比價行情；研揚甫公布11月營收10.34億元（年增49.64%）創歷史次高且前11月突破百億，未來2～4週受惠IPC族群資金外溢與2027年1月初CES邊緣AI及實體AI機器人運算平台新品預熱，且投信尚未進場籌碼乾淨、外資連買3日並以2.23倍量能低乖離（7.99%）突破20日高點。",
-      "invalidation_short_term": "收盤跌破 148.0（由 MIDDAY 巡檢調整）",
-      "holding_days": 8,
-      "market_value": 161370.0,
-      "unrealized_pnl": 16382.77,
-      "unrealized_return_pct": 11.36,
-      "weight_pct": 15.81
+      "market_value": 149413.0,
+      "unrealized_pnl": 7129.04,
+      "unrealized_return_pct": 5.03,
+      "weight_pct": 14.58
     },
     {
       "trade_id": "T20261215-01",
@@ -60,16 +38,16 @@
       "shares": 280,
       "avg_cost": 478.5,
       "buy_fee": 200.97,
-      "current_price": 531.0,
+      "current_price": 532.0,
       "target_price": 550.0,
       "stop_loss": 505.0,
       "catalyst_2_4w": "11月營收139.04億元（年增117.91%、月增30.71%）創歷史新高且前11月突破千億達1,010.57億元，受惠通用型與高階伺服器外溢轉單、DDR5記憶體模組板需求強勁及越南一廠Q4小量出貨放量；未來2～4週具備本週12/17盤後美光（Micron）財報直接驗證AI伺服器記憶體模組板拉貨動能、2027年1月初公布之12月營收可望推升Q4營收優於市場原估，以及投信於股災後逆勢連2日買超之年底作帳承接動能；技術面連兩日回測474元雙腳守穩、量縮至0.73倍貼近20日均線（485.4元、乖離僅0.02%），風報比約2.14倍具低接優勢。",
       "invalidation_short_term": "收盤跌破 505.0 元（失守今日跳空低點 512 元下方保護區與 500 元整數關卡）、爆量長黑吞噬今日紅K，或外資與投信同步轉為連續 2 日賣超",
       "holding_days": 4,
-      "market_value": 148680.0,
-      "unrealized_pnl": 13829.97,
-      "unrealized_return_pct": 10.31,
-      "weight_pct": 14.57
+      "market_value": 148960.0,
+      "unrealized_pnl": 14108.71,
+      "unrealized_return_pct": 10.51,
+      "weight_pct": 14.54
     },
     {
       "trade_id": "T20261216-01",
@@ -82,15 +60,15 @@
       "shares": 1887,
       "avg_cost": 70.2,
       "buy_fee": 198.7,
-      "current_price": 74.3,
+      "current_price": 74.6,
       "target_price": 79.0,
       "stop_loss": 69.0,
       "catalyst_2_4w": "北美冬季碰撞維修進入AM傳統出貨最高峰，剛公布11月營收22.02億元創今年新高、單月自結稅前淨利月增25.9%驗證旺季發酵，未來2～4週迎來2027年1月上旬公布之12月營收續強預期與年底內資避險作帳；今日大盤重挫926點且投信狂砍214億之際，投信逆勢大買306張（連買4日）且外資同步轉買，量增1.56倍低乖離（3.74%）收長紅，與AI硬體雜音低相關且風報比達2.05倍。",
       "invalidation_short_term": "收盤跌破 69.0 元（失守 20 日均線 68.45 元保護區）、投信轉為連續 2 日賣超，或 1 月上旬公布之 12 月營收不如預期",
       "holding_days": 3,
-      "market_value": 140204.1,
-      "unrealized_pnl": 6907.08,
-      "unrealized_return_pct": 5.21,
+      "market_value": 140770.2,
+      "unrealized_pnl": 7470.63,
+      "unrealized_return_pct": 5.63,
       "weight_pct": 13.74
     },
     {
@@ -106,32 +84,19 @@
       "buy_fee": 147.11,
       "current_price": 84.8,
       "target_price": 86.0,
-      "stop_loss": 71.5,
+      "stop_loss": 78.5,
       "catalyst_2_4w": "11月營收75.29億元（年增55.0%）創近4個月新高且前11月年增55.2%超越去年全年，受惠北美電信10G/50G PON與DOCSIS 4.0升級及企業級Wi-Fi 7出貨占比拉升至7成、卡位NSA CNSA 2.0後量子密碼（PQC）網通換機潮；未來2～4週迎2027年1月初公布12月營收驗證Q4高檔與1/5～1/9 CES 2027 Wi-Fi 7／5G FWA題材發酵，且通信網路族群站上月線比重達45.5%、本檔無ETF換股與投信擁擠干擾，外資近9日累計大買逾3,700張（今日買超1,679張）並於前兩次股災堅守68.7元支撐，今日以2.17倍量能低乖離（6.52%）突破20日高點，風報比達2.09倍。",
-      "invalidation_short_term": "收盤跌破 71.5 元（失守 20 日均線 70.28 元保護區）、連續 3 日量縮跌回 74.1 元昨低之下，或外資反手連續 2 日大賣超",
+      "invalidation_short_term": "收盤跌破 78.5（由 MIDDAY 巡檢調整）",
       "holding_days": 2,
       "market_value": 111936.0,
       "unrealized_pnl": 13209.18,
       "unrealized_return_pct": 13.45,
-      "weight_pct": 10.97
+      "weight_pct": 10.93
     }
   ],
-  "pending_orders": [
-    {
-      "action": "UPDATE_STOP",
-      "ticker": "5388",
-      "name": "中磊",
-      "allocation_pct": 0.0,
-      "trigger_price_max": null,
-      "target_price": null,
-      "stop_loss": 78.5,
-      "catalyst_2_4w": "[MIDDAY風控調整] 中磊受12/18法說會釋出北美急單、Cable／5G FWA年增逾100%及後量子密碼（PQC）網通升級利多激勵，今午盤跳空開82.30元隨即亮燈漲停84.80元（+9.99%，逾1.2萬張委買鎖死），帳面淨浮盈已達+13.45%且距86.0元目標價僅剩+1.42%，原71.5元停損距現價緩衝高達-15.68%過於寬鬆。將保護停損上移至78.5元（高於成本74.3元鎖定約+5.0%淨獲利並守住上週五收盤77.1元突破基期，低於今日跳空低點82.30元保留-7.43%正常震盪空間），兼顧鎖利與後續波段延伸空間。",
-      "invalidation_short_term": "收盤跌破 78.5（由 MIDDAY 巡檢調整）",
-      "created_date": "2026-12-21"
-    }
-  ],
+  "pending_orders": [],
   "summary": {
-    "total_return_pct": 2.08,
+    "total_return_pct": 2.45,
     "benchmark_0050_pct": -2.6,
     "benchmark_otc_pct": 0.0,
     "benchmark_exm_pct": 0.52,
@@ -139,14 +104,14 @@
     "excess_vs_otc_pct": 0.27,
     "excess_vs_exm_pct": -0.25,
     "mdd_pct": -8.82,
-    "win_rate_pct": 0.0,
+    "win_rate_pct": 16.67,
     "avg_win_loss_ratio": 0.0,
-    "cash_ratio_pct": 30.16,
-    "realized_pnl": -41193.95,
-    "unrealized_pnl": 58744.73,
-    "closed_trades": 5,
-    "open_positions": 5,
-    "total_fees_paid": 5688.9
+    "cash_ratio_pct": 46.21,
+    "realized_pnl": -19883.46,
+    "unrealized_pnl": 41917.56,
+    "closed_trades": 6,
+    "open_positions": 4,
+    "total_fees_paid": 6437.34
   },
-  "last_intraday_sync": "2026-12-21 09:35:30"
+  "last_intraday_sync": "2026-12-21 12:51:00"
 }
