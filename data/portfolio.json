@@ -1,8 +1,8 @@
 {
-  "as_of_date": "2026-12-21",
+  "as_of_date": "2026-12-22",
   "initial_capital": 1000000.0,
-  "cash": 473434.76,
-  "total_equity": 1024768.46,
+  "cash": 469966.02,
+  "total_equity": 1035350.82,
   "market_view": "受美股四巫日連三紅與輝達強漲激勵，台股今日大漲1,083點（+2.82%）收39,520.69點收復月線、成交量收斂至7,250億元健康換手，三大法人合計大買602.88億元（外資+472億）、櫃買指數同步收復304.8點，通信網路（+6.40%）、資服與半導體領漲；惟外資台指期淨空單仍小增至10.75萬口且逼近四萬點前高與聖誕短交易週，操作採「中性偏多、不追高」基調：在研揚今日精準觸及168元停利（+14.77%）釋出46.2%現金後，上移中磊（目標調升至92元擴大贏家）與東陽保護停損，並嚴設近收盤上限承接具庫藏股／00919賣壓出清與CES 2027催化之IC設計雙強原相與瑞昱，將總持股控於65%～76%區間。",
   "holdings": [
     {
@@ -16,16 +16,16 @@
       "shares": 517,
       "avg_cost": 273.5,
       "buy_fee": 212.1,
-      "current_price": 292.0,
+      "current_price": 291.5,
       "target_price": 318.0,
       "stop_loss": 275.5,
       "catalyst_2_4w": "第4季正值高爾夫球具傳統出貨旺季且訂單能見度明確，12月初將公布之11月營收可望延續旺季高成長並挑戰單季新高，輔以跨足AI水冷散熱零組件與機器人新應用題材，投信甫連買2日且量增2.1倍低乖離（4.9%）轉強，兼具非電子族群分散風險效益。",
       "invalidation_short_term": "收盤跌破 275.5 元（回吐今日突破低點 279 元並失守成本與 20 日均線 272.4 元保護區）、投信轉為連續 2 日賣超，或外資反手連續 3 日賣超",
       "holding_days": 14,
-      "market_value": 150964.0,
-      "unrealized_pnl": 8673.06,
-      "unrealized_return_pct": 6.12,
-      "weight_pct": 14.73
+      "market_value": 150705.5,
+      "unrealized_pnl": 8415.73,
+      "unrealized_return_pct": 5.94,
+      "weight_pct": 14.56
     },
     {
       "trade_id": "T20261215-01",
@@ -38,16 +38,16 @@
       "shares": 280,
       "avg_cost": 478.5,
       "buy_fee": 200.97,
-      "current_price": 524.0,
+      "current_price": 526.0,
       "target_price": 550.0,
       "stop_loss": 505.0,
       "catalyst_2_4w": "11月營收139.04億元（年增117.91%、月增30.71%）創歷史新高且前11月突破千億達1,010.57億元，受惠通用型與高階伺服器外溢轉單、DDR5記憶體模組板需求強勁及越南一廠Q4小量出貨放量；未來2～4週具備本週12/17盤後美光（Micron）財報直接驗證AI伺服器記憶體模組板拉貨動能、2027年1月初公布之12月營收可望推升Q4營收優於市場原估，以及投信於股災後逆勢連2日買超之年底作帳承接動能；技術面連兩日回測474元雙腳守穩、量縮至0.73倍貼近20日均線（485.4元、乖離僅0.02%），風報比約2.14倍具低接優勢。",
       "invalidation_short_term": "收盤跌破 505.0 元（失守今日跳空低點 512 元下方保護區與 500 元整數關卡）、爆量長黑吞噬今日紅K，或外資與投信同步轉為連續 2 日賣超",
       "holding_days": 5,
-      "market_value": 146720.0,
-      "unrealized_pnl": 11878.79,
-      "unrealized_return_pct": 8.85,
-      "weight_pct": 14.32
+      "market_value": 147280.0,
+      "unrealized_pnl": 12436.27,
+      "unrealized_return_pct": 9.27,
+      "weight_pct": 14.23
     },
     {
       "trade_id": "T20261216-01",
@@ -60,77 +60,41 @@
       "shares": 1887,
       "avg_cost": 70.2,
       "buy_fee": 198.7,
-      "current_price": 75.1,
+      "current_price": 75.9,
       "target_price": 79.0,
-      "stop_loss": 69.0,
+      "stop_loss": 71.0,
       "catalyst_2_4w": "北美冬季碰撞維修進入AM傳統出貨最高峰，剛公布11月營收22.02億元創今年新高、單月自結稅前淨利月增25.9%驗證旺季發酵，未來2～4週迎來2027年1月上旬公布之12月營收續強預期與年底內資避險作帳；今日大盤重挫926點且投信狂砍214億之際，投信逆勢大買306張（連買4日）且外資同步轉買，量增1.56倍低乖離（3.74%）收長紅，與AI硬體雜音低相關且風報比達2.05倍。",
-      "invalidation_short_term": "收盤跌破 69.0 元（失守 20 日均線 68.45 元保護區）、投信轉為連續 2 日賣超，或 1 月上旬公布之 12 月營收不如預期",
+      "invalidation_short_term": "收盤跌破 71.0 元（失守 12/17 突破低點與成本保護區）、投信轉為連續 2 日賣超，或 1 月上旬公布之 12 月營收不如預期",
       "holding_days": 4,
-      "market_value": 141713.7,
-      "unrealized_pnl": 8409.89,
-      "unrealized_return_pct": 6.34,
+      "market_value": 143223.3,
+      "unrealized_pnl": 9912.7,
+      "unrealized_return_pct": 7.47,
       "weight_pct": 13.83
     },
     {
-      "trade_id": "T20261217-01",
-      "ticker": "5388",
-      "name": "中磊",
-      "market": "TWSE",
-      "industry_name": "",
-      "is_0050": false,
-      "entry_date": "2026-12-17",
-      "shares": 1320,
-      "avg_cost": 74.3,
-      "buy_fee": 147.11,
-      "current_price": 84.8,
-      "target_price": 86.0,
-      "stop_loss": 78.5,
-      "catalyst_2_4w": "11月營收75.29億元（年增55.0%）創近4個月新高且前11月年增55.2%超越去年全年，受惠北美電信10G/50G PON與DOCSIS 4.0升級及企業級Wi-Fi 7出貨占比拉升至7成、卡位NSA CNSA 2.0後量子密碼（PQC）網通換機潮；未來2～4週迎2027年1月初公布12月營收驗證Q4高檔與1/5～1/9 CES 2027 Wi-Fi 7／5G FWA題材發酵，且通信網路族群站上月線比重達45.5%、本檔無ETF換股與投信擁擠干擾，外資近9日累計大買逾3,700張（今日買超1,679張）並於前兩次股災堅守68.7元支撐，今日以2.17倍量能低乖離（6.52%）突破20日高點，風報比達2.09倍。",
-      "invalidation_short_term": "收盤跌破 78.5（由 MIDDAY 巡檢調整）",
-      "holding_days": 3,
-      "market_value": 111936.0,
-      "unrealized_pnl": 13209.18,
-      "unrealized_return_pct": 13.45,
-      "weight_pct": 10.92
-    }
-  ],
-  "pending_orders": [
-    {
-      "action": "UPDATE_STOP",
-      "ticker": "5388",
-      "name": "中磊",
-      "allocation_pct": 0.0,
-      "trigger_price_max": null,
-      "target_price": 92.0,
-      "stop_loss": 80.0,
-      "catalyst_2_4w": "受12/18法說會釋出北美急單（客戶願付空運費）、Cable與5G FWA年增逾100%及PQC後量子密碼網通換機利多激勵，今日跳空漲停鎖死84.8元並獲外資連4買累計逾9,180張；考量原目標價86.0元僅距現價1.4%，順勢將目標價上調至92.0元以迎接未來2～4週CES 2027與1月初12月營收波段延伸，同時將保護停損由78.5元上移至80.0元（鎖定約+7.0%淨利並守住12/18高點79.4元）。",
-      "invalidation_short_term": "收盤跌破 80.0 元（回吐今日跳空缺口並失守 12/18 高點 79.4 元支撐）、爆量長黑留長上影線吞噬今日漲停紅K，或外資反手連續 2 日大賣超",
-      "created_date": "2026-12-21"
-    },
-    {
-      "action": "UPDATE_STOP",
-      "ticker": "1319",
-      "name": "東陽",
-      "allocation_pct": 0.0,
-      "trigger_price_max": null,
-      "target_price": 79.0,
-      "stop_loss": 71.0,
-      "catalyst_2_4w": "北美冬季AM碰撞維修旺季持續發酵，今日投信逆勢大買623張達成連7日買超並推升股價創波段新高75.1元（+2.32%），靜待1月上旬12月營收續強驗證；將保護停損由69.0元上移至71.0元（高於成本70.2元消除虧損風險，且距現價保留5.5%正常震盪空間），維持79.0元目標價續抱。",
-      "invalidation_short_term": "收盤跌破 71.0 元（失守 12/17 突破低點與成本保護區）、投信轉為連續 2 日賣超，或 1 月上旬公布之 12 月營收不如預期",
-      "created_date": "2026-12-21"
-    },
-    {
-      "action": "BUY",
+      "trade_id": "T20261222-01",
       "ticker": "3227",
       "name": "原相",
-      "allocation_pct": 12.0,
-      "trigger_price_max": 208.5,
+      "market": "TPEx",
+      "industry_name": "",
+      "is_0050": false,
+      "entry_date": "2026-12-22",
+      "shares": 597,
+      "avg_cost": 208.0,
+      "buy_fee": 186.26,
+      "current_price": 208.0,
       "target_price": 238.0,
       "stop_loss": 193.0,
       "catalyst_2_4w": "公司自2026/12/19甫啟動庫藏股（區間146～280元）於未來2～4週提供明確下檔買盤支撐；同時2027/01/06～01/09 CES 2027聚焦實體AI機器人視覺感測、Edge AI與任天堂Switch 2供應鏈拉貨預熱，並迎來1月上旬公布之12月營收驗證高毛利電競滑鼠旺季韌性（11月營收8.17億元、月增8.9%）。今日以3.89倍量能突破20日高點、三大法人合計大買1,249張且20日乖離9.95%仍健康、無ETF換股干擾，嚴守208.5元上限不追高承接，風報比1.90倍。",
       "invalidation_short_term": "收盤跌破 193.0 元（回吐今日長紅突破低點並逼近 20 日均線 189.2 元支撐）、連續 3 日量縮無法站穩 200 元整數關卡，或三大法人反手連續 2 日同步賣超",
-      "created_date": "2026-12-21"
-    },
+      "holding_days": 1,
+      "market_value": 124176.0,
+      "unrealized_pnl": -745.05,
+      "unrealized_return_pct": -0.6,
+      "weight_pct": 11.99
+    }
+  ],
+  "pending_orders": [
     {
       "action": "BUY",
       "ticker": "2379",
@@ -145,7 +109,7 @@
     }
   ],
   "summary": {
-    "total_return_pct": 2.48,
+    "total_return_pct": 3.54,
     "benchmark_0050_pct": 0.81,
     "benchmark_otc_pct": 0.0,
     "benchmark_exm_pct": 2.45,
@@ -153,14 +117,14 @@
     "excess_vs_otc_pct": 2.48,
     "excess_vs_exm_pct": 0.03,
     "mdd_pct": -8.82,
-    "win_rate_pct": 16.67,
+    "win_rate_pct": 28.57,
     "avg_win_loss_ratio": 2.91,
-    "cash_ratio_pct": 46.2,
-    "realized_pnl": -19883.46,
-    "unrealized_pnl": 42170.92,
-    "closed_trades": 6,
+    "cash_ratio_pct": 45.39,
+    "realized_pnl": 2786.95,
+    "unrealized_pnl": 30019.65,
+    "closed_trades": 7,
     "open_positions": 4,
-    "total_fees_paid": 6437.34
+    "total_fees_paid": 7170.08
   },
-  "last_intraday_sync": "2026-12-21 12:51:00"
+  "last_intraday_sync": "2026-12-22 09:35:30"
 }
