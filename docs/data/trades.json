@@ -730,6 +730,41 @@
         "daily_highs": [],
         "daily_lows": []
       }
+    },
+    {
+      "trade_id": "T20261223-01",
+      "ticker": "2645",
+      "name": "長榮航太",
+      "market": "TWSE",
+      "industry_name": "",
+      "is_0050": false,
+      "status": "OPEN",
+      "entry_date": "2026-12-23",
+      "entry_price": 177.0,
+      "shares": 699,
+      "buy_fee": 185.58,
+      "sell_fee": 0.0,
+      "total_cost": 185.58,
+      "target_price": 205.0,
+      "stop_loss": 165.0,
+      "catalyst_2_4w": "未來2～4週具備明確事件與報價領先催化（嚴守不以單季獲利線性外推原則，聚焦合約報價拐點與標案事件）：(1) 國防部與軍備局321.94億元、5款共2,299套非紅供應鏈軍用無人機標案將於2027/01/15正式開標，公司具國防部艦載監偵無人機實績為核心受惠指標；(2) 2027年商用MRO維修產能已100%預訂一空且合約價具3%～5%調漲空間，靜待1月上旬12月營收驗證航太維修與製造雙成長；(3) 完全不受美國晶片管制法案干擾，今日以3.87倍量能突破20日高點，外資（+742張）與投信（+398張）同步翻多合計大買1,353張。嚴設178.5元上限承接，風報比1.96倍。",
+      "invalidation_short_term": "收盤跌破 165.0 元（失守 5 日均線 166.1 元與前波突破低點）、爆量長黑吞噬今日紅K，或外資與投信同步轉為連續 2 日賣超",
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "realized_pnl": null,
+      "net_return_pct": null,
+      "attribution": {
+        "trading_days_tracked": 0,
+        "mfe_5d_pct": null,
+        "mae_5d_pct": null,
+        "mfe_10d_pct": null,
+        "mae_10d_pct": null,
+        "mfe_20d_pct": null,
+        "mae_20d_pct": null,
+        "daily_highs": [],
+        "daily_lows": []
+      }
     }
   ]
 }
