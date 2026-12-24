@@ -116,7 +116,20 @@
       "weight_pct": 11.99
     }
   ],
-  "pending_orders": [],
+  "pending_orders": [
+    {
+      "action": "UPDATE_STOP",
+      "ticker": "3023",
+      "name": "信邦",
+      "allocation_pct": 0.0,
+      "trigger_price_max": null,
+      "target_price": null,
+      "stop_loss": 314.0,
+      "catalyst_2_4w": "[MIDDAY風控調整] 今早09:35以312.0元低接建倉後盤中爆量逾2,803張強攻漲停346.5元（+10.00%），帳面迅速拉開逾+10%淨獲利並逼近355.0元目標價；原停損291.0元距離過遠（-16.02%），考量明日12/25台美同步休市及美晶片法案後續不確定性，將保護停損上移至314.0元（覆蓋312元進場成本與0.6%交易費用並對應昨收315元突破支撐，仍保留-9.38%寬裕緩衝），落實大漲鎖利防禦紀律。",
+      "invalidation_short_term": "收盤跌破 314.0（由 MIDDAY 巡檢調整）",
+      "created_date": "2026-12-24"
+    }
+  ],
   "summary": {
     "total_return_pct": 2.82,
     "benchmark_0050_pct": -5.79,
