@@ -24,7 +24,7 @@
       "realized_pnl": -8072.34,
       "net_return_pct": -4.48,
       "attribution": {
-        "trading_days_tracked": 18,
+        "trading_days_tracked": 19,
         "mfe_5d_pct": 12.68,
         "mae_5d_pct": -7.8,
         "mfe_10d_pct": 12.68,
@@ -49,7 +49,8 @@
           277.0,
           301.0,
           291.0,
-          285.0
+          285.0,
+          276.0
         ],
         "daily_lows": [
           212.5,
@@ -69,7 +70,8 @@
           266.5,
           273.5,
           268.0,
-          268.0
+          268.0,
+          256.0
         ],
         "tracked_dates": [
           "2026-12-01",
@@ -89,7 +91,8 @@
           "2026-12-21",
           "2026-12-22",
           "2026-12-23",
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ]
       }
     },
@@ -117,7 +120,7 @@
       "realized_pnl": -17687.04,
       "net_return_pct": -11.01,
       "attribution": {
-        "trading_days_tracked": 16,
+        "trading_days_tracked": 17,
         "mfe_5d_pct": 3.4,
         "mae_5d_pct": -20.16,
         "mfe_10d_pct": 3.4,
@@ -140,7 +143,8 @@
           1415.0,
           1350.0,
           1235.0,
-          1200.0
+          1200.0,
+          1270.0
         ],
         "daily_lows": [
           1855.0,
@@ -158,7 +162,8 @@
           1325.0,
           1225.0,
           1120.0,
-          1105.0
+          1105.0,
+          1120.0
         ],
         "tracked_dates": [
           "2026-12-03",
@@ -176,7 +181,8 @@
           "2026-12-21",
           "2026-12-22",
           "2026-12-23",
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ]
       }
     },
@@ -204,7 +210,7 @@
       "realized_pnl": null,
       "net_return_pct": null,
       "attribution": {
-        "trading_days_tracked": 16,
+        "trading_days_tracked": 17,
         "mfe_5d_pct": 3.29,
         "mae_5d_pct": -1.28,
         "mfe_10d_pct": 4.02,
@@ -227,7 +233,8 @@
           296.5,
           296.0,
           295.5,
-          294.5
+          294.5,
+          290.0
         ],
         "daily_lows": [
           276.0,
@@ -245,7 +252,8 @@
           285.5,
           289.5,
           290.5,
-          288.0
+          288.0,
+          286.5
         ],
         "tracked_dates": [
           "2026-12-03",
@@ -263,7 +271,8 @@
           "2026-12-21",
           "2026-12-22",
           "2026-12-23",
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ]
       }
     },
@@ -291,13 +300,13 @@
       "realized_pnl": -3855.7,
       "net_return_pct": -2.15,
       "attribution": {
-        "trading_days_tracked": 16,
+        "trading_days_tracked": 17,
         "mfe_5d_pct": 15.75,
         "mae_5d_pct": -8.05,
         "mfe_10d_pct": 15.75,
         "mae_10d_pct": -21.51,
         "mfe_20d_pct": 15.75,
-        "mae_20d_pct": -25.84,
+        "mae_20d_pct": -28.0,
         "daily_highs": [
           4595.0,
           4815.0,
@@ -314,7 +323,8 @@
           3920.0,
           3775.0,
           3425.0,
-          3295.0
+          3295.0,
+          3300.0
         ],
         "daily_lows": [
           4245.0,
@@ -332,7 +342,8 @@
           3660.0,
           3355.0,
           3085.0,
-          3085.0
+          3085.0,
+          2995.0
         ],
         "tracked_dates": [
           "2026-12-03",
@@ -350,7 +361,8 @@
           "2026-12-21",
           "2026-12-22",
           "2026-12-23",
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ]
       }
     },
@@ -378,13 +390,13 @@
       "realized_pnl": -10201.4,
       "net_return_pct": -6.8,
       "attribution": {
-        "trading_days_tracked": 16,
+        "trading_days_tracked": 17,
         "mfe_5d_pct": 12.33,
         "mae_5d_pct": -11.29,
         "mfe_10d_pct": 12.33,
         "mae_10d_pct": -23.77,
         "mfe_20d_pct": 12.33,
-        "mae_20d_pct": -24.67,
+        "mae_20d_pct": -27.19,
         "daily_highs": [
           364.5,
           378.0,
@@ -401,7 +413,8 @@
           307.0,
           320.5,
           325.5,
-          276.0
+          276.0,
+          268.0
         ],
         "daily_lows": [
           335.0,
@@ -419,7 +432,8 @@
           291.5,
           292.5,
           266.5,
-          253.5
+          253.5,
+          245.0
         ],
         "tracked_dates": [
           "2026-12-03",
@@ -437,7 +451,8 @@
           "2026-12-21",
           "2026-12-22",
           "2026-12-23",
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ]
       }
     },
@@ -465,7 +480,7 @@
       "realized_pnl": -1377.47,
       "net_return_pct": -0.96,
       "attribution": {
-        "trading_days_tracked": 11,
+        "trading_days_tracked": 12,
         "mfe_5d_pct": 9.14,
         "mae_5d_pct": -3.76,
         "mfe_10d_pct": 17.38,
@@ -483,7 +498,8 @@
           289.0,
           310.0,
           327.5,
-          346.5
+          346.5,
+          311.0
         ],
         "daily_lows": [
           286.0,
@@ -496,7 +512,8 @@
           282.0,
           276.0,
           296.0,
-          307.5
+          307.5,
+          288.5
         ],
         "tracked_dates": [
           "2026-12-10",
@@ -509,7 +526,8 @@
           "2026-12-21",
           "2026-12-22",
           "2026-12-23",
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ]
       }
     },
@@ -537,7 +555,7 @@
       "realized_pnl": 21310.49,
       "net_return_pct": 14.77,
       "attribution": {
-        "trading_days_tracked": 11,
+        "trading_days_tracked": 12,
         "mfe_5d_pct": 2.75,
         "mae_5d_pct": -5.15,
         "mfe_10d_pct": 18.21,
@@ -555,6 +573,7 @@
           168.0,
           172.0,
           169.5,
+          169.5,
           169.5
         ],
         "daily_lows": [
@@ -568,7 +587,8 @@
           162.0,
           163.5,
           163.5,
-          163.0
+          163.0,
+          161.0
         ],
         "tracked_dates": [
           "2026-12-10",
@@ -581,7 +601,8 @@
           "2026-12-21",
           "2026-12-22",
           "2026-12-23",
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ]
       }
     },
@@ -609,7 +630,7 @@
       "realized_pnl": 5746.51,
       "net_return_pct": 4.28,
       "attribution": {
-        "trading_days_tracked": 7,
+        "trading_days_tracked": 8,
         "mfe_5d_pct": 13.9,
         "mae_5d_pct": -5.64,
         "mfe_10d_pct": 13.9,
@@ -623,7 +644,8 @@
           545.0,
           536.0,
           510.0,
-          495.0
+          495.0,
+          482.5
         ],
         "daily_lows": [
           451.5,
@@ -632,7 +654,8 @@
           524.0,
           500.0,
           474.5,
-          476.5
+          476.5,
+          454.5
         ],
         "tracked_dates": [
           "2026-12-16",
@@ -641,7 +664,8 @@
           "2026-12-21",
           "2026-12-22",
           "2026-12-23",
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ]
       }
     },
@@ -669,7 +693,7 @@
       "realized_pnl": 15736.07,
       "net_return_pct": 11.86,
       "attribution": {
-        "trading_days_tracked": 6,
+        "trading_days_tracked": 7,
         "mfe_5d_pct": 15.38,
         "mae_5d_pct": 1.14,
         "mfe_10d_pct": 15.38,
@@ -682,7 +706,8 @@
           75.2,
           81.0,
           78.4,
-          77.4
+          77.4,
+          76.5
         ],
         "daily_lows": [
           71.0,
@@ -690,7 +715,8 @@
           73.5,
           74.5,
           76.0,
-          75.5
+          75.5,
+          74.3
         ],
         "tracked_dates": [
           "2026-12-17",
@@ -698,7 +724,8 @@
           "2026-12-21",
           "2026-12-22",
           "2026-12-23",
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ]
       }
     },
@@ -726,11 +753,11 @@
       "realized_pnl": 22670.41,
       "net_return_pct": 23.08,
       "attribution": {
-        "trading_days_tracked": 5,
+        "trading_days_tracked": 6,
         "mfe_5d_pct": 47.38,
         "mae_5d_pct": 0.81,
-        "mfe_10d_pct": null,
-        "mae_10d_pct": null,
+        "mfe_10d_pct": 54.1,
+        "mae_10d_pct": 0.81,
         "mfe_20d_pct": null,
         "mae_20d_pct": null,
         "daily_highs": [
@@ -738,21 +765,24 @@
           84.8,
           93.2,
           102.5,
-          109.5
+          109.5,
+          114.5
         ],
         "daily_lows": [
           74.9,
           82.3,
           90.0,
           92.9,
-          99.2
+          99.2,
+          104.0
         ],
         "tracked_dates": [
           "2026-12-18",
           "2026-12-21",
           "2026-12-22",
           "2026-12-23",
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ]
       }
     },
@@ -780,24 +810,27 @@
       "realized_pnl": null,
       "net_return_pct": null,
       "attribution": {
-        "trading_days_tracked": 2,
+        "trading_days_tracked": 3,
         "mfe_5d_pct": 1.44,
-        "mae_5d_pct": -2.88,
+        "mae_5d_pct": -6.73,
         "mfe_10d_pct": null,
         "mae_10d_pct": null,
         "mfe_20d_pct": null,
         "mae_20d_pct": null,
         "daily_highs": [
           211.0,
-          210.0
+          210.0,
+          204.0
         ],
         "daily_lows": [
           202.0,
-          202.5
+          202.5,
+          194.0
         ],
         "tracked_dates": [
           "2026-12-23",
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ]
       }
     },
@@ -808,38 +841,41 @@
       "market": "TWSE",
       "industry_name": "",
       "is_0050": false,
-      "status": "OPEN",
+      "status": "CLOSED",
       "entry_date": "2026-12-23",
       "entry_price": 177.0,
       "shares": 699,
       "buy_fee": 185.58,
-      "sell_fee": 0.0,
-      "total_cost": 185.58,
+      "sell_fee": 519.01,
+      "total_cost": 704.59,
       "target_price": 205.0,
       "stop_loss": 165.0,
       "catalyst_2_4w": "未來2～4週具備明確事件與報價領先催化（嚴守不以單季獲利線性外推原則，聚焦合約報價拐點與標案事件）：(1) 國防部與軍備局321.94億元、5款共2,299套非紅供應鏈軍用無人機標案將於2027/01/15正式開標，公司具國防部艦載監偵無人機實績為核心受惠指標；(2) 2027年商用MRO維修產能已100%預訂一空且合約價具3%～5%調漲空間，靜待1月上旬12月營收驗證航太維修與製造雙成長；(3) 完全不受美國晶片管制法案干擾，今日以3.87倍量能突破20日高點，外資（+742張）與投信（+398張）同步翻多合計大買1,353張。嚴設178.5元上限承接，風報比1.96倍。",
       "invalidation_short_term": "收盤跌破 165.0 元（失守 5 日均線 166.1 元與前波突破低點）、爆量長黑吞噬今日紅K，或外資與投信同步轉為連續 2 日賣超",
-      "exit_date": null,
-      "exit_price": null,
-      "exit_reason": null,
-      "realized_pnl": null,
-      "net_return_pct": null,
+      "exit_date": "2026-12-28",
+      "exit_price": 165.0,
+      "exit_reason": "尾盤/收盤確認跌破停損線 165.0 紀律停損",
+      "realized_pnl": -9092.59,
+      "net_return_pct": -7.34,
       "attribution": {
-        "trading_days_tracked": 1,
+        "trading_days_tracked": 2,
         "mfe_5d_pct": 1.13,
-        "mae_5d_pct": -3.39,
+        "mae_5d_pct": -7.63,
         "mfe_10d_pct": null,
         "mae_10d_pct": null,
         "mfe_20d_pct": null,
         "mae_20d_pct": null,
         "daily_highs": [
-          179.0
+          179.0,
+          176.5
         ],
         "daily_lows": [
-          171.0
+          171.0,
+          163.5
         ],
         "tracked_dates": [
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ]
       }
     },
@@ -867,15 +903,22 @@
       "realized_pnl": null,
       "net_return_pct": null,
       "attribution": {
-        "trading_days_tracked": 0,
-        "mfe_5d_pct": null,
-        "mae_5d_pct": null,
+        "trading_days_tracked": 1,
+        "mfe_5d_pct": 2.35,
+        "mae_5d_pct": -1.83,
         "mfe_10d_pct": null,
         "mae_10d_pct": null,
         "mfe_20d_pct": null,
         "mae_20d_pct": null,
-        "daily_highs": [],
-        "daily_lows": []
+        "daily_highs": [
+          392.0
+        ],
+        "daily_lows": [
+          376.0
+        ],
+        "tracked_dates": [
+          "2026-12-28"
+        ]
       }
     },
     {
@@ -902,15 +945,22 @@
       "realized_pnl": -1722.5,
       "net_return_pct": -1.4,
       "attribution": {
-        "trading_days_tracked": 0,
-        "mfe_5d_pct": null,
-        "mae_5d_pct": null,
+        "trading_days_tracked": 1,
+        "mfe_5d_pct": -0.32,
+        "mae_5d_pct": -7.53,
         "mfe_10d_pct": null,
         "mae_10d_pct": null,
         "mfe_20d_pct": null,
         "mae_20d_pct": null,
-        "daily_highs": [],
-        "daily_lows": []
+        "daily_highs": [
+          311.0
+        ],
+        "daily_lows": [
+          288.5
+        ],
+        "tracked_dates": [
+          "2026-12-28"
+        ]
       }
     },
     {
@@ -920,32 +970,39 @@
       "market": "TWSE",
       "industry_name": "",
       "is_0050": false,
-      "status": "OPEN",
+      "status": "CLOSED",
       "entry_date": "2026-12-25",
       "entry_price": 6445.0,
       "shares": 22,
       "buy_fee": 212.69,
-      "sell_fee": 0.0,
-      "total_cost": 212.69,
+      "sell_fee": 596.47,
+      "total_cost": 809.16,
       "target_price": 7390.0,
       "stop_loss": 6025.0,
       "catalyst_2_4w": "無ETF換股扭曲且非處置／注意股，未來2～4週具三重明確催化：(1) 2027/01/14台積電法說會（1/4起進入緘默期）將定調2027資本支出與2nm／CoWoS先進封裝擴產藍圖，創意身為台積電旗下AI ASIC核心指標受惠提前定價效應；(2) 2027/01/10前公布之12月單月營收驗證北美CSP自研AI／CPU Turnkey量產放量動能（10月84.33億、11月86.01億元年增118.5%連創新高）；(3) 12/23受美晶片出口管制傳聞錯殺跌停至6,030元，惟公司已澄清中國營收占比僅1%～3%影響有限，且美中貿易休兵延長半年與川普審慎看待該法案。外資逆勢連買4日（12/23跌停日單日大買411張）、投信今日轉買43張，股價量縮（0.69倍）強彈6.88%重返月線（6,341元）且20日乖離僅1.64%，嚴設6,480元不追高上限承接，風報比2.00倍。",
       "invalidation_short_term": "收盤跌破 6025.0 元（失守 12/23 利空測試低點 6030 元關鍵支撐）、外資與投信同步轉為連續 2 日賣超，或 1 月上旬公布之 12 月單月營收明顯滑落低於 11 月高檔水準",
-      "exit_date": null,
-      "exit_price": null,
-      "exit_reason": null,
-      "realized_pnl": null,
-      "net_return_pct": null,
+      "exit_date": "2026-12-28",
+      "exit_price": 6025.0,
+      "exit_reason": "尾盤/收盤確認跌破停損線 6025.0 紀律停損",
+      "realized_pnl": -10049.16,
+      "net_return_pct": -7.08,
       "attribution": {
-        "trading_days_tracked": 0,
-        "mfe_5d_pct": null,
-        "mae_5d_pct": null,
+        "trading_days_tracked": 1,
+        "mfe_5d_pct": 0.62,
+        "mae_5d_pct": -8.38,
         "mfe_10d_pct": null,
         "mae_10d_pct": null,
         "mfe_20d_pct": null,
         "mae_20d_pct": null,
-        "daily_highs": [],
-        "daily_lows": []
+        "daily_highs": [
+          6485.0
+        ],
+        "daily_lows": [
+          5905.0
+        ],
+        "tracked_dates": [
+          "2026-12-28"
+        ]
       }
     },
     {
@@ -972,15 +1029,22 @@
       "realized_pnl": -7433.66,
       "net_return_pct": -6.04,
       "attribution": {
-        "trading_days_tracked": 0,
-        "mfe_5d_pct": null,
-        "mae_5d_pct": null,
+        "trading_days_tracked": 1,
+        "mfe_5d_pct": -0.71,
+        "mae_5d_pct": -9.89,
         "mfe_10d_pct": null,
         "mae_10d_pct": null,
         "mfe_20d_pct": null,
         "mae_20d_pct": null,
-        "daily_highs": [],
-        "daily_lows": []
+        "daily_highs": [
+          562.0
+        ],
+        "daily_lows": [
+          510.0
+        ],
+        "tracked_dates": [
+          "2026-12-28"
+        ]
       }
     }
   ]
