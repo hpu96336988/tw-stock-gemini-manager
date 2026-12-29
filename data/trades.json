@@ -1046,6 +1046,41 @@
           "2026-12-28"
         ]
       }
+    },
+    {
+      "trade_id": "T20261229-01",
+      "ticker": "2464",
+      "name": "盟立",
+      "market": "TWSE",
+      "industry_name": "",
+      "is_0050": false,
+      "status": "OPEN",
+      "entry_date": "2026-12-29",
+      "entry_price": 192.0,
+      "shares": 626,
+      "buy_fee": 180.29,
+      "sell_fee": 0.0,
+      "total_cost": 180.29,
+      "target_price": 226.0,
+      "stop_loss": 175.0,
+      "catalyst_2_4w": "未來2至4週橫跨兩大元月核心主線：(1) 2027/01/06至01/09 CES 2027以實體AI與機器人為核心展區，子公司盟英科技諧波減速機與關節模組已通過客戶驗證進入量產供貨階段，受惠機器人關鍵零組件題材發酵；(2) 2027/01/14台積電法說會前哨聚焦2nm與CoWoS先進封裝擴產資本支出藍圖，公司12/10法說證實截至11月底在手訂單逾200億元（78%為半導體自動化設備、BB Ratio逾2.5），並迎來1月上旬12月營收驗證全年出貨創高動能。今日在大盤盤中重挫逾800點下逆勢以2.69倍量能收漲2.39%報193.0元，獲投信連買6日（今日+724張）與外資轉買（+1,262張）雙法人合計大買2,036張，嚴設低於收盤價之192.0元回測上限承接，風報比2.00倍。",
+      "invalidation_short_term": "收盤跌破175.0元（失守20日均線174.9元與12/23前波低點174.5元關鍵支撐）、連續3日量縮無法站穩5日均線188.8元，或投信與外資同步轉為連續2日賣超",
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "realized_pnl": null,
+      "net_return_pct": null,
+      "attribution": {
+        "trading_days_tracked": 0,
+        "mfe_5d_pct": null,
+        "mae_5d_pct": null,
+        "mfe_10d_pct": null,
+        "mae_10d_pct": null,
+        "mfe_20d_pct": null,
+        "mae_20d_pct": null,
+        "daily_highs": [],
+        "daily_lows": []
+      }
     }
   ]
 }
