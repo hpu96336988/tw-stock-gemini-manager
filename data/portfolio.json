@@ -2,7 +2,7 @@
   "as_of_date": "2026-12-29",
   "initial_capital": 1000000.0,
   "cash": 486114.48,
-  "total_equity": 1002952.98,
+  "total_equity": 1008497.98,
   "market_view": "受美國S.6088晶片出口管制法案自動生效疑慮衝擊，台股12/28盤中震盪逾千點終場跌169.68點收37,870.34點、量縮至5,283.6億元且中位數exm跌1.14%，惟台積電力守平盤2,120元、電機機械與機器人自動化逆勢抗跌；帳戶三檔風險股已依紀律停損使現金水位回升至60.7%，既有三檔持股結構未破維持續抱，操作定調中性精選、不追高逢回佈局具元月營收、CES 2027與1/14台積電法說雙重催化的低乖離強勢主線。",
   "holdings": [
     {
@@ -16,16 +16,16 @@
       "shares": 517,
       "avg_cost": 273.5,
       "buy_fee": 212.1,
-      "current_price": 286.0,
+      "current_price": 291.0,
       "target_price": 318.0,
       "stop_loss": 282.5,
       "catalyst_2_4w": "第4季正值高爾夫球具傳統出貨旺季且訂單能見度明確，12月初將公布之11月營收可望延續旺季高成長並挑戰單季新高，輔以跨足AI水冷散熱零組件與機器人新應用題材，投信甫連買2日且量增2.1倍低乖離（4.9%）轉強，兼具非電子族群分散風險效益。",
       "invalidation_short_term": "收盤跌破 282.5 元（失守近四日高檔整理區下緣 285.5 元下方保護線）、外資轉為連續 2 日賣超，或 1 月上旬公布之 12 月營收明顯低於市場旺季預期",
       "holding_days": 18,
-      "market_value": 147862.0,
-      "unrealized_pnl": 5585.02,
-      "unrealized_return_pct": 3.94,
-      "weight_pct": 14.74
+      "market_value": 150447.0,
+      "unrealized_pnl": 8158.39,
+      "unrealized_return_pct": 5.76,
+      "weight_pct": 14.92
     },
     {
       "trade_id": "T20261222-01",
@@ -47,7 +47,7 @@
       "market_value": 119698.5,
       "unrealized_pnl": -5202.4,
       "unrealized_return_pct": -4.18,
-      "weight_pct": 11.93
+      "weight_pct": 11.87
     },
     {
       "trade_id": "T20261224-01",
@@ -60,16 +60,16 @@
       "shares": 322,
       "avg_cost": 383.0,
       "buy_fee": 184.99,
-      "current_price": 397.0,
+      "current_price": 395.5,
       "target_price": 438.0,
       "stop_loss": 365.0,
       "catalyst_2_4w": "完全不受美國晶片出口管制與ETF換股扭曲干擾，為今日全市場最強族群「數位雲端（均漲+3.31%、100%站上月線）」核心指標：(1) 2027/01/10前公布之12月營收具備明確上行驗證催化（11月營收3.84億元、月增5.22%、年增24.65%創歷史新高且連6個月雙位數年增），隨旗艦LY2聯雲AI智能資料中心銷售率逼近九成與高毛利機房進駐攀升，營運動能延續；(2) 中科虎尾第四座AIDC（16MW）預租簽約率提前達五成並結合Google Cloud CSI／AI Agent VM題材，強化年底內資作帳與科技避險資金進駐動能。今日在櫃買重挫4.63%下逆勢量增1.95倍收漲2.65%報387.0元突破20日高點、法人淨買超且20日乖離僅11.14%，嚴設389.0元不追高上限承接，風報比2.04倍。",
       "invalidation_short_term": "收盤跌破 365.0 元（失守 12/21～12/22 整理平台低點 369.5 元與 5 日均線 373.2 元下方保護防線）、爆量長黑吞噬今日突破紅K，或三大法人轉為連續 2 日賣超",
       "holding_days": 2,
-      "market_value": 127834.0,
-      "unrealized_pnl": 3747.76,
-      "unrealized_return_pct": 3.03,
-      "weight_pct": 12.75
+      "market_value": 127351.0,
+      "unrealized_pnl": 3266.93,
+      "unrealized_return_pct": 2.65,
+      "weight_pct": 12.63
     },
     {
       "trade_id": "T20261229-01",
@@ -82,16 +82,16 @@
       "shares": 626,
       "avg_cost": 192.0,
       "buy_fee": 180.29,
-      "current_price": 194.0,
+      "current_price": 199.5,
       "target_price": 226.0,
       "stop_loss": 175.0,
       "catalyst_2_4w": "未來2至4週橫跨兩大元月核心主線：(1) 2027/01/06至01/09 CES 2027以實體AI與機器人為核心展區，子公司盟英科技諧波減速機與關節模組已通過客戶驗證進入量產供貨階段，受惠機器人關鍵零組件題材發酵；(2) 2027/01/14台積電法說會前哨聚焦2nm與CoWoS先進封裝擴產資本支出藍圖，公司12/10法說證實截至11月底在手訂單逾200億元（78%為半導體自動化設備、BB Ratio逾2.5），並迎來1月上旬12月營收驗證全年出貨創高動能。今日在大盤盤中重挫逾800點下逆勢以2.69倍量能收漲2.39%報193.0元，獲投信連買6日（今日+724張）與外資轉買（+1,262張）雙法人合計大買2,036張，嚴設低於收盤價之192.0元回測上限承接，風報比2.00倍。",
       "invalidation_short_term": "收盤跌破175.0元（失守20日均線174.9元與12/23前波低點174.5元關鍵支撐）、連續3日量縮無法站穩5日均線188.8元，或投信與外資同步轉為連續2日賣超",
       "holding_days": 1,
-      "market_value": 121444.0,
-      "unrealized_pnl": 525.21,
-      "unrealized_return_pct": 0.44,
-      "weight_pct": 12.11
+      "market_value": 124887.0,
+      "unrealized_pnl": 3952.72,
+      "unrealized_return_pct": 3.28,
+      "weight_pct": 12.38
     }
   ],
   "pending_orders": [
@@ -109,7 +109,7 @@
     }
   ],
   "summary": {
-    "total_return_pct": 0.3,
+    "total_return_pct": 0.85,
     "benchmark_0050_pct": -3.84,
     "benchmark_otc_pct": 0.0,
     "benchmark_exm_pct": -1.2,
@@ -119,12 +119,12 @@
     "mdd_pct": -8.82,
     "win_rate_pct": 30.77,
     "avg_win_loss_ratio": 2.57,
-    "cash_ratio_pct": 48.47,
+    "cash_ratio_pct": 48.2,
     "realized_pnl": -4028.38,
-    "unrealized_pnl": 4655.59,
+    "unrealized_pnl": 10175.64,
     "closed_trades": 13,
     "open_positions": 4,
     "total_fees_paid": 11794.12
   },
-  "last_intraday_sync": "2026-12-29 09:35:30"
+  "last_intraday_sync": "2026-12-29 12:50:59"
 }
