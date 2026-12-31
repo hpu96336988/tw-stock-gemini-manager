@@ -116,7 +116,20 @@
       "weight_pct": 14.01
     }
   ],
-  "pending_orders": [],
+  "pending_orders": [
+    {
+      "action": "UPDATE_STOP",
+      "ticker": "2464",
+      "name": "盟立",
+      "allocation_pct": 0.0,
+      "trigger_price_max": null,
+      "target_price": null,
+      "stop_loss": 200.0,
+      "catalyst_2_4w": "[MIDDAY風控調整] 盟立受惠中國機器人出口管制非紅轉單、大摩報告與CES 2027題材帶動，封關日盤中一度攻上漲停223.5元（09:35報221.0元、淨浮盈+14.41%，午盤約217.0元高檔換手、日內振幅逾12%）；原188.0元停損仍低於192.0元成本且距離現價過遠，加上其已具注意股身分、今日再爆巨量面臨封關盤後公告1/4開紅盤進入處置股之流動性波動風險，故於12:50前將保護停損由188.0元上移至200.0元整數關卡（鎖定約+3.6%以上淨獲利並留足約-7.8%防洗盤緩衝），目標價維持226.0元不變。",
+      "invalidation_short_term": "收盤跌破 200.0（由 MIDDAY 巡檢調整）",
+      "created_date": "2026-12-31"
+    }
+  ],
   "summary": {
     "total_return_pct": 2.56,
     "benchmark_0050_pct": -0.97,
