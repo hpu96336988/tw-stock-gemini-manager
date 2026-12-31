@@ -123,7 +123,7 @@
       "realized_pnl": -17687.04,
       "net_return_pct": -11.01,
       "attribution": {
-        "trading_days_tracked": 19,
+        "trading_days_tracked": 20,
         "mfe_5d_pct": 3.4,
         "mae_5d_pct": -20.16,
         "mfe_10d_pct": 3.4,
@@ -149,7 +149,8 @@
           1200.0,
           1270.0,
           1335.0,
-          1345.0
+          1345.0,
+          1350.0
         ],
         "daily_lows": [
           1855.0,
@@ -170,7 +171,8 @@
           1105.0,
           1120.0,
           1230.0,
-          1270.0
+          1270.0,
+          1280.0
         ],
         "tracked_dates": [
           "2026-12-03",
@@ -191,7 +193,8 @@
           "2026-12-24",
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -219,7 +222,7 @@
       "realized_pnl": null,
       "net_return_pct": null,
       "attribution": {
-        "trading_days_tracked": 19,
+        "trading_days_tracked": 20,
         "mfe_5d_pct": 3.29,
         "mae_5d_pct": -1.28,
         "mfe_10d_pct": 4.02,
@@ -245,7 +248,8 @@
           294.5,
           290.0,
           292.5,
-          295.5
+          295.5,
+          290.0
         ],
         "daily_lows": [
           276.0,
@@ -266,7 +270,8 @@
           288.0,
           286.5,
           285.5,
-          290.0
+          290.0,
+          286.5
         ],
         "tracked_dates": [
           "2026-12-03",
@@ -287,7 +292,8 @@
           "2026-12-24",
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -315,7 +321,7 @@
       "realized_pnl": -3855.7,
       "net_return_pct": -2.15,
       "attribution": {
-        "trading_days_tracked": 19,
+        "trading_days_tracked": 20,
         "mfe_5d_pct": 15.75,
         "mae_5d_pct": -8.05,
         "mfe_10d_pct": 15.75,
@@ -341,7 +347,8 @@
           3295.0,
           3300.0,
           3500.0,
-          3420.0
+          3420.0,
+          3455.0
         ],
         "daily_lows": [
           4245.0,
@@ -362,7 +369,8 @@
           3085.0,
           2995.0,
           3285.0,
-          3275.0
+          3275.0,
+          3315.0
         ],
         "tracked_dates": [
           "2026-12-03",
@@ -383,7 +391,8 @@
           "2026-12-24",
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -411,7 +420,7 @@
       "realized_pnl": -10201.4,
       "net_return_pct": -6.8,
       "attribution": {
-        "trading_days_tracked": 19,
+        "trading_days_tracked": 20,
         "mfe_5d_pct": 12.33,
         "mae_5d_pct": -11.29,
         "mfe_10d_pct": 12.33,
@@ -437,7 +446,8 @@
           276.0,
           268.0,
           284.0,
-          283.0
+          283.0,
+          284.0
         ],
         "daily_lows": [
           335.0,
@@ -458,7 +468,8 @@
           253.5,
           245.0,
           258.5,
-          268.5
+          268.5,
+          274.0
         ],
         "tracked_dates": [
           "2026-12-03",
@@ -479,7 +490,8 @@
           "2026-12-24",
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -507,7 +519,7 @@
       "realized_pnl": -1377.47,
       "net_return_pct": -0.96,
       "attribution": {
-        "trading_days_tracked": 14,
+        "trading_days_tracked": 15,
         "mfe_5d_pct": 9.14,
         "mae_5d_pct": -3.76,
         "mfe_10d_pct": 17.38,
@@ -528,7 +540,8 @@
           346.5,
           311.0,
           327.5,
-          323.5
+          323.5,
+          312.0
         ],
         "daily_lows": [
           286.0,
@@ -544,7 +557,8 @@
           307.5,
           288.5,
           285.0,
-          296.0
+          296.0,
+          294.0
         ],
         "tracked_dates": [
           "2026-12-10",
@@ -560,7 +574,8 @@
           "2026-12-24",
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -588,12 +603,12 @@
       "realized_pnl": 21310.49,
       "net_return_pct": 14.77,
       "attribution": {
-        "trading_days_tracked": 14,
+        "trading_days_tracked": 15,
         "mfe_5d_pct": 2.75,
         "mae_5d_pct": -5.15,
         "mfe_10d_pct": 18.21,
         "mae_10d_pct": -5.15,
-        "mfe_20d_pct": 19.24,
+        "mfe_20d_pct": 21.31,
         "mae_20d_pct": -5.15,
         "daily_highs": [
           148.0,
@@ -609,7 +624,8 @@
           169.5,
           169.5,
           168.0,
-          173.5
+          173.5,
+          176.5
         ],
         "daily_lows": [
           144.0,
@@ -625,7 +641,8 @@
           163.0,
           161.0,
           165.0,
-          168.5
+          168.5,
+          169.0
         ],
         "tracked_dates": [
           "2026-12-10",
@@ -641,7 +658,8 @@
           "2026-12-24",
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -669,13 +687,13 @@
       "realized_pnl": 5746.51,
       "net_return_pct": 4.28,
       "attribution": {
-        "trading_days_tracked": 10,
+        "trading_days_tracked": 11,
         "mfe_5d_pct": 13.9,
         "mae_5d_pct": -5.64,
         "mfe_10d_pct": 13.9,
         "mae_10d_pct": -5.64,
-        "mfe_20d_pct": null,
-        "mae_20d_pct": null,
+        "mfe_20d_pct": 13.9,
+        "mae_20d_pct": -5.64,
         "daily_highs": [
           497.5,
           539.0,
@@ -686,7 +704,8 @@
           495.0,
           482.5,
           502.0,
-          500.0
+          500.0,
+          502.0
         ],
         "daily_lows": [
           451.5,
@@ -698,7 +717,8 @@
           476.5,
           454.5,
           482.5,
-          482.0
+          482.0,
+          487.0
         ],
         "tracked_dates": [
           "2026-12-16",
@@ -710,7 +730,8 @@
           "2026-12-24",
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -738,7 +759,7 @@
       "realized_pnl": 15736.07,
       "net_return_pct": 11.86,
       "attribution": {
-        "trading_days_tracked": 9,
+        "trading_days_tracked": 10,
         "mfe_5d_pct": 15.38,
         "mae_5d_pct": 1.14,
         "mfe_10d_pct": 15.38,
@@ -754,7 +775,8 @@
           77.4,
           76.5,
           76.1,
-          75.8
+          75.8,
+          80.7
         ],
         "daily_lows": [
           71.0,
@@ -765,7 +787,8 @@
           75.5,
           74.3,
           74.6,
-          75.1
+          75.1,
+          75.6
         ],
         "tracked_dates": [
           "2026-12-17",
@@ -776,7 +799,8 @@
           "2026-12-24",
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -804,10 +828,10 @@
       "realized_pnl": 22670.41,
       "net_return_pct": 23.08,
       "attribution": {
-        "trading_days_tracked": 8,
+        "trading_days_tracked": 9,
         "mfe_5d_pct": 47.38,
         "mae_5d_pct": 0.81,
-        "mfe_10d_pct": 54.78,
+        "mfe_10d_pct": 62.85,
         "mae_10d_pct": 0.81,
         "mfe_20d_pct": null,
         "mae_20d_pct": null,
@@ -819,7 +843,8 @@
           109.5,
           114.5,
           113.5,
-          115.0
+          115.0,
+          121.0
         ],
         "daily_lows": [
           74.9,
@@ -829,7 +854,8 @@
           99.2,
           104.0,
           107.0,
-          111.0
+          111.0,
+          110.5
         ],
         "tracked_dates": [
           "2026-12-18",
@@ -839,7 +865,8 @@
           "2026-12-24",
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -867,11 +894,11 @@
       "realized_pnl": null,
       "net_return_pct": null,
       "attribution": {
-        "trading_days_tracked": 5,
+        "trading_days_tracked": 6,
         "mfe_5d_pct": 1.44,
         "mae_5d_pct": -6.73,
-        "mfe_10d_pct": null,
-        "mae_10d_pct": null,
+        "mfe_10d_pct": 1.44,
+        "mae_10d_pct": -6.73,
         "mfe_20d_pct": null,
         "mae_20d_pct": null,
         "daily_highs": [
@@ -879,21 +906,24 @@
           210.0,
           204.0,
           204.5,
-          205.0
+          205.0,
+          207.5
         ],
         "daily_lows": [
           202.0,
           202.5,
           194.0,
           198.5,
-          200.0
+          200.0,
+          199.5
         ],
         "tracked_dates": [
           "2026-12-23",
           "2026-12-24",
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -921,7 +951,7 @@
       "realized_pnl": -9092.59,
       "net_return_pct": -7.34,
       "attribution": {
-        "trading_days_tracked": 4,
+        "trading_days_tracked": 5,
         "mfe_5d_pct": 1.13,
         "mae_5d_pct": -7.63,
         "mfe_10d_pct": null,
@@ -932,19 +962,22 @@
           179.0,
           176.5,
           171.0,
-          171.5
+          171.5,
+          177.0
         ],
         "daily_lows": [
           171.0,
           163.5,
           165.5,
-          168.0
+          168.0,
+          167.5
         ],
         "tracked_dates": [
           "2026-12-24",
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -972,7 +1005,7 @@
       "realized_pnl": null,
       "net_return_pct": null,
       "attribution": {
-        "trading_days_tracked": 3,
+        "trading_days_tracked": 4,
         "mfe_5d_pct": 7.31,
         "mae_5d_pct": -1.83,
         "mfe_10d_pct": null,
@@ -982,17 +1015,20 @@
         "daily_highs": [
           392.0,
           398.0,
-          411.0
+          411.0,
+          406.5
         ],
         "daily_lows": [
           376.0,
           381.0,
-          396.5
+          396.5,
+          393.5
         ],
         "tracked_dates": [
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -1020,7 +1056,7 @@
       "realized_pnl": -1722.5,
       "net_return_pct": -1.4,
       "attribution": {
-        "trading_days_tracked": 3,
+        "trading_days_tracked": 4,
         "mfe_5d_pct": 4.97,
         "mae_5d_pct": -8.65,
         "mfe_10d_pct": null,
@@ -1030,17 +1066,20 @@
         "daily_highs": [
           311.0,
           327.5,
-          323.5
+          323.5,
+          312.0
         ],
         "daily_lows": [
           288.5,
           285.0,
-          296.0
+          296.0,
+          294.0
         ],
         "tracked_dates": [
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -1068,7 +1107,7 @@
       "realized_pnl": -10049.16,
       "net_return_pct": -7.08,
       "attribution": {
-        "trading_days_tracked": 3,
+        "trading_days_tracked": 4,
         "mfe_5d_pct": 7.76,
         "mae_5d_pct": -8.38,
         "mfe_10d_pct": null,
@@ -1078,17 +1117,20 @@
         "daily_highs": [
           6485.0,
           6625.0,
-          6945.0
+          6945.0,
+          6920.0
         ],
         "daily_lows": [
           5905.0,
           6230.0,
-          6440.0
+          6440.0,
+          6695.0
         ],
         "tracked_dates": [
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -1116,7 +1158,7 @@
       "realized_pnl": -7433.66,
       "net_return_pct": -6.04,
       "attribution": {
-        "trading_days_tracked": 3,
+        "trading_days_tracked": 4,
         "mfe_5d_pct": 5.12,
         "mae_5d_pct": -9.89,
         "mfe_10d_pct": null,
@@ -1126,17 +1168,20 @@
         "daily_highs": [
           562.0,
           586.0,
-          595.0
+          595.0,
+          586.0
         ],
         "daily_lows": [
           510.0,
           535.0,
-          568.0
+          568.0,
+          570.0
         ],
         "tracked_dates": [
           "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -1164,21 +1209,24 @@
       "realized_pnl": null,
       "net_return_pct": null,
       "attribution": {
-        "trading_days_tracked": 1,
-        "mfe_5d_pct": 8.85,
+        "trading_days_tracked": 2,
+        "mfe_5d_pct": 16.41,
         "mae_5d_pct": 2.08,
         "mfe_10d_pct": null,
         "mae_10d_pct": null,
         "mfe_20d_pct": null,
         "mae_20d_pct": null,
         "daily_highs": [
-          209.0
+          209.0,
+          223.5
         ],
         "daily_lows": [
-          196.0
+          196.0,
+          198.5
         ],
         "tracked_dates": [
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ]
       }
     },
@@ -1206,15 +1254,22 @@
       "realized_pnl": null,
       "net_return_pct": null,
       "attribution": {
-        "trading_days_tracked": 0,
-        "mfe_5d_pct": null,
-        "mae_5d_pct": null,
+        "trading_days_tracked": 1,
+        "mfe_5d_pct": 3.11,
+        "mae_5d_pct": -0.35,
         "mfe_10d_pct": null,
         "mae_10d_pct": null,
         "mfe_20d_pct": null,
         "mae_20d_pct": null,
-        "daily_highs": [],
-        "daily_lows": []
+        "daily_highs": [
+          149.0
+        ],
+        "daily_lows": [
+          144.0
+        ],
+        "tracked_dates": [
+          "2026-12-31"
+        ]
       }
     }
   ]
