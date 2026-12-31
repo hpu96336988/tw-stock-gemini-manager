@@ -2,7 +2,7 @@
   "as_of_date": "2026-12-31",
   "initial_capital": 1000000.0,
   "cash": 344147.35,
-  "total_equity": 1025597.35,
+  "total_equity": 1019387.85,
   "market_view": "台股12/30早盤回測月線後強力V轉大漲301.47點收39,075.91點（0050收91.50元），惟量縮至4,584億元且外資結束連買轉賣164.41億元，盤面由AI資安與雲端（數位雲端均漲+8.33%、資訊服務+6.93%）主導結構輪動；考量明日12/31為2026封關日且元旦起美國S.6088晶片法案生效、連假前不宜追價且多數高分候選股受00929換股或高乖離扭曲，操作定調中性防守、維持5檔持股（水位66.12%、現金33.88%）零新增買單，聚焦上移強勢獲利股是方與注意股盟立之保護停損鎖利控險。",
   "holdings": [
     {
@@ -16,16 +16,16 @@
       "shares": 517,
       "avg_cost": 273.5,
       "buy_fee": 212.1,
-      "current_price": 289.5,
+      "current_price": 287.0,
       "target_price": 318.0,
       "stop_loss": 282.5,
       "catalyst_2_4w": "第4季正值高爾夫球具傳統出貨旺季且訂單能見度明確，12月初將公布之11月營收可望延續旺季高成長並挑戰單季新高，輔以跨足AI水冷散熱零組件與機器人新應用題材，投信甫連買2日且量增2.1倍低乖離（4.9%）轉強，兼具非電子族群分散風險效益。",
       "invalidation_short_term": "收盤跌破 282.5 元（失守近四日高檔整理區下緣 285.5 元下方保護線）、外資轉為連續 2 日賣超，或 1 月上旬公布之 12 月營收明顯低於市場旺季預期",
       "holding_days": 20,
-      "market_value": 149671.5,
-      "unrealized_pnl": 7386.38,
-      "unrealized_return_pct": 5.22,
-      "weight_pct": 14.59
+      "market_value": 148379.0,
+      "unrealized_pnl": 6099.69,
+      "unrealized_return_pct": 4.31,
+      "weight_pct": 14.56
     },
     {
       "trade_id": "T20261222-01",
@@ -38,16 +38,16 @@
       "shares": 597,
       "avg_cost": 208.0,
       "buy_fee": 186.26,
-      "current_price": 202.0,
+      "current_price": 205.5,
       "target_price": 238.0,
       "stop_loss": 193.0,
       "catalyst_2_4w": "公司自2026/12/19甫啟動庫藏股（區間146～280元）於未來2～4週提供明確下檔買盤支撐；同時2027/01/06～01/09 CES 2027聚焦實體AI機器人視覺感測、Edge AI與任天堂Switch 2供應鏈拉貨預熱，並迎來1月上旬公布之12月營收驗證高毛利電競滑鼠旺季韌性（11月營收8.17億元、月增8.9%）。今日以3.89倍量能突破20日高點、三大法人合計大買1,249張且20日乖離9.95%仍健康、無ETF換股干擾，嚴守208.5元上限不追高承接，風報比1.90倍。",
       "invalidation_short_term": "收盤跌破 193.0 元（回吐今日長紅突破低點並逼近 20 日均線 189.2 元支撐）、連續 3 日量縮無法站穩 200 元整數關卡，或三大法人反手連續 2 日同步賣超",
       "holding_days": 6,
-      "market_value": 120594.0,
-      "unrealized_pnl": -4310.93,
-      "unrealized_return_pct": -3.47,
-      "weight_pct": 11.76
+      "market_value": 122683.5,
+      "unrealized_pnl": -2230.84,
+      "unrealized_return_pct": -1.79,
+      "weight_pct": 12.04
     },
     {
       "trade_id": "T20261224-01",
@@ -60,16 +60,16 @@
       "shares": 322,
       "avg_cost": 383.0,
       "buy_fee": 184.99,
-      "current_price": 401.0,
+      "current_price": 398.0,
       "target_price": 438.0,
       "stop_loss": 383.0,
       "catalyst_2_4w": "完全不受美國晶片出口管制與ETF換股扭曲干擾，為今日全市場最強族群「數位雲端（均漲+3.31%、100%站上月線）」核心指標：(1) 2027/01/10前公布之12月營收具備明確上行驗證催化（11月營收3.84億元、月增5.22%、年增24.65%創歷史新高且連6個月雙位數年增），隨旗艦LY2聯雲AI智能資料中心銷售率逼近九成與高毛利機房進駐攀升，營運動能延續；(2) 中科虎尾第四座AIDC（16MW）預租簽約率提前達五成並結合Google Cloud CSI／AI Agent VM題材，強化年底內資作帳與科技避險資金進駐動能。今日在櫃買重挫4.63%下逆勢量增1.95倍收漲2.65%報387.0元突破20日高點、法人淨買超且20日乖離僅11.14%，嚴設389.0元不追高上限承接，風報比2.04倍。",
       "invalidation_short_term": "收盤跌破 383.0 元（回吐突破紅K並失守成本防線）、爆量長黑吞噬今日紅K，或三大法人轉為連續 2 日賣超且 1 月上旬公布之 12 月營收明顯低於預期",
       "holding_days": 4,
-      "market_value": 129122.0,
-      "unrealized_pnl": 5029.96,
-      "unrealized_return_pct": 4.07,
-      "weight_pct": 12.59
+      "market_value": 128156.0,
+      "unrealized_pnl": 4068.31,
+      "unrealized_return_pct": 3.29,
+      "weight_pct": 12.57
     },
     {
       "trade_id": "T20261229-01",
@@ -82,16 +82,16 @@
       "shares": 626,
       "avg_cost": 192.0,
       "buy_fee": 180.29,
-      "current_price": 221.0,
+      "current_price": 209.0,
       "target_price": 226.0,
-      "stop_loss": 188.0,
+      "stop_loss": 200.0,
       "catalyst_2_4w": "未來2至4週橫跨兩大元月核心主線：(1) 2027/01/06至01/09 CES 2027以實體AI與機器人為核心展區，子公司盟英科技諧波減速機與關節模組已通過客戶驗證進入量產供貨階段，受惠機器人關鍵零組件題材發酵；(2) 2027/01/14台積電法說會前哨聚焦2nm與CoWoS先進封裝擴產資本支出藍圖，公司12/10法說證實截至11月底在手訂單逾200億元（78%為半導體自動化設備、BB Ratio逾2.5），並迎來1月上旬12月營收驗證全年出貨創高動能。今日在大盤盤中重挫逾800點下逆勢以2.69倍量能收漲2.39%報193.0元，獲投信連買6日（今日+724張）與外資轉買（+1,262張）雙法人合計大買2,036張，嚴設低於收盤價之192.0元回測上限承接，風報比2.00倍。",
-      "invalidation_short_term": "收盤跌破 188.0 元（失守 12/28 突破低點與 5 日均線 192.4 元下方保護防線）、遭證交所打入處置後量能急凍破線，或投信反手連續 2 日賣超",
+      "invalidation_short_term": "收盤跌破 200.0（由 MIDDAY 巡檢調整）",
       "holding_days": 2,
-      "market_value": 138346.0,
-      "unrealized_pnl": 17351.15,
-      "unrealized_return_pct": 14.41,
-      "weight_pct": 13.49
+      "market_value": 130834.0,
+      "unrealized_pnl": 9872.96,
+      "unrealized_return_pct": 8.2,
+      "weight_pct": 12.83
     },
     {
       "trade_id": "T20261230-01",
@@ -104,34 +104,21 @@
       "shares": 981,
       "avg_cost": 144.5,
       "buy_fee": 212.63,
-      "current_price": 146.5,
+      "current_price": 148.0,
       "target_price": 166.0,
       "stop_loss": 137.0,
       "catalyst_2_4w": "位居今日資金廣度與量能最強族群「電機機械（79.2%站上月線、均量比1.71倍居冠）」領漲指標且完全免疫美中晶片禁令與00929換股扭曲：(1) 12月底台電強韌電網密集決標最大贏家，一舉奪下大林電廠新161kV開關場統包（75.59億元）等指標案，Q4單季得標突破126億元居重電四雄之冠、在手訂單逾400至430億元，市場甫開始重估；(2) 2027/01/10前公布12月營收驗證Q4工程點交全年營運高峰（11月25.15億元年增8.36%、前11月創同期新高）；(3) 美國PJM缺電危機升級與美能源部電網設備國安審查推動AI電力基建轉單，加上161kV GIS已獲台灣晶圓代工龍頭認證，銜接2027/01/14台積電法說擴廠主線。今日以3.17倍量能收145.5元突破20日高點、20日乖離僅5.24%且外資連買6日（三大法人+485張、投信0張無擁擠風險），設146.5元上限承接，風報比2.05倍。",
       "invalidation_short_term": "收盤跌破 137.0 元（失守 20 日均線 138.25 元與近五日整理區低點 138.5 元支撐）、爆量長黑吞噬今日突破紅K，或外資反手連續 2 日賣超且 1 月上旬公布之 12 月營收明顯低於旺季預期",
       "holding_days": 1,
-      "market_value": 143716.5,
-      "unrealized_pnl": 1102.65,
-      "unrealized_return_pct": 0.78,
-      "weight_pct": 14.01
+      "market_value": 145188.0,
+      "unrealized_pnl": 2567.52,
+      "unrealized_return_pct": 1.81,
+      "weight_pct": 14.24
     }
   ],
-  "pending_orders": [
-    {
-      "action": "UPDATE_STOP",
-      "ticker": "2464",
-      "name": "盟立",
-      "allocation_pct": 0.0,
-      "trigger_price_max": null,
-      "target_price": null,
-      "stop_loss": 200.0,
-      "catalyst_2_4w": "[MIDDAY風控調整] 盟立受惠中國機器人出口管制非紅轉單、大摩報告與CES 2027題材帶動，封關日盤中一度攻上漲停223.5元（09:35報221.0元、淨浮盈+14.41%，午盤約217.0元高檔換手、日內振幅逾12%）；原188.0元停損仍低於192.0元成本且距離現價過遠，加上其已具注意股身分、今日再爆巨量面臨封關盤後公告1/4開紅盤進入處置股之流動性波動風險，故於12:50前將保護停損由188.0元上移至200.0元整數關卡（鎖定約+3.6%以上淨獲利並留足約-7.8%防洗盤緩衝），目標價維持226.0元不變。",
-      "invalidation_short_term": "收盤跌破 200.0（由 MIDDAY 巡檢調整）",
-      "created_date": "2026-12-31"
-    }
-  ],
+  "pending_orders": [],
   "summary": {
-    "total_return_pct": 2.56,
+    "total_return_pct": 1.94,
     "benchmark_0050_pct": -0.97,
     "benchmark_otc_pct": 0.0,
     "benchmark_exm_pct": 1.71,
@@ -141,12 +128,12 @@
     "mdd_pct": -8.82,
     "win_rate_pct": 30.77,
     "avg_win_loss_ratio": 2.57,
-    "cash_ratio_pct": 33.56,
+    "cash_ratio_pct": 33.76,
     "realized_pnl": -4028.38,
-    "unrealized_pnl": 26559.21,
+    "unrealized_pnl": 20377.64,
     "closed_trades": 13,
     "open_positions": 5,
     "total_fees_paid": 12006.75
   },
-  "last_intraday_sync": "2026-12-31 09:35:31"
+  "last_intraday_sync": "2026-12-31 12:51:00"
 }
