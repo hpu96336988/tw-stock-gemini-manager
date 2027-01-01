@@ -1,8 +1,8 @@
 {
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2027-01-01",
   "initial_capital": 1000000.0,
-  "cash": 344147.35,
-  "total_equity": 1019223.35,
+  "cash": 211468.63,
+  "total_equity": 1019024.63,
   "market_view": "2026封關日台股受Fed鷹派紀要拖累早盤重挫逾500點後跌幅收斂收38,835.27點（-0.62%、量增至5,357億元，0050收90.90元跌0.66%），雖外資續賣214.71億元壓抑權值電子，但櫃買指數逆勢翻紅收302.22點（+0.75%）且市場中位數exm收漲+0.32%，內資強攻數位雲端（+7.45%）、資服（+5.48%）、電機機械（+2.21%）與通信網路（+1.92%、成交占比6.98%）。5檔既有持股（水位66.23%、現金33.77%）結構健康且盟立獲投信封關日大買2,712張、午盤已上移停損至200元鎖利、中興電外資回補989張創波段高、原相收最高207.5元，定調中性偏多精選：續抱全數5檔不更動既有保護停損，並趁元旦後1/4開紅盤逢回紀律布局1檔零投信擁擠、免疫S.6088晶片禁令且具備1.6T交換器出貨與CES 2027催化之網通突破股明泰（3380，13%配置，維持約21%現金緩衝）。",
   "holdings": [
     {
@@ -25,7 +25,7 @@
       "market_value": 148120.5,
       "unrealized_pnl": 5842.36,
       "unrealized_return_pct": 4.13,
-      "weight_pct": 14.53
+      "weight_pct": 14.54
     },
     {
       "trade_id": "T20261222-01",
@@ -47,7 +47,7 @@
       "market_value": 123877.5,
       "unrealized_pnl": -1042.21,
       "unrealized_return_pct": -0.84,
-      "weight_pct": 12.15
+      "weight_pct": 12.16
     },
     {
       "trade_id": "T20261224-01",
@@ -91,7 +91,7 @@
       "market_value": 129895.0,
       "unrealized_pnl": 8938.18,
       "unrealized_return_pct": 7.43,
-      "weight_pct": 12.74
+      "weight_pct": 12.75
     },
     {
       "trade_id": "T20261230-01",
@@ -113,25 +113,34 @@
       "market_value": 145188.0,
       "unrealized_pnl": 2567.52,
       "unrealized_return_pct": 1.81,
-      "weight_pct": 14.24
-    }
-  ],
-  "pending_orders": [
+      "weight_pct": 14.25
+    },
     {
-      "action": "BUY",
+      "trade_id": "T20270101-01",
       "ticker": "3380",
       "name": "明泰",
-      "allocation_pct": 13.0,
-      "trigger_price_max": 32.0,
+      "market": "TWSE",
+      "industry_name": "",
+      "is_0050": false,
+      "entry_date": "2027-01-01",
+      "shares": 4140,
+      "avg_cost": 32.0,
+      "buy_fee": 198.72,
+      "current_price": 32.0,
       "target_price": 36.8,
       "stop_loss": 29.6,
       "catalyst_2_4w": "所屬通信網路業今日強勢領漲（80%站上月線、成交占比6.98%居電子次族群前茅），且具85%以上非中雙供應鏈與越南／美國彈性產能布局，高度免疫元旦生效之美國S.6088晶片出口管制，並補齊本組合空缺之網通主線：(1) 2027/01/10前公布之12月營收將直接驗證博通方案1.6T資料中心高階交換器12月啟動小量出貨進度，疊加集團系統整合子公司（互動）Q4標案驗收高峰（承接11月營收24.12億元、年增29.5%轉強動能）；(2) 2027/01/06～01/09美國CES 2027聚焦Wi-Fi 7／Wi-Fi 8無線寬頻升級與CPO光通訊題材（已加入Open CPX MSA聯盟），銜接中磊、啟碁開啟之網通比價行情。今日結束近4日30.1～31.8元狹幅整理，以2.18倍量能收漲3.90%報32.0元突破20日高點，獲外資轉買+2,797張（三大法人+2,848張）且投信買超為0無ETF換股與籌碼擁擠干擾；嚴設32.0元平盤不追高上限承接，風報比2.00倍。",
       "invalidation_short_term": "收盤跌破 29.60 元（失守近五日整理區低點 30.10 元並逼近 20 日均線 28.98 元支撐）、爆量長黑吞噬今日突破紅 K，或外資反手連續 2 日賣超且 1 月上旬公布之 12 月營收明顯低於市場預期",
-      "created_date": "2026-12-31"
+      "holding_days": 1,
+      "market_value": 132480.0,
+      "unrealized_pnl": -794.88,
+      "unrealized_return_pct": -0.6,
+      "weight_pct": 13.0
     }
   ],
+  "pending_orders": [],
   "summary": {
-    "total_return_pct": 1.92,
+    "total_return_pct": 1.9,
     "benchmark_0050_pct": -1.62,
     "benchmark_otc_pct": 0.0,
     "benchmark_exm_pct": 2.03,
@@ -141,12 +150,12 @@
     "mdd_pct": -8.82,
     "win_rate_pct": 30.77,
     "avg_win_loss_ratio": 2.57,
-    "cash_ratio_pct": 33.77,
+    "cash_ratio_pct": 20.75,
     "realized_pnl": -4028.38,
-    "unrealized_pnl": 20213.88,
+    "unrealized_pnl": 19419.0,
     "closed_trades": 13,
-    "open_positions": 5,
-    "total_fees_paid": 12006.75
+    "open_positions": 6,
+    "total_fees_paid": 12205.47
   },
-  "last_intraday_sync": "2026-12-31 12:51:00"
+  "last_intraday_sync": "2027-01-01 09:35:30"
 }

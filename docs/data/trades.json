@@ -1271,6 +1271,41 @@
           "2026-12-31"
         ]
       }
+    },
+    {
+      "trade_id": "T20270101-01",
+      "ticker": "3380",
+      "name": "明泰",
+      "market": "TWSE",
+      "industry_name": "",
+      "is_0050": false,
+      "status": "OPEN",
+      "entry_date": "2027-01-01",
+      "entry_price": 32.0,
+      "shares": 4140,
+      "buy_fee": 198.72,
+      "sell_fee": 0.0,
+      "total_cost": 198.72,
+      "target_price": 36.8,
+      "stop_loss": 29.6,
+      "catalyst_2_4w": "所屬通信網路業今日強勢領漲（80%站上月線、成交占比6.98%居電子次族群前茅），且具85%以上非中雙供應鏈與越南／美國彈性產能布局，高度免疫元旦生效之美國S.6088晶片出口管制，並補齊本組合空缺之網通主線：(1) 2027/01/10前公布之12月營收將直接驗證博通方案1.6T資料中心高階交換器12月啟動小量出貨進度，疊加集團系統整合子公司（互動）Q4標案驗收高峰（承接11月營收24.12億元、年增29.5%轉強動能）；(2) 2027/01/06～01/09美國CES 2027聚焦Wi-Fi 7／Wi-Fi 8無線寬頻升級與CPO光通訊題材（已加入Open CPX MSA聯盟），銜接中磊、啟碁開啟之網通比價行情。今日結束近4日30.1～31.8元狹幅整理，以2.18倍量能收漲3.90%報32.0元突破20日高點，獲外資轉買+2,797張（三大法人+2,848張）且投信買超為0無ETF換股與籌碼擁擠干擾；嚴設32.0元平盤不追高上限承接，風報比2.00倍。",
+      "invalidation_short_term": "收盤跌破 29.60 元（失守近五日整理區低點 30.10 元並逼近 20 日均線 28.98 元支撐）、爆量長黑吞噬今日突破紅 K，或外資反手連續 2 日賣超且 1 月上旬公布之 12 月營收明顯低於市場預期",
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "realized_pnl": null,
+      "net_return_pct": null,
+      "attribution": {
+        "trading_days_tracked": 0,
+        "mfe_5d_pct": null,
+        "mae_5d_pct": null,
+        "mfe_10d_pct": null,
+        "mae_10d_pct": null,
+        "mfe_20d_pct": null,
+        "mae_20d_pct": null,
+        "daily_highs": [],
+        "daily_lows": []
+      }
     }
   ]
 }
